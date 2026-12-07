@@ -1,0 +1,509 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Vocabulary in Context</title><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#e0f4ff;--bg2:#f0e8ff;--ink:#1a2a3a;--muted:#526b80;--blue:#1a6fa8;--line:#d9e8f3;--yellow:#fff3c4;--yellow-line:#e6c800;--green:#5dca7e}
+*{box-sizing:border-box}html{font-size:16px}body{margin:0;min-height:100vh;padding:16px 15px 70px;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font-family:Nunito,Arial,sans-serif;line-height:1.5}
+button,select,textarea{font:inherit}button{cursor:pointer;min-height:44px;min-width:44px}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid #7950b6;outline-offset:2px}
+h1,h2,h3{font-family:'Fredoka One','Arial Rounded MT Bold',Arial,sans-serif;font-weight:400}h1{font-size:1.8rem;margin:2px 0 1px;line-height:1.2}h2{font-size:1.15rem;margin:0}.eyebrow{color:var(--blue);font-weight:900;letter-spacing:.05em;margin:0;font-size:.86rem}
+.app{max-width:1320px;margin:0 auto}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:0 0 14px}.back{display:inline-flex;align-items:center;background:#fff;border:2px solid #b9d6e9;border-radius:12px;color:var(--blue);padding:9px 14px;min-height:44px;text-decoration:none;font-weight:900}
+.instructions{border:2px solid #b8d6f6;background:#e6f3ff;border-radius:13px;color:#174e77;font-weight:850;text-align:left;display:block;width:100%;padding:11px 14px;min-height:48px;margin-bottom:14px}.instructions:hover{background:#d5edff}
+.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.word-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-height:44px;border-radius:10px;border:2px solid var(--yellow-line);background:var(--yellow);font-weight:900;color:#604500;padding:6px 5px;line-height:1.1;font-size:.9rem}.word-btn:hover{background:#ffe58e}
+.pos{display:inline-flex;min-width:22px;min-height:19px;align-items:center;justify-content:center;padding:1px 4px;border-radius:10px;font-size:.7rem;font-weight:900;border:1px solid #a4acc0}.pos-n{background:#e8f0ff;color:#2457a7;border-color:#b9cdf4}.pos-v{background:#e7f7ed;color:#257044;border-color:#b8dfc5}.pos-adj,.pos-adv{background:#fff0df;color:#9a4c00;border-color:#f0c79b}
+.question{border:2px solid var(--line);background:#fff;border-radius:17px;padding:15px 16px;margin:0 0 13px}.card-top{display:flex;align-items:flex-start;gap:10px}.qnum{font-family:'Fredoka One',Arial,sans-serif;background:#e4f2fd;color:var(--blue);height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:1.15rem}.qbody{flex:1;min-width:0}.q-title{font-weight:850;font-size:1.06rem;line-height:1.52;margin:3px 0 9px}.tools{display:flex;flex-direction:column;gap:7px}.play{border:0;background:var(--green);border-radius:50%;width:44px;height:44px;min-width:44px;color:#0d3a20;font-weight:900;font-size:1.15rem}.play:hover{background:#42b966}.tap{cursor:pointer}.tap:hover{background:#f0f8ff;border-radius:5px}
+.inline-vocab{display:inline;background:var(--yellow);border:1.6px solid var(--yellow-line);color:#674700;border-radius:7px;padding:0 4px;line-height:inherit;font-size:inherit;font-weight:900;white-space:normal;min-height:34px;vertical-align:baseline}.inline-vocab:hover{background:#ffe58e}
+.brief-help{font-size:.85rem;color:var(--muted);margin:0}
+.reading-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}.pane{min-width:0;min-height:0;background:#fff;border:2px solid var(--line);border-radius:17px;box-shadow:0 4px 14px #22365515}.pane-head{display:flex;position:sticky;top:0;z-index:10;background:#fff;justify-content:space-between;align-items:center;gap:9px;padding:13px 15px;border-radius:15px 15px 0 0;border-bottom:1px solid var(--line)}.pane-content{padding:10px 14px 15px}
+.passage-card{background:#f8fbfe;border:1px solid #dce8f2;padding:11px 12px 10px;border-radius:13px;margin:0 0 13px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}.passage-text{font-size:1.03rem;line-height:1.72}.sentence{cursor:pointer;display:inline}.sentence:hover{background:#eff8ff;border-radius:3px}
+.reading-bank{border:2px solid #cfe2ef;border-radius:12px;margin:0 0 12px;background:#f9fcff}.reading-bank summary{padding:10px 12px;min-height:44px;font-weight:900;color:var(--blue);cursor:pointer}.reading-bank .word-grid{padding:5px 9px 12px}
+textarea{width:100%;min-height:125px;resize:vertical;border:2px solid #b7ccdf;border-radius:11px;padding:12px;font-size:1.03rem;background:#fff;line-height:1.5}textarea:focus{border-color:#3b9ede}.write-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:7px}.secondary{background:#e6f4ff;border:2px solid #b8d6ed;border-radius:10px;color:var(--blue);font-weight:900;padding:7px 12px}.mic{background:#3b9ede;border:2px solid #1a6fa8;border-radius:11px;color:#fff;font-weight:900;padding:7px 11px}.mic.listening{background:#ec6b87;border-color:#d44562}
+.extra-word{margin:4px 0 9px;font-weight:800;color:#325774}.extra-word select{display:block;margin-top:4px;max-width:100%;min-height:45px;border:2px solid #74b5df;background:#eaf6ff;color:var(--blue);padding:8px;border-radius:11px;font-weight:800}.adult-note{font-size:.88rem;color:#4f6b7f;margin-top:6px;font-weight:700}
+dialog{border:3px solid #bdd7e9;border-radius:18px;padding:15px;max-width:min(94vw,750px);width:100%;max-height:min(83vh,840px);overflow:auto;box-shadow:0 14px 60px #152d4970}dialog::backdrop{background:#20334bcc}.dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:11px;position:sticky;top:-15px;background:#fff;padding:6px 2px 12px;z-index:2}.close{min-width:85px;background:#f5faff;border:2px solid #aacadc;border-radius:10px;font-weight:900;color:var(--blue)}.definition-card{border:2px solid #d9e8f3;border-radius:13px;padding:12px;margin:0 0 10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}.definition-word{font-size:1.04rem;font-weight:900;color:#173d61}.definition-row{display:grid;grid-template-columns:84px 1fr;gap:10px;margin-top:7px}.definition-row[role=button]{min-height:44px;padding:4px 6px;border-radius:8px;cursor:pointer}.definition-row[role=button]:hover,.definition-row[role=button]:focus-visible{background:rgba(124,92,191,.10);outline:none}.definition-label{color:#205e94;font-weight:900;background:#e8f4ff;border-radius:6px;padding:3px 5px;align-self:start;font-size:.78rem}.definition-row.example .definition-label{color:#257044;background:#e7f7ed}.definition-row.example .definition-copy{font-style:italic;color:#4f6576}
+.progress-box{border:2px solid var(--line);border-radius:15px;background:#fff;padding:13px 15px;margin:16px 0}.pips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pip{height:15px;min-width:15px;border-radius:50%;background:#dae1e9}.pip.answered{background:#5dca7e}.progress-label{font-weight:900;color:var(--blue)}.footer-buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:9px}.clear{background:#f7fafc;border:2px solid #b7cbd9;border-radius:11px;color:#44627b;padding:8px 12px;font-weight:850}.print{background:#7c5cbf;border:2px solid #6b48af;border-radius:11px;color:#fff;padding:8px 12px;font-weight:900}
+.speak-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:250;border:0;background:#e55b71;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 6px 30px #1234;font-weight:900}.speak-toast[hidden]{display:none}.sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(min-width:1280px){.reading-workspace{height:calc(100vh - 170px);min-height:560px}.pane{overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:1279px){.reading-workspace{grid-template-columns:1fr}}
+@media(max-width:730px){h1{font-size:1.48rem}.question{padding:11px}.passage-text{font-size:1rem}.definition-row{grid-template-columns:1fr;gap:3px}}
+@media(max-width:420px){body{padding:10px 8px 60px}.card-top{gap:6px}.qnum{height:38px;min-width:38px}.word-btn{font-size:.8rem}}
+#printSheet{display:none}
+@media print{@page{size:letter;margin:.65in}html,body{background:#fff!important;padding:0;margin:0;color:#111;font:10.5pt/1.45 Arial,sans-serif}.app,dialog,.speak-toast{display:none!important}#printSheet{display:block!important}#printSheet h1{font:bold 18pt Arial,sans-serif;margin:0 0 6px}#printSheet h2{font:bold 13pt Arial,sans-serif;margin:14px 0 5px}#printSheet p{margin:6px 0}#printSheet .print-q{break-inside:avoid;margin:0 0 12px}#printSheet .printed-answer{white-space:pre-wrap;border-bottom:1px solid #aaa;min-height:34px;padding:4px 1px 3px;margin:4px 0}#printSheet .print-meta{font-size:9pt}}
+</style></head><body><div class="app" id="app"></div><dialog id="definitionDlg" aria-label="Vocabulary definition"></dialog><button type="button" id="speakingToast" class="speak-toast" hidden>🔊 Reading aloud · tap to stop</button><div id="printSheet" aria-hidden="true"></div><div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div><script type="application/json" id="activityConfig">
+{
+ "meta": {
+  "lessonLabel": "9E",
+  "title": "Vocabulary in Context",
+  "passageTitle": "Water, Water Everywhere",
+  "instructions": "Answer each of the following questions with a sentence. If a question does not contain a vocabulary word from the lesson's word list, use one in your answer. Use each word only once.",
+  "wordListLabel": "Word List 9",
+  "storageKey": "ww6_lesson_9e_vocabulary_in_context_christina_2026_11_22_v1",
+  "backHref": "../index.html",
+  "backLabel": "← Back",
+  "bookLabel": "Wordly Wise 3000 · Book 6",
+  "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 9E",
+  "studentName": "Tina #14"
+ },
+ "words": [
+  {
+   "word": "accumulate",
+   "senses": [
+    {
+     "form": "accumulate",
+     "pos": "v",
+     "definition": "To increase in number or amount; to pile up, collect, or gather.",
+     "example": "An inch of snow accumulated overnight.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "aggravate",
+   "senses": [
+    {
+     "form": "aggravate",
+     "pos": "v",
+     "definition": "To make worse.",
+     "example": "The skater aggravated an old knee injury when she fell.",
+     "num": "1"
+    },
+    {
+     "form": "aggravate",
+     "pos": "v",
+     "definition": "To anger or annoy.",
+     "example": "That loud rock music from the club aggravates the neighbors.",
+     "num": "2"
+    },
+    {
+     "form": "aggravation",
+     "pos": "n",
+     "definition": "Annoyance; exasperation.",
+     "example": "My aggravation increased as the noisy construction continued outside my window.",
+     "num": "1"
+    },
+    {
+     "form": "aggravation",
+     "pos": "n",
+     "definition": "A source of annoyance or exasperation.",
+     "example": "Deer and rabbits are a continuous aggravation to rural gardeners.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "conserve",
+   "senses": [
+    {
+     "form": "conserve",
+     "pos": "v",
+     "definition": "To save by using carefully.",
+     "example": "Lower speed limits help conserve gasoline.",
+     "num": ""
+    },
+    {
+     "form": "conservation",
+     "pos": "n",
+     "definition": "The saving or protection of something through careful use.",
+     "example": "A plan for the conservation of water during the drought was unveiled at the town meeting.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "contaminate",
+   "senses": [
+    {
+     "form": "contaminate",
+     "pos": "v",
+     "definition": "To harm by contact with something undesirable.",
+     "example": "Chemicals spilled last year continue to contaminate the lake.",
+     "num": ""
+    },
+    {
+     "form": "contamination",
+     "pos": "n",
+     "definition": "The act of or result of contaminating.",
+     "example": "Salt used on the roads in winter could lead to the contamination of the river.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "diminish",
+   "senses": [
+    {
+     "form": "diminish",
+     "pos": "v",
+     "definition": "To make or become smaller or less; to reduce.",
+     "example": "The popcorn we ate after school diminished our hunger.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "drastic",
+   "senses": [
+    {
+     "form": "drastic",
+     "pos": "adj",
+     "definition": "Severe; extreme.",
+     "example": "Criminals receive drastic punishment in this new novel.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "extravagant",
+   "senses": [
+    {
+     "form": "extravagant",
+     "pos": "adj",
+     "definition": "Spending, costing, or using more than is required.",
+     "example": "Shawn’s buying lunch for everyone was an extravagant thing to do.",
+     "num": ""
+    },
+    {
+     "form": "extravagance",
+     "pos": "n",
+     "definition": "The quality of being wasteful or spending more than is necessary.",
+     "example": "Emma’s extravagance in early adulthood led to poverty later.",
+     "num": "1"
+    },
+    {
+     "form": "extravagance",
+     "pos": "n",
+     "definition": "A thing that costs more than one can afford.",
+     "example": "I admit the team jacket was an extravagance, but I couldn’t resist buying it.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "frugal",
+   "senses": [
+    {
+     "form": "frugal",
+     "pos": "adj",
+     "definition": "Careful in spending or using something.",
+     "example": "The bill for the splendid wedding ceremony shocked my frugal relatives.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "impurity",
+   "senses": [
+    {
+     "form": "impurity",
+     "pos": "n",
+     "definition": "Something that is harmful or dirty.",
+     "example": "Filtering removes the impurities from water.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "peril",
+   "senses": [
+    {
+     "form": "peril",
+     "pos": "n",
+     "definition": "Danger; something that is dangerous.",
+     "example": "The sailor understood the peril involved in a solo crossing of the Atlantic Ocean.",
+     "num": ""
+    },
+    {
+     "form": "imperil",
+     "pos": "v",
+     "definition": "To place in danger.",
+     "example": "A bad driver’s ineptness imperils the passengers.",
+     "num": ""
+    },
+    {
+     "form": "perilous",
+     "pos": "adj",
+     "definition": "Dangerous.",
+     "example": "An expedition into enemy territory could be perilous.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "perpetual",
+   "senses": [
+    {
+     "form": "perpetual",
+     "pos": "adj",
+     "definition": "Lasting or seeming to last forever or for a long time; continuous.",
+     "example": "A perpetual rain has been falling for nine days.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "resource",
+   "senses": [
+    {
+     "form": "resource",
+     "pos": "n",
+     "definition": "A supply that can be used when there is a need.",
+     "example": "Coal and lumber are natural resources.",
+     "num": "1"
+    },
+    {
+     "form": "resource",
+     "pos": "n",
+     "definition": "Skill in dealing with difficult situations.",
+     "example": "The teacher trusted us to be left to our own resources when she stepped outside to take a phone call.",
+     "num": "2"
+    },
+    {
+     "form": "resourceful",
+     "pos": "adj",
+     "definition": "Able to deal with difficult problems.",
+     "example": "A resourceful person will triumph over difficulties.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "substitute",
+   "senses": [
+    {
+     "form": "substitute",
+     "pos": "v",
+     "definition": "To replace one thing or person for another.",
+     "example": "Cooks sometimes substitute lemon for vinegar in salad dressing.",
+     "num": ""
+    },
+    {
+     "form": "substitute",
+     "pos": "n",
+     "definition": "Something or someone that replaces another.",
+     "example": "Luis will be the substitute in case another player is injured in the soccer match.",
+     "num": ""
+    },
+    {
+     "form": "substitute",
+     "pos": "adj",
+     "definition": "Acting in place of someone or something else.",
+     "example": "The substitute teacher tolerated the class’s antics.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "sustain",
+   "senses": [
+    {
+     "form": "sustain",
+     "pos": "v",
+     "definition": "To keep up; to support.",
+     "example": "Their firm belief that they would be rescued sustained them.",
+     "num": "1"
+    },
+    {
+     "form": "sustain",
+     "pos": "v",
+     "definition": "To suffer; to undergo.",
+     "example": "The driver of the wrecked car sustained serious injuries.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "vital",
+   "senses": [
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Necessary for continued life or prosperity.",
+     "example": "Clean water is vital for our health.",
+     "num": "1"
+    },
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Full of lively spirit.",
+     "example": "Nelson Mandela’s vital personality enabled him to survive years of imprisonment without bitterness.",
+     "num": "2"
+    },
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Of the greatest importance.",
+     "example": "It is vital that you make a decision immediately.",
+     "num": "3"
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "accumulate": [
+   "accumulate",
+   "accumulated",
+   "accumulates",
+   "accumulating"
+  ],
+  "aggravate": [
+   "aggravate",
+   "aggravated",
+   "aggravates",
+   "aggravating",
+   "aggravation"
+  ],
+  "conserve": [
+   "conserve",
+   "conserved",
+   "conservation"
+  ],
+  "contaminate": [
+   "contaminate",
+   "contaminated",
+   "contaminates",
+   "contamination"
+  ],
+  "diminish": [
+   "diminish",
+   "diminished",
+   "diminishing"
+  ],
+  "drastic": [
+   "drastic",
+   "drastically"
+  ],
+  "extravagant": [
+   "extravagant",
+   "extravagance"
+  ],
+  "frugal": [
+   "frugal",
+   "frugally"
+  ],
+  "impurity": [
+   "impurity",
+   "impurities"
+  ],
+  "peril": [
+   "peril",
+   "imperil",
+   "imperils",
+   "perilous"
+  ],
+  "perpetual": [
+   "perpetual",
+   "perpetually"
+  ],
+  "resource": [
+   "resource",
+   "resources",
+   "resourceful"
+  ],
+  "substitute": [
+   "substitute"
+  ],
+  "sustain": [
+   "sustain",
+   "sustained",
+   "sustainability"
+  ],
+  "vital": [
+   "vital"
+  ]
+ },
+ "passage": [
+  [
+   "What sets our planet apart from all the others? Pictures from space show Earth to be the blue planet. Its oceans come from the water that covers about three quarters of its surface. To the best of our knowledge, ours is the only planet that can sustain life, and water is the reason. You'd think we would treat something so vital to our lives as a valuable gift. Sadly, that has not been the case. Except during times of drought, when we realize how precious it is, water is something we take very much for granted.",
+   "The water that makes up Earth's rivers, oceans, and lakes is always in motion. As it is warmed by the sun, water evaporates into the air. The vapor forms clouds, leaving behind the impurities that were dissolved in the water. As the vapor cools, it forms water droplets that eventually fall as rain. The rainfall accumulates in Earth's different bodies of water. There it is heated by the sun and evaporates once more. This process is known as the water cycle. It has gone on perpetually since it started—about five hundred thousand years after Earth was formed. The water cycle is nature's way of recycling and renewing Earth's supply of clean water. For billions of years it worked well. However, with the growth of industry and the increase in population over the past two hundred years, the situation has changed drastically."
+  ],
+  [
+   "The standard of living that Americans enjoy exceeds anything our ancestors dreamed of. But the conveniences of daily life are accompanied by an enormous cost. In our eagerness to make progress, we have contaminated our rivers, oceans, and lakes by emptying the raw sewage from our toilets into them. We have aggravated the problem by allowing chemical pesticides and fertilizers used on our farms to flow into our water supplies. We have also dumped poisonous chemicals into landfills so that in many places the water lying under the ground imperils the health of those who eventually drink it. As a result, the amount of clean water is diminishing. Human beings have often demonstrated how resourceful they can be when there are problems to be solved. When we run out of something we need, we can usually find something else to take its place; however, there is no substitute for water. We have to learn to conserve this precious liquid as though our lives depend on it—because they do. An extravagant person is sometimes said to \"spend money like water.\" Now, however, the time has come for us to learn to be frugal and spend our water as carefully as a penny-pincher spends money."
+  ]
+ ],
+ "questions": [
+  "What are three things that can contaminate water?",
+  "What is the meaning of aggravate as it is used in the passage?",
+  "What three ways can you think of to practice water conservation?",
+  "What is the meaning of substitute as it is used in the passage?",
+  "What happens to the quantity of clean water as water pollution increases?",
+  "What is the meaning of vital as it is used in the passage?",
+  "What remains after the impurities have been removed from water?",
+  "How would you describe the taking of twenty-minute showers during a drought?",
+  "Why is water our most precious natural resource?"
+ ]
+}
+</script><script>
+'use strict';
+const CFG=JSON.parse(document.getElementById('activityConfig').textContent);
+const META=CFG.meta,QUESTIONS=CFG.questions,PASSAGE=CFG.passage,WORDS=CFG.words;
+const FORMS=CFG.formPairs||Object.fromEntries(WORDS.map(w=>[w.word,[w.word]]));
+const KEY=META.storageKey,TOTAL=QUESTIONS.length;
+const POS_NAMES={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=s=>esc(s).replace(/\n/g,'&#10;');
+document.title=META.printTitle+' · '+META.title;
+/* ---------- state ---------- */
+const initState=()=>({answers:QUESTIONS.map(()=>''),choices:QUESTIONS.map(()=>'')});
+function load(){try{const old=JSON.parse(localStorage.getItem(KEY));const x=initState();if(old&&Array.isArray(old.answers)&&old.answers.length===TOTAL){x.answers=old.answers.map(v=>String(v||''));if(Array.isArray(old.choices)&&old.choices.length===TOTAL)x.choices=old.choices.map(v=>String(v||''))}return x}catch(e){return initState()}}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){setLive('Answers cannot be saved in this browser. Export or print before closing.')}}
+function setLive(msg){$('liveStatus').textContent=msg}
+/* ---------- vocabulary matching ---------- */
+const wordMap={};Object.keys(FORMS).forEach(k=>FORMS[k].forEach(f=>wordMap[f.toLowerCase()]=k));
+const reVocab=new RegExp('\\b(?:'+Object.keys(wordMap).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
+function hasLessonWord(text){return (String(text).match(/\b[a-z]+\b/gi)||[]).some(w=>wordMap[w.toLowerCase()])}
+function vocabify(text){const src=String(text),rex=new RegExp(reVocab.source,'gi');let out='',last=0,m;while((m=rex.exec(src))){out+=esc(src.slice(last,m.index));out+='<button type="button" class="inline-vocab" data-def="'+attr(wordMap[m[0].toLowerCase()])+'" aria-label="Definition of '+attr(m[0])+'">'+esc(m[0])+'</button>';last=m.index+m[0].length}return out+esc(src.slice(last))}
+function complete(i){return Boolean(String(state.answers[i]||'').trim())&&(hasLessonWord(QUESTIONS[i])||Boolean(state.choices[i]))}
+/* ---------- speech out ---------- */
+const toast=$('speakingToast');let spoken=null;
+function cancelSpeak(){if('speechSynthesis' in window)window.speechSynthesis.cancel();spoken=null;toast.hidden=true}
+function speak(raw){const text=String(raw??'').replace(/\s+/g,' ').trim();if(!text)return;stopMic();cancelSpeak();if(!('speechSynthesis' in window)){setLive('Read-aloud is not available in this browser.');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.pitch=1.05;spoken=u;u.onend=u.onerror=()=>{if(spoken===u){spoken=null;toast.hidden=true}};toast.hidden=false;window.speechSynthesis.speak(u)}
+/* ---------- rendering ---------- */
+const posBadge=p=>'<span class="pos pos-'+attr(p)+'">'+esc(p)+'</span>';
+function wordBank(){return '<div class="word-grid">'+WORDS.map(w=>'<button type="button" class="word-btn" data-def="'+attr(w.word)+'">'+esc(w.word)+' '+[...new Set(w.senses.map(s=>s.pos))].map(posBadge).join('')+'</button>').join('')+'</div>'}
+function micButton(i){if(!MicCtor)return '<button type="button" class="mic" disabled aria-label="Dictation unavailable in this browser">🎙️ Unavailable</button>';return '<button type="button" class="mic" data-mic="'+i+'" aria-label="Start dictation for question '+(i+1)+'">🎙️ Dictate</button>'}
+function questionCard(q,i){const extra=!hasLessonWord(q);return '<section class="question" id="card-'+i+'"><div class="card-top"><span class="qnum">'+(i+1)+'</span><div class="qbody"><div class="q-title tap" role="button" tabindex="0" data-say="'+attr(q)+'">'+vocabify(q)+'</div>'+(extra?'<div class="extra-word"><label for="choice-'+i+'">Use one lesson word in your answer:</label><select id="choice-'+i+'" data-choice="'+i+'" aria-label="Choose a lesson vocabulary word for question '+(i+1)+'"><option value="">Choose a word…</option></select></div>':'')+'<label class="sr-only" for="answer-'+i+'">Answer for question '+(i+1)+'</label><textarea id="answer-'+i+'" data-text="'+i+'" placeholder="Write or dictate a complete sentence…" spellcheck="true" autocomplete="off">'+esc(state.answers[i])+'</textarea><div class="write-actions"><button type="button" class="secondary" data-read-answer="'+i+'">▶ Read my answer</button>'+micButton(i)+'</div></div><div class="tools"><button class="play" type="button" data-say="'+attr(q)+'" aria-label="Read question '+(i+1)+'">▶</button></div></div></section>'}
+function normalizePassage(paragraphs){return paragraphs.map(entry=>{const values=Array.isArray(entry)?entry:[entry];return values.flatMap(value=>{const text=String(value??'').trim();if(!text)return[];return text.split(/(?<=[.!?])\s+(?=[A-Z"'])/).map(s=>s.trim()).filter(Boolean)})})}
+function render(){
+  const passage=normalizePassage(PASSAGE);
+  const paragraphs=passage.map((sentences,i)=>'<section class="passage-card"><button class="play" type="button" data-say="'+attr(sentences.join(' '))+'" aria-label="Read paragraph '+(i+1)+'">▶</button><div class="passage-text">'+sentences.map(s=>'<span class="sentence" tabindex="0" role="button" data-say="'+attr(s)+'" aria-label="Read sentence">'+vocabify(s)+'</span>').join(' ')+'</div></section>').join('');
+  $('app').innerHTML='<header><div><p class="eyebrow">'+esc(META.bookLabel)+'</p><h1>Lesson '+esc(META.lessonLabel)+' · '+esc(META.title)+'</h1></div><a class="back" href="'+attr(META.backHref)+'">'+esc(META.backLabel)+'</a></header>'
+  +'<main class="reading-workspace"><section class="pane" aria-label="Reading passage"><div class="pane-head"><h2>📖 '+esc(META.passageTitle)+'</h2><span class="brief-help">Tap a sentence or ▶ paragraph</span></div><div class="pane-content">'+paragraphs+'</div></section>'
+  +'<section class="pane" aria-label="Questions"><div class="pane-head"><h2>✍️ Questions</h2><span id="headerProgress" class="brief-help"></span></div><div class="pane-content"><button class="instructions" type="button" data-say="'+attr(META.instructions)+'">🔊 '+esc(META.instructions)+'</button><details class="reading-bank"><summary>📖 Show / hide '+esc(META.wordListLabel)+'</summary>'+wordBank()+'</details>'+QUESTIONS.map(questionCard).join('')
+  +'<div class="progress-box"><div class="progress-label" id="progressText"></div><div class="pips" id="progressPips" aria-label="Question progress"></div><p class="adult-note">Open-ended sentences are reviewed by an adult. Answers are saved as you type or dictate.</p><div class="footer-buttons"><button class="clear" type="button" id="clearBtn" data-action="clear">🗑️ Clear all responses</button><button class="print" type="button" data-action="print">🖨️ Export / Print</button></div></div></div></section></main>';
+  updateChoiceMenus();refreshProgress();
+}
+function refreshProgress(){const n=QUESTIONS.filter((_,i)=>complete(i)).length;$('progressText').textContent=n+' of '+TOTAL+' answered · adult review';$('headerProgress').textContent=n+' / '+TOTAL+' answered';$('progressPips').innerHTML=QUESTIONS.map((_,i)=>'<span class="pip '+(complete(i)?'answered':'')+'" title="Question '+(i+1)+': '+(complete(i)?'answered':'unanswered')+'"></span>').join('')}
+function updateChoiceMenus(){const claimed=new Set(state.choices.filter(x=>x&&x!=='__different__'));QUESTIONS.forEach((q,i)=>{const el=$('choice-'+i);if(!el)return;const old=state.choices[i]||'';const words=WORDS.map(x=>x.word).filter(x=>x===old||!claimed.has(x));el.innerHTML='<option value="">Choose a word…</option>'+words.map(w=>'<option value="'+attr(w)+'">'+esc(w)+'</option>').join('')+'<option value="__different__">Choose a different word…</option>';el.value=old})}
+/* ---------- definitions ---------- */
+const dlg=$('definitionDlg');
+function openDefinition(word){const w=WORDS.find(x=>x.word===word);if(!w)return;cancelSpeak();const cards=w.senses.map(s=>{const say=s.form+'. '+(POS_NAMES[s.pos]||s.pos)+'. '+(s.num?'Meaning '+s.num+'. ':'')+'Definition: '+s.definition+' Example: '+s.example;return '<div class="definition-card"><button type="button" class="play" data-say="'+attr(say)+'" aria-label="Read definition and example">▶</button><div><div class="definition-word">'+esc(s.form)+' '+posBadge(s.pos)+(s.num?' · Sense '+esc(s.num):'')+'</div><div class="definition-row" role="button" tabindex="0" data-say="'+attr(s.definition)+'" aria-label="Read definition aloud"><span class="definition-label">Definition</span><span>'+esc(s.definition)+'</span></div><div class="definition-row example" role="button" tabindex="0" data-say="'+attr(s.example)+'" aria-label="Read example aloud"><span class="definition-label">Example</span><span class="definition-copy">'+esc(s.example)+'</span></div></div></div>'}).join('');dlg.innerHTML='<div class="dialog-heading"><h2>'+esc(w.word)+'</h2><button type="button" class="close" data-action="closeDef">✕ Close</button></div>'+cards;dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',cancelSpeak);
+/* ---------- dictation ---------- */
+const MicCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recorder=null,recordingButton=null,listening=false,micTarget=null;
+function micIdle(btn){if(btn){btn.classList.remove('listening');btn.textContent='🎙️ Dictate';btn.setAttribute('aria-label','Start dictation for question '+(Number(btn.dataset.mic)+1))}}
+function stopMic(){listening=false;if(recorder){const r=recorder;recorder=null;try{r.stop()}catch(e){}}micIdle(recordingButton);recordingButton=null;micTarget=null}
+function appendDictation(area,text){const t=String(text||'').trim();if(!t)return;const cur=area.value.replace(/\s+$/,'');area.value=cur?cur+' '+t:t;area.dispatchEvent(new Event('input',{bubbles:true}))}
+function startRecognition(){const r=new MicCtor();recorder=r;r.lang='en-US';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{let add='';for(let j=e.resultIndex;j<e.results.length;j++)if(e.results[j].isFinal)add+=e.results[j][0].transcript+' ';if(micTarget)appendDictation(micTarget,add)};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;const denied=e.error==='not-allowed'||e.error==='service-not-allowed';setLive(denied?'The microphone is blocked. Allow microphone access in the browser, or type your answer.':'Dictation stopped. You can still type your answer.');stopMic()};
+  r.onend=()=>{if(recorder!==r)return;if(listening){try{startRecognition();return}catch(err){}}stopMic()};
+  r.start()}
+function toggleMic(i,btn){if(recordingButton===btn){stopMic();setLive('Dictation stopped.');return}stopMic();if(!MicCtor){setLive('Dictation is not available in this browser. You can still type your answer.');return}cancelSpeak();try{listening=true;recordingButton=btn;micTarget=$('answer-'+i);btn.classList.add('listening');btn.textContent='■ Stop recording';btn.setAttribute('aria-label','Stop dictation for question '+(i+1));setLive('Listening. Say your sentence.');startRecognition()}catch(e){setLive('Dictation could not start. You can still type your answer.');stopMic()}}
+/* ---------- clear / print ---------- */
+let clearArmed=false,clearTimer=null;
+function clearTwice(){if(!clearArmed){clearArmed=true;const b=$('clearBtn');b.textContent='Tap again to clear every answer';b.style.borderColor='#d94f58';setLive('Tap Clear again to remove all answers.');clearTimer=setTimeout(()=>{clearArmed=false;const c=$('clearBtn');if(c){c.textContent='🗑️ Clear all responses';c.style.borderColor=''}},4000);return}clearTimeout(clearTimer);clearArmed=false;stopMic();cancelSpeak();state=initState();try{localStorage.removeItem(KEY)}catch(e){}render();setLive('All answers cleared.')}
+function exportPrint(){cancelSpeak();stopMic();const passage=normalizePassage(PASSAGE);const body='<h2>'+esc(META.passageTitle)+'</h2>'+passage.map(p=>'<p>'+esc(p.join(' '))+'</p>').join('')+'<h2>Questions</h2>'+QUESTIONS.map((q,i)=>'<div class="print-q"><strong>'+(i+1)+'. '+esc(q)+'</strong><div class="printed-answer">'+esc(state.answers[i])+'</div>'+(state.choices[i]?'<small>Vocabulary choice: '+esc(state.choices[i]==='__different__'?'Chosen in written response':state.choices[i])+'</small>':'')+'</div>').join('');$('printSheet').innerHTML='<h1>'+esc(META.printTitle)+'</h1><div class="print-meta"><strong>'+esc(META.title)+'</strong> · Name: '+esc(META.studentName)+'</div><p>'+esc(META.instructions)+'</p>'+body;window.print()}
+/* ---------- events ---------- */
+toast.addEventListener('click',cancelSpeak);
+document.addEventListener('click',e=>{
+  const def=e.target.closest('[data-def]');if(def){openDefinition(def.dataset.def);return}
+  const ra=e.target.closest('[data-read-answer]');if(ra){const t=String(state.answers[Number(ra.dataset.readAnswer)]||'').trim();speak(t||'No answer entered yet.');return}
+  const mic=e.target.closest('[data-mic]');if(mic){toggleMic(Number(mic.dataset.mic),mic);return}
+  const act=e.target.closest('[data-action]');if(act){const a=act.dataset.action;if(a==='closeDef')dlg.close();else if(a==='clear')clearTwice();else if(a==='print')exportPrint();return}
+  const say=e.target.closest('[data-say]');if(say){speak(say.dataset.say)}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(el.getAttribute&&el.getAttribute('role')==='button'&&el.dataset.say&&!el.matches('button')){e.preventDefault();speak(el.dataset.say)}});
+document.addEventListener('input',e=>{const k=e.target.dataset.text;if(k!==undefined){state.answers[Number(k)]=e.target.value;save();refreshProgress()}});
+document.addEventListener('change',e=>{const c=e.target.dataset.choice;if(c!==undefined){state.choices[Number(c)]=e.target.value;save();updateChoiceMenus();refreshProgress()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()});
+render();
+</script></body></html>

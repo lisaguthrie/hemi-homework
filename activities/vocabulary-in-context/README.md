@@ -23,7 +23,8 @@ The template ships with the Lesson 7E content as a worked example; replace every
 
 - Passage and questions side by side on wide screens (each pane scrolls independently); stacked on tablets and phones
 - Tap a sentence, a ▶ paragraph, a question, or the directions to hear it; tap any highlighted vocabulary word (passage, question, or word bank) for its definition and example
-- Questions that do not already contain a lesson word get a **"Use one lesson word"** menu; words already chosen for another question are removed from the other menus ("Choose a different word…" is always available) — this enforces "use each word only once"
+- Questions that do not already contain a lesson word get a **"Use one lesson word"** menu; words that appear in any question (in any form listed in `formPairs`) are never offered, and words already chosen for another question are removed from the other menus ("Choose a different word…" is always available) — this supports "use each word only once"
+- Highlighted vocabulary words are at least 44 px tall tap targets
 - 🎙️ Dictate per question: continuous listening that auto-restarts if the browser ends the session, ignores silence, appends finished phrases, stops when reading aloud starts or the tab is hidden, and reports a blocked microphone. Disabled where the browser has no speech recognition (typing always works)
 - ▶ Read my answer reads the student's sentence back
 - No scoring or checks: answers are original writing for an adult to review. Progress pips count a question as answered once it has text (and a chosen lesson word where required)

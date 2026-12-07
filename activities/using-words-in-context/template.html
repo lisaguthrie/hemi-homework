@@ -1,347 +1,1080 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Using Words in Context</title>
-<style>
-:root{--ink:#203246;--blue:#176da5;--blue-soft:#eaf5fc;--green:#247a45;--green-soft:#e9f8ee;--amber:#9a5700;--amber-soft:#fff4e5;--line:#d8e2ec;--muted:#607487}
-*{box-sizing:border-box}
-body{margin:0;padding:18px 14px 44px;background:#f2f7fb;color:var(--ink);font:600 17px/1.5 "Nunito",Arial,sans-serif}
-main{max-width:760px;margin:auto;display:grid;gap:14px}
-h1{margin:0;text-align:center;color:var(--blue);font-size:1.8rem}
-.subtitle{text-align:center;color:var(--muted);margin-top:-10px}
-.instructions,.panel,.word-card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 10px #20324612}
-.instructions{background:var(--blue);color:white;text-align:center;border:0;width:100%;font:inherit;cursor:pointer}
-.progress{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.pips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.pip{width:13px;height:13px;border-radius:50%;background:#d8e0e8}
-.pip.answered{background:#8cc3ec;border:1px solid #5a9fd0}.pip.correct{background:#56ad75;border:1px solid #2da65a}.pip.attention{background:#e85d4f;border:1px solid #c0392b}
-.adult-unlock-btn,.adult-code-action{min-height:44px;padding:8px 14px;border:2px solid #b6c9d9;border-radius:11px;background:#f7fbff;color:var(--blue);font:inherit;font-weight:800;cursor:pointer}
-.adult-unlock-panel{padding:12px;border:2px solid #cfe2ef;border-radius:12px;background:#fbfdff}
-.adult-unlock-panel[hidden],.adult-unlock-btn[hidden]{display:none}
-.adult-code-input{display:block;min-height:44px;width:min(100%,220px);margin:6px 0 10px;padding:8px 10px;border:2px solid var(--blue);border-radius:9px;font:inherit}
-.warning{padding:12px;border:2px solid #e8ad5e;border-radius:11px;background:#fff4df;color:#784216}
-.warning[hidden]{display:none}
-#progressText{font-size:.9rem;color:var(--blue)}
-.word-card{display:grid;gap:12px}
-.word-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.word-name{font-size:1.2rem;color:var(--blue);border:0;background:var(--blue-soft);padding:5px 12px;border-radius:10px;font:inherit;cursor:pointer}
-.definition{color:var(--muted);font-size:.95rem;flex:1;min-width:180px}
-.sentence{margin:0;font-size:1.08rem;line-height:1.65;padding:8px 2px;cursor:pointer;border-radius:8px}
-.sentence:focus{outline:3px solid #e4c44a}
-.sentence-row{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
-.row-top{display:flex;align-items:flex-start;gap:10px}
-.letter{color:var(--muted);min-width:28px}
-.sentence{flex:1}
-.choices{display:flex;gap:10px}
-.choice{flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer}
-.choice[aria-pressed=true][data-answer=C]{background:var(--green-soft);border-color:#56ad75;color:var(--green)}
-.choice[aria-pressed=true][data-answer=I]{background:var(--amber-soft);border-color:#e6a04c;color:var(--amber)}
-.status{min-height:1.5em;font-size:.9rem;color:var(--muted)}
-.status.good{color:var(--green)}.status.hint{color:var(--amber)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.action{border:0;border-radius:12px;padding:12px 16px;min-height:46px;background:var(--blue);color:white;font:inherit;cursor:pointer}
-.action.secondary{background:#e8eef4;color:var(--ink)}
-.action:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:.9rem;color:var(--muted)}
-.hidden{display:none!important}
-#complete{background:var(--green-soft);color:var(--green);padding:16px;border-radius:14px;text-align:center}
-@media print{body{background:white;padding:0}.instructions,.actions,.choices,.progress,.note{display:none!important}.word-card,.panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.sentence{cursor:default}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using Words in Context</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #e0f4ff;
+      --bg-end: #f0e8ff;
+      --card-bg: #fff;
+      --text: #1a2a3a;
+      --muted: #526b80;
+      --blue: #1a6fa8;
+      --border: #d9e8f3;
+      --gold: #fff3c4;
+      --gold-border: #e6c800;
+      --green: #5dca7e;
+      --hint: #ffeedd;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 17px 15px 60px;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+      font: 600 1rem/1.45 'Nunito', Arial, sans-serif;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
+      outline: 3px solid #8051b0;
+      outline-offset: 3px;
+    }
+    h1, h2, h3 { font-family: 'Fredoka One', 'Arial Rounded MT Bold', Arial, sans-serif; font-weight: 400; }
+    h1 { margin: 4px 0 3px; font-size: 1.9rem; line-height: 1.18; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: .35rem 0; }
+    .app { max-width: 900px; margin: 0 auto; }
+    .eyebrow {
+      margin: 0;
+      color: var(--blue);
+      font-size: .83rem;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .subtitle { margin: 5px 0 15px; color: var(--muted); font-weight: 700; }
+    .instructions {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 2px solid #b7dafa;
+      border-radius: 15px;
+      background: #e8f4ff;
+      color: #17496d;
+      text-align: left;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .bank-panel, .question-card, .progress, .check-panel {
+      border: 2px solid var(--border);
+      border-radius: 17px;
+      background: var(--card-bg);
+      box-shadow: 0 4px 17px #20365615;
+    }
+    .bank-panel {
+      position: sticky;
+      top: 5px;
+      z-index: 15;
+      margin: 10px 0 15px;
+      padding: 9px 10px;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(8px);
+    }
+    .bank-title { margin-bottom: 7px; color: var(--blue); font-size: .86rem; font-weight: 900; }
+    .word-bank { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+    .bank-word {
+      display: flex;
+      min-width: 0;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 3px;
+      border: 2px solid var(--gold-border);
+      border-radius: 10px;
+      background: var(--gold);
+      color: #5a3a00;
+      font-size: .88rem;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    .bank-word:hover, .headword:hover { background: #ffe791; }
+    .pos {
+      display: inline-block;
+      min-width: 24px;
+      padding: 2px 5px;
+      border: 1.5px solid;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+    }
+    .pos-n { border-color: #b9cdf4; background: #e8f0ff; color: #2457a7; }
+    .pos-v { border-color: #b8dfc5; background: #e7f7ed; color: #257044; }
+    .pos-adj { border-color: #f0c79b; background: #fff0df; color: #9a4c00; }
+    .question-card { margin: 0 0 13px; padding: 15px; overflow: hidden; }
+    .card-heading { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 8px; }
+    .qnum {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #e8f4ff;
+      color: var(--blue);
+      font-weight: 900;
+    }
+    .headword {
+      min-height: 44px;
+      padding: 7px 13px;
+      border: 2px solid var(--gold-border);
+      border-radius: 11px;
+      background: var(--gold);
+      color: #5a3a00;
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+    .group-play {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #123d20;
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 2px 8px #5dca7e55;
+    }
+    .group-play:hover { background: #3aaa5a; color: white; }
+    .spacer { flex: 1; }
+    .sentence-row { padding: 9px 0; border-top: 1px solid #edf1f5; }
+    .sentence-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .sentence-text {
+      display: flex;
+      min-width: 0;
+      min-height: 44px;
+      align-items: center;
+      padding: 3px 1px;
+      border-radius: 9px;
+      line-height: 1.63;
+      cursor: pointer;
+    }
+    .sentence-text:hover { background: #f4faff; }
+    .sentence-text .letter { flex: 0 0 auto; margin-right: 7px; color: var(--muted); font-weight: 900; }
+    .sentence-text strong { font-weight: 900; }
+    .binary-controls { display: flex; align-items: center; gap: 5px; }
+    .binary-btn {
+      min-width: 91px;
+      min-height: 44px;
+      padding: 5px 9px;
+      border: 2px solid #b8d0e4;
+      border-radius: 11px;
+      background: #f7fbff;
+      color: #1e557b;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .binary-btn[aria-pressed="true"] {
+      border-color: #2aaa56;
+      background: #d0f5e0;
+      color: #145b30;
+      box-shadow: 0 0 0 2px #a6e4bb inset;
+    }
+    .binary-btn small { font-weight: 750; }
+    .row-status {
+      min-height: 0;
+      margin: 3px 0 0 30px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-size: .86rem;
+      font-weight: 900;
+    }
+    .row-status[hidden] { display: none; }
+    .row-status.correct { background: #d0f5e0; color: #1d7a40; }
+    .row-status.attention { background: var(--hint); color: #92420d; }
+    .row-status.unanswered, .row-status.revised {
+      border: 1px dashed #adb6c2;
+      background: #f0f2f5;
+      color: #5b6470;
+    }
+    .status-speak {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 3px 6px;
+      border: 0;
+      background: transparent;
+    }
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      padding: 11px 15px;
+      font-weight: 900;
+    }
+    .pips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pip { width: 15px; height: 15px; border: 1px solid #c4ced6; border-radius: 50%; background: #dce0e8; }
+    .pip.answered { border-color: #5a9fd0; background: #8cc3ec; }
+    .pip.correct { border-color: #2da65a; background: var(--green); }
+    .pip.attention { border-color: #c0392b; background: #e85d4f; }
+    .check-panel { margin: 12px 0; padding: 15px; }
+    .check-panel p { margin: 3px 0 8px; color: var(--muted); font-weight: 800; }
+    .action-btn, .export-btn, .clear-btn, .warning-btn {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+    .action-btn {
+      border: 2px solid #c5ae67;
+      background: linear-gradient(180deg, #ffedb2, #ffd86a);
+      color: #604900;
+    }
+    .export-btn { border: 2px solid #9dccee; background: #e8f4ff; color: var(--blue); }
+    .clear-btn { border: 2px solid #b7c4d0; background: white; color: var(--muted); }
+    .warning {
+      margin-top: 10px;
+      padding: 12px;
+      border: 2px solid #e8ad5e;
+      border-radius: 11px;
+      background: #fff4df;
+      color: #784216;
+    }
+    .warning-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 9px; }
+    .warning-btn { border: 2px solid #b88a4d; background: white; color: #654217; }
+    .adult-unlock-btn, .adult-code-action {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 2px solid #b6c9d9;
+      border-radius: 11px;
+      background: #f7fbff;
+      color: var(--blue);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .adult-unlock-btn { margin-top: 10px; }
+    .adult-unlock-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border: 2px solid #cfe2ef;
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+    .adult-unlock-panel[hidden], .adult-unlock-btn[hidden] { display: none; }
+    .adult-code-input {
+      display: block;
+      min-height: 44px;
+      width: min(100%, 220px);
+      margin: 6px 0 10px;
+      padding: 8px 10px;
+      border: 2px solid var(--blue);
+      border-radius: 9px;
+      font: inherit;
+    }
+    .check-actions, .footer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-actions { margin: 14px 0; }
+    .speaking-toast {
+      position: fixed;
+      z-index: 100;
+      bottom: 20px;
+      left: 50%;
+      padding: 10px 24px;
+      border-radius: 30px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 4px 20px #0003;
+      transform: translate(-50%, 80px);
+      transition: transform .3s ease;
+      pointer-events: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .speaking-toast.visible { transform: translate(-50%, 0); pointer-events: auto; }
+    .definition-dialog {
+      width: min(94vw, 700px);
+      max-height: 86vh;
+      padding: 15px;
+      border: 3px solid #bdd7e9;
+      border-radius: 18px;
+      background: white;
+      color: var(--text);
+    }
+    .definition-dialog::backdrop { background: #18304788; }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 2px solid #b7c4d0;
+      border-radius: 11px;
+      background: white;
+      color: var(--muted);
+      font-weight: 900;
+    }
+    .def-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: #fbfdff;
+      line-height: 1.45;
+    }
+    .def-play {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #153b20;
+      font-size: 1rem;
+      font-weight: 900;
+      box-shadow: 0 2px 8px #5dca7e55;
+    }
+    .def-word { margin-bottom: 8px; color: #173e58; font-size: 1.02rem; font-weight: 900; }
+    .def-part { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 8px; margin: 7px 0; }
+    .def-part[role="button"] { min-height: 44px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+    .def-part[role="button"]:hover, .def-part[role="button"]:focus-visible { background: #7c5cbf1a; }
+    .def-label { padding: 4px 7px; border-radius: 8px; background: #e8f4ff; color: var(--blue); font-weight: 900; text-align: center; }
+    .def-copy { padding: 4px 0; font-weight: 750; }
+    .def-example .def-label { background: #e9f8ee; color: #376944; }
+    .def-example .def-copy { color: #405464; font-style: italic; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    [hidden] { display: none !important; }
+    .topnav { margin-bottom: 8px; }
+    .back-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 2px solid #a7c8dd;
+      border-radius: 12px;
+      background: white;
+      color: var(--blue);
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .pos-adv { border-color: #d4c2ee; background: #f2eaff; color: #5f3a96; }
+    .print-only { display: none; }
+    .print-answer { display: none; }
+    @media (max-width: 760px) {
+      .word-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px 9px 50px; }
+      .bank-panel { top: 4px; padding: 8px; }
+      .word-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .bank-word { font-size: .84rem; }
+      .question-card { padding: 12px; }
+      .sentence-line { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .binary-controls { padding-left: 29px; }
+      .binary-btn { flex: 1; }
+      .row-status { margin-left: 29px; }
+      .def-part { grid-template-columns: 78px minmax(0, 1fr); }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body { padding: 0; background: white; color: #111; font-size: 11pt; }
+      .app { max-width: none; }
+      .print-only { display: block; margin: 5px 0; font-weight: 900; }
+      .screen-only, .bank-panel, .progress, .check-panel, .footer-actions,
+      .binary-controls, .row-status, .group-play, .speaking-toast, dialog { display: none !important; }
+      .instructions { min-height: 0; margin: 4px 0 8px; padding: 0; border: 0; background: transparent; color: #111; font-weight: 700; }
+      .listen-icon { display: none; }
+      .question-card { margin: 0 0 10px; padding: 8px 0; border: 0; border-bottom: 1px solid #bbb; border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .card-heading { margin-bottom: 2px; }
+      .headword { padding: 0; border: 0; background: transparent; color: #111; font-size: 1rem; }
+      .sentence-row { padding: 3px 0; border: 0; }
+      .sentence-text { min-height: 0; padding: 0; cursor: default; }
+      .sentence-text:hover { background: transparent; }
+      .print-answer { display: inline; grid-column: 2; grid-row: 1; min-width: 35px; margin-left: 10px; text-align: center; }
+      .print-answer strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+      .bank-panel { position: static; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1 id="pageTitle">Using Words in Context</h1>
-    <p class="subtitle" id="pageSubtitle"></p>
-  </header>
-  <button class="instructions" id="instructions" type="button">🔊 Listen to the directions</button>
-  <section class="panel progress" aria-label="Activity progress">
-    <div class="pips" id="pips"></div>
-    <span id="progressText" aria-live="polite">0 answered</span>
-  </section>
-  <div id="activity"></div>
-  <section class="panel actions">
-    <button class="action" id="checkButton" type="button">Check answers</button>
-    <button class="action secondary" id="resetButton" type="button">Clear answers</button>
-    <button class="action secondary" id="printButton" type="button">Print</button>
-  </section>
-  <section class="warning" id="incompleteWarning" role="status" aria-live="polite" hidden>
-    <div id="missingText"></div>
-    <div class="actions" style="margin-top:9px">
-      <button class="action secondary" id="keepWorking" type="button">Keep working</button>
-      <button class="action secondary" id="checkAnyway" type="button">Check anyway · use 1 check</button>
+  <main class="app">
+    <nav class="topnav screen-only" id="topnav" hidden><a class="back-link" id="backLink"></a></nav>
+
+    <header>
+      <p class="eyebrow" id="bookLabel"></p>
+      <p class="eyebrow" id="lessonLabel"></p>
+      <h1 id="pageTitle">Using Words in Context</h1>
+      <p class="print-only" id="printName"></p>
+      <p class="subtitle screen-only" id="pageSubtitle"></p>
+    </header>
+
+    <button class="instructions" id="instructions" type="button">
+      <span class="listen-icon" aria-hidden="true">🔊 </span><span id="instructionsText"></span>
+    </button>
+
+    <aside class="bank-panel" aria-label="Lesson word list">
+      <div class="bank-title" id="bankTitle"></div>
+      <div class="word-bank" id="wordBank"></div>
+    </aside>
+
+    <section class="progress" aria-label="Worksheet progress">
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <span id="progressText" aria-live="polite">0 / 0 answered</span>
+    </section>
+
+    <div id="questions"></div>
+
+    <section class="check-panel screen-only" aria-label="Check all responses">
+      <h2>Check your responses</h2>
+      <p id="checksRemaining">3 checks left</p>
+      <div class="check-actions">
+        <button class="action-btn" id="checkButton" type="button">Check all responses</button>
+        <button class="export-btn" id="printButton" type="button">🖨️ Export / Print</button>
+      </div>
+      <div class="warning" id="incompleteWarning" role="status" aria-live="polite" hidden>
+        <div id="missingText"></div>
+        <div class="warning-actions">
+          <button class="warning-btn" id="keepWorking" type="button">Keep working</button>
+          <button class="warning-btn" id="checkAnyway" type="button">Check anyway · use 1 check</button>
+        </div>
+      </div>
+      <button id="adultUnlockButton" class="adult-unlock-btn" type="button" hidden
+              aria-expanded="false" aria-controls="adultUnlockPanel">🔒 Adult: add one check</button>
+      <div id="adultUnlockPanel" class="adult-unlock-panel" hidden>
+        <label for="adultCheckCode">Adult code</label>
+        <input id="adultCheckCode" class="adult-code-input" type="password"
+               inputmode="numeric" autocomplete="off" aria-describedby="adultUnlockMessage">
+        <button class="adult-code-action" id="adultUnlockSubmit" type="button">Unlock one check</button>
+        <button class="adult-code-action" id="adultUnlockCancel" type="button">Cancel</button>
+        <p id="adultUnlockMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="footer-actions screen-only">
+      <button class="clear-btn" id="clearButton" type="button">🗑️ Clear all responses</button>
     </div>
-  </section>
-  <button id="adultUnlockButton" class="adult-unlock-btn" type="button" hidden aria-expanded="false" aria-controls="adultUnlockPanel">🔒 Adult: add one check</button>
-  <div id="adultUnlockPanel" class="adult-unlock-panel" hidden>
-    <label for="adultCheckCode">Adult code</label>
-    <input id="adultCheckCode" class="adult-code-input" type="password" inputmode="numeric" autocomplete="off" aria-describedby="adultUnlockMessage">
-    <button class="adult-code-action" id="adultUnlockSubmit" type="button">Unlock one check</button>
-    <button class="adult-code-action" id="adultUnlockCancel" type="button">Cancel</button>
-    <p id="adultUnlockMessage" role="status" aria-live="polite"></p>
-  </div>
-  <p class="note">Choose C if the vocabulary word is used correctly. Choose I if it is not. You can change an answer before checking.</p>
-  <div id="complete" class="hidden" role="status" aria-live="polite"></div>
-</main>
-<script id="activityConfig" type="application/json">
+    <div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog class="definition-dialog" id="definitionDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <h2 id="dialogTitle"></h2>
+      <button class="modal-close" id="closeDialog" type="button">✕ Close</button>
+    </div>
+    <div id="definitionCards"></div>
+  </dialog>
+  <div class="speaking-toast" id="speakingToast" role="status" aria-live="polite" title="Tap to stop">🔊 <span>Reading aloud…</span></div>
+
+  <!-- All lesson content lives here. For a new activity, edit only this JSON block. -->
+  <script type="application/json" id="activityConfig">
 {
   "meta": {
     "title": "Using Words in Context",
-    "subtitle": "Wordly Wise · Lesson 6A",
-    "instructions": "Listen to each sentence. Choose C if the vocabulary word is used correctly. Choose I if it is used incorrectly. You can listen to a sentence again by tapping it.",
-    "storageKey": "using_words_in_context_lesson_6a_v1",
+    "bookLabel": "Wordly Wise 3000 · Book 6",
+    "lessonLabel": "Lesson 0A",
+    "subtitle": "Tap a sentence to hear it. Tap a word in the list for its definition.",
+    "instructions": "Read the following sentences. If the word in bold is used correctly, write C on the line. If the word is used incorrectly, write I on the line.",
+    "wordListLabel": "Word List 0",
+    "storageKey": "ww6_lesson_0a_using_words_in_context_sample_v1",
     "speechRate": 0.88,
     "speechPitch": 1.05,
-    "maxChecks": 3
+    "maxChecks": 3,
+    "studentName": "Tina #14",
+    "backHref": "",
+    "backLabel": "← Back"
   },
   "words": [
-    /*
-      CONTENT CONFIGURATION
-      Add one object per vocabulary word.
-      Add as many sentence objects as needed under each word.
-      correctUse is true when the word is used correctly and false when it is used incorrectly.
-      hint should explain the relevant meaning without saying "wrong".
-      Example:
-      {
-        "word": "sample",
-        "definition": "A small part that represents a larger whole.",
-        "sentences": [
-          { "text": "The scientist tested a sample of the water.", "correctUse": true, "hint": "A sample is a small amount taken for testing." },
-          { "text": "She used a sample to mean the entire ocean.", "correctUse": false, "hint": "A sample is only a small part, not the whole." }
-        ]
-      }
-    */
+    {
+      "word": "sample",
+      "senses": [
+        {
+          "form": "sample",
+          "pos": "n",
+          "num": "",
+          "definition": "A small part that shows what the whole is like.",
+          "example": "The scientist tested a sample of the water."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "word": "sample",
+      "sentences": [
+        {
+          "text": "We tasted a sample of the cheese.",
+          "target": "sample",
+          "correctUse": true,
+          "hint": "A sample is a small part of something."
+        },
+        {
+          "text": "She drank a sample of the entire ocean.",
+          "target": "sample",
+          "correctUse": false,
+          "hint": "A sample is only a small part, not the whole."
+        }
+      ]
+    }
   ]
 }
-</script>
-<script>
-(() => {
-  "use strict";
-  const config = JSON.parse(document.getElementById("activityConfig").textContent.replace(/\/\*[\s\S]*?\*\//g, ""));
-  const meta = config.meta || {};
-  const words = Array.isArray(config.words) ? config.words : [];
-  const total = words.reduce((n, w) => n + (Array.isArray(w.sentences) ? w.sentences.length : 0), 0);
-  const key = meta.storageKey || "using_words_in_context_v1";
-  const maxChecks = Number(meta.maxChecks || 3);
-  const ADULT_UNLOCK_CODE = "17931793"; // Public in source; not visible in the normal UI.
-  let checks = 0;
-  let extraChecks = 0;
-  let answers = {};
-  let statuses = {};  // id -> "correct" | "attention" | "unanswered" (absent = unchecked)
-  let revised = {};   // id -> true when changed since the last check
+  </script>
 
-  const $ = id => document.getElementById(id);
-  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  function speak(text) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(String(text));
-    utterance.rate = Number(meta.speechRate || 0.88);
-    utterance.pitch = Number(meta.speechPitch || 1.05);
-    window.speechSynthesis.speak(utterance);
-  }
-  function flatItems() {
-    const items = [];
-    words.forEach((word, wi) => (word.sentences || []).forEach((sentence, si) => {
-      items.push({id:`${wi}-${si}`, word, sentence, wordIndex:wi, sentenceIndex:si});
+  <script>
+    const CONFIG = JSON.parse(document.getElementById('activityConfig').textContent);
+    const META = CONFIG.meta || {};
+    const WORDS = CONFIG.words || [];
+    const GROUPS = CONFIG.questions || [];
+    const STORAGE_KEY = META.storageKey || 'using_words_in_context_v1';
+    const MAX_CHECKS = Number(META.maxChecks || 3);
+    const ADULT_UNLOCK_CODE = '17931793'; // Public in source; not visible in the normal UI.
+    const SPEECH_RATE = Number(META.speechRate || 0.88);
+    const SPEECH_PITCH = Number(META.speechPitch || 1.05);
+
+    // One entry per sentence, in page order. A question may hold any number of sentences.
+    const ITEMS = [];
+    GROUPS.forEach((group, groupIndex) => group.sentences.forEach((sentence, sentenceIndex) => {
+      ITEMS.push({ group, groupIndex, sentence, sentenceIndex, index: ITEMS.length });
     }));
-    return items;
-  }
-  const items = flatItems();
+    const GROUP_INDICES = GROUPS.map((_, groupIndex) =>
+      ITEMS.filter(item => item.groupIndex === groupIndex).map(item => item.index));
 
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify({answers, checks, extraChecks, statuses, revised})); } catch (_) {}
-  }
-  function restore() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(key) || "{}");
-      answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
-      checks = Number(saved.checks || 0);
-      extraChecks = Number.isSafeInteger(saved.extraChecks) && saved.extraChecks > 0 ? saved.extraChecks : 0;
-      statuses = saved.statuses && typeof saved.statuses === "object" ? saved.statuses : {};
-      revised = saved.revised && typeof saved.revised === "object" ? saved.revised : {};
-    } catch (_) { answers = {}; checks = 0; extraChecks = 0; statuses = {}; revised = {}; }
-  }
-  function render() {
-    $("pageTitle").textContent = meta.title || "Using Words in Context";
-    $("pageSubtitle").textContent = meta.subtitle || "";
-    $("instructions").textContent = "🔊 " + (meta.instructions || "Listen to the directions.");
-    const activity = $("activity");
-    if (!items.length) {
-      activity.innerHTML = '<section class="panel"><strong>Ready for content.</strong><p>Add vocabulary words, definitions, and sentences in the configuration block at the top of this file.</p></section>';
-    } else {
-      activity.innerHTML = words.map((word, wi) => {
-        const rows = (word.sentences || []).map((sentence, si) => {
-          const id = `${wi}-${si}`;
-          const selected = answers[id] || "";
-          const status = statuses[id] && !revised[id] ? feedbackFor(id) : (revised[id] ? "Changed since your last check" : "");
-          return `<div class="sentence-row">
-            <div class="row-top">
-              <span class="letter">(${String.fromCharCode(97 + si)})</span>
-              <p class="sentence" role="button" tabindex="0" data-sentence="${escapeHTML(id)}">${escapeHTML(sentence.text)}</p>
+    const ITEM_COUNT = ITEMS.length;
+    const POS_NAMES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' };
+    const POS_CLASS = { n: 'pos-n', v: 'pos-v', adj: 'pos-adj', adv: 'pos-adv' };
+    let speechSerial = 0;
+    let state = createState();
+    let storageIssue = '';
+
+    function createState() {
+      return {
+        answers: Array.from({ length: ITEM_COUNT }, () => ''),
+        checksUsed: 0,
+        extraChecksGranted: 0,
+        statuses: Array.from({ length: ITEM_COUNT }, () => ''),
+        revised: Array.from({ length: ITEM_COUNT }, () => false)
+      };
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function escapeAttribute(value) {
+      return escapeHTML(value).replace(/\n/g, '&#10;');
+    }
+
+    function flatItems() {
+      return ITEMS;
+    }
+
+    // Splits a sentence around the first whole-word match of its bold target.
+    // Speech always uses the plain sentence text.
+    function splitAtTarget(sentence) {
+      const target = String(sentence.target || '').trim();
+      if (!target) return null;
+      const pattern = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const match = new RegExp(`\\b${pattern}\\b`, 'i').exec(sentence.text);
+      if (!match) return null;
+      const end = match.index + match[0].length;
+      return [sentence.text.slice(0, match.index), match[0], sentence.text.slice(end)];
+    }
+
+    function sentenceHTML(sentence) {
+      const parts = splitAtTarget(sentence);
+      if (!parts) return escapeHTML(sentence.text);
+      return `${escapeHTML(parts[0])}<strong>${escapeHTML(parts[1])}</strong>${escapeHTML(parts[2])}`;
+    }
+
+    // Reports content mistakes in the browser console without blanking the page.
+    function validateData() {
+      GROUPS.forEach((group, groupIndex) => {
+        if (!WORDS.some(entry => entry.word === group.word)) {
+          console.error(`Question ${groupIndex + 1}: "${group.word}" is not in the word list.`);
+        }
+      });
+      ITEMS.forEach(({ sentence, groupIndex, sentenceIndex }) => {
+        const where = `Question ${groupIndex + 1}${String.fromCharCode(97 + sentenceIndex)}`;
+        if (sentence.target && !splitAtTarget(sentence)) console.error(`${where}: bold target not found.`);
+        if (typeof sentence.correctUse !== 'boolean') console.error(`${where}: correctUse must be true or false.`);
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createState();
+        const saved = JSON.parse(raw);
+        const valid = saved &&
+          Array.isArray(saved.answers) && saved.answers.length === ITEM_COUNT &&
+          saved.answers.every(answer => ['', 'C', 'I'].includes(answer)) &&
+          Number.isInteger(saved.checksUsed) && saved.checksUsed >= 0 &&
+          (saved.extraChecksGranted === undefined ||
+            (Number.isInteger(saved.extraChecksGranted) && saved.extraChecksGranted >= 0)) &&
+          saved.checksUsed <= MAX_CHECKS + (saved.extraChecksGranted || 0) &&
+          Array.isArray(saved.statuses) && saved.statuses.length === ITEM_COUNT &&
+          saved.statuses.every(status => ['', 'correct', 'attention', 'unanswered'].includes(status)) &&
+          Array.isArray(saved.revised) && saved.revised.length === ITEM_COUNT &&
+          saved.revised.every(value => typeof value === 'boolean');
+        if (!valid) throw new Error('Saved answers do not match this worksheet version.');
+        saved.extraChecksGranted = saved.extraChecksGranted || 0;
+        return saved;
+      } catch (error) {
+        storageIssue = `Saved responses could not be loaded: ${error.message}`;
+        return createState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        setLive(`Responses could not be saved in this browser: ${error.message}`);
+      }
+    }
+
+    function setLive(message) {
+      const live = document.getElementById('liveStatus');
+      if (live) live.textContent = message;
+    }
+
+    function speak(text) {
+      const value = String(text || '').trim();
+      if (!value) return;
+      if (!('speechSynthesis' in window)) {
+        setLive('Read-aloud is not available in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const serial = ++speechSerial;
+      const utterance = new SpeechSynthesisUtterance(value);
+      utterance.lang = 'en-US';
+      utterance.rate = SPEECH_RATE;
+      utterance.pitch = SPEECH_PITCH;
+      const toast = document.getElementById('speakingToast');
+      utterance.onstart = () => {
+        if (serial === speechSerial) toast.classList.add('visible');
+      };
+      utterance.onend = utterance.onerror = () => {
+        if (serial === speechSerial) toast.classList.remove('visible');
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function cancelSpeak() {
+      speechSerial++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('speakingToast').classList.remove('visible');
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById('wordBank');
+      bank.innerHTML = WORDS.map(entry => {
+        const tags = [...new Set(entry.senses.map(sense => sense.pos))];
+        const pos = tags.map(tag => `<span class="pos ${POS_CLASS[tag]}">${tag}</span>`).join('');
+        return `<button class="bank-word" type="button" data-definition="${escapeAttribute(entry.word)}" aria-label="Definition of ${escapeAttribute(entry.word)}">${escapeHTML(entry.word)} ${pos}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const questions = document.getElementById('questions');
+      questions.innerHTML = GROUPS.map((group, groupIndex) => {
+        const rows = group.sentences.map((sentence, sentenceIndex) => {
+          const index = GROUP_INDICES[groupIndex][sentenceIndex];
+          const value = state.answers[index];
+          return `<div class="sentence-row" data-row="${index}">
+            <div class="sentence-line">
+              <div class="sentence-text" role="button" tabindex="0" data-sentence="${index}" aria-label="Read sentence ${groupIndex + 1}${'abcd'[sentenceIndex]} aloud">
+                <span class="letter">(${String.fromCharCode(97 + sentenceIndex)})</span>
+                <span>${sentenceHTML(sentence)}</span>
+              </div>
+              <div class="binary-controls" role="group" aria-label="Sentence ${groupIndex + 1}${'abcd'[sentenceIndex]} judgment">
+                <button class="binary-btn" type="button" data-answer="${index}:C" aria-pressed="${value === 'C'}" aria-label="C: Used correctly">C <small>Correct</small></button>
+                <button class="binary-btn" type="button" data-answer="${index}:I" aria-pressed="${value === 'I'}" aria-label="I: Used incorrectly">I <small>Incorrect</small></button>
+              </div>
+              <span class="print-answer" aria-hidden="true" data-print-answer="${index}">${value ? `<strong>${value}</strong>` : '____'}</span>
             </div>
-            <div class="choices" role="group" aria-label="Choose whether sentence ${si+1} uses ${escapeHTML(word.word)} correctly">
-              <button class="choice" type="button" data-id="${escapeHTML(id)}" data-answer="C" aria-pressed="${selected==="C"}">C · Correct</button>
-              <button class="choice" type="button" data-id="${escapeHTML(id)}" data-answer="I" aria-pressed="${selected==="I"}">I · Incorrect</button>
-            </div>
-            <div class="status ${statuses[id] === "correct" && !revised[id] ? "good" : (statuses[id] === "attention" && !revised[id] ? "hint" : "")}" id="status-${escapeHTML(id)}" aria-live="polite">${escapeHTML(status)}</div>
+            <div class="row-status" data-status="${index}" role="status" aria-live="polite" hidden></div>
           </div>`;
-        }).join("");
-        return `<section class="word-card">
-          <div class="word-head">
-            <button class="word-name" type="button" data-definition="${wi}" aria-label="Hear the definition of ${escapeHTML(word.word)}">${escapeHTML(word.word)} 🔊</button>
-            <span class="definition">${escapeHTML(word.definition || "")}</span>
-          </div>${rows}</section>`;
-      }).join("");
+        }).join('');
+        return `<article class="question-card">
+          <div class="card-heading">
+            <span class="qnum" aria-hidden="true">${groupIndex + 1}</span>
+            <button class="headword" type="button" data-definition="${escapeAttribute(group.word)}" aria-label="Definition of ${escapeAttribute(group.word)}">${escapeHTML(group.word)} <span class="screen-only" aria-hidden="true">📖</span></button>
+            <button class="group-play" type="button" data-read-group="${groupIndex}" aria-label="Read all sentences for ${escapeAttribute(group.word)}">▶</button>
+            <span class="spacer"></span>
+          </div>
+          ${rows}
+        </article>`;
+      }).join('');
+      updateAllStatuses();
+      updateProgress();
     }
-    updateProgress();
-    const finished = allVerified();
-    const exhausted = checks >= allowedChecks();
-    const left = Math.max(0, allowedChecks() - checks);
-    $("checkButton").disabled = exhausted || finished;
-    $("checkButton").textContent = finished ? "✅ All answers correct" : `Check answers · ${left} ${left === 1 ? "check" : "checks"} left`;
-    $("adultUnlockButton").hidden = finished || !exhausted;
-    if (finished || !exhausted) cancelAdultUnlock();
-  }
-  function allowedChecks() { return maxChecks + extraChecks; }
-  function allVerified() {
-    return items.length > 0 && items.every(x => statuses[x.id] === "correct" && !revised[x.id]);
-  }
-  function openAdultUnlock() {
-    if (checks < allowedChecks() || allVerified()) return;
-    $("adultUnlockMessage").textContent = "";
-    $("adultCheckCode").value = "";
-    $("adultUnlockPanel").hidden = false;
-    $("adultUnlockButton").setAttribute("aria-expanded", "true");
-    $("adultCheckCode").focus();
-  }
-  function cancelAdultUnlock() {
-    $("adultUnlockPanel").hidden = true;
-    $("adultCheckCode").value = "";
-    $("adultUnlockMessage").textContent = "";
-    $("adultUnlockButton").setAttribute("aria-expanded", "false");
-  }
-  function grantOneMoreCheck() {
-    if (checks < allowedChecks() || allVerified()) return;
-    if ($("adultCheckCode").value !== ADULT_UNLOCK_CODE) {
-      $("adultUnlockMessage").textContent = "Code not recognized.";
-      $("adultCheckCode").value = "";
-      $("adultCheckCode").focus();
-      return;
+
+    function buildDefinitionSpeech(sense) {
+      const number = sense.num ? `, meaning ${sense.num}` : '';
+      return `${sense.form}. ${POS_NAMES[sense.pos]}${number}. Definition: ${sense.definition} Example: ${sense.example}`;
     }
-    extraChecks++; // Exactly one more check; checks is never reset.
-    save();
-    cancelAdultUnlock();
-    render();
-  }
-  function runCheck() {
-    if (checks >= allowedChecks() || allVerified()) return;
-    checks++;
-    items.forEach(x => { statuses[x.id] = !answers[x.id] ? "unanswered" : (isCorrect(x.id) ? "correct" : "attention"); });
-    revised = {};
-    $("incompleteWarning").hidden = true;
-    save();
-    render();
-    const correct = items.filter(x => isCorrect(x.id)).length;
-    $("complete").classList.remove("hidden");
-    $("complete").textContent = `${correct} of ${total} correct. Review the hints, then change any answer you want to reconsider.`;
-    speak(`${correct} of ${total} correct.`);
-  }
-  function isCorrect(id) {
-    const item = items.find(x => x.id === id);
-    if (!item || !answers[id]) return false;
-    return (answers[id] === "C") === (item.sentence.correctUse === true);
-  }
-  function feedbackFor(id) {
-    const item = items.find(x => x.id === id);
-    if (!item || !answers[id]) return "Choose C or I.";
-    if (isCorrect(id)) return "✅ Yes! You identified how the word is used.";
-    return "💡 Hint: " + (item.sentence.hint || `Think about the meaning of “${item.word.word}” in this sentence.`);
-  }
-  function updateProgress() {
-    const count = Object.keys(answers).filter(k => answers[k] === "C" || answers[k] === "I").length;
-    // One pip per vocabulary word: gray = not started/unanswered, blue = answered but unchecked or changed,
-    // green = all checked and correct, red = checked with at least one incorrect.
-    $("pips").innerHTML = words.map((word, wi) => {
-      const group = items.filter(x => x.wordIndex === wi);
-      const st = group.map(x => (revised[x.id] ? "" : statuses[x.id] || ""));
-      let cls = "", label = "not started";
-      if (group.length && st.every(v => v !== "")) {
-        if (st.every(v => v === "correct")) { cls = "correct"; label = "correct"; }
-        else if (st.includes("attention")) { cls = "attention"; label = "incorrect, needs another look"; }
-        else { label = "unanswered or incomplete"; }
-      } else if (group.some(x => answers[x.id])) { cls = "answered"; label = "answered, not yet checked"; }
-      return `<span class="pip ${cls}" title="${escapeHTML(word.word)}: ${label}" aria-label="${escapeHTML(word.word)}: ${label}"></span>`;
-    }).join("");
-    $("progressText").textContent = `${count} / ${total} answered`;
-  }
-  $("instructions").addEventListener("click", () => speak(meta.instructions || ""));
-  $("activity").addEventListener("click", event => {
-    const def = event.target.closest("[data-definition]");
-    if (def) { const word = words[Number(def.dataset.definition)]; speak(`${word.word}. ${word.definition || ""}`); return; }
-    const sentence = event.target.closest("[data-sentence]");
-    if (sentence) { const item = items.find(x => x.id === sentence.dataset.sentence); if (item) speak(item.sentence.text); return; }
-    const choice = event.target.closest("[data-id][data-answer]");
-    if (choice) {
-      const id = choice.dataset.id;
-      if (answers[id] === choice.dataset.answer) return;
-      answers[id] = choice.dataset.answer;
-      if (checks > 0) { delete statuses[id]; revised[id] = true; }
-      $("incompleteWarning").hidden = true;
-      $("complete").classList.add("hidden");
-      save();
-      render();
-      const item = items.find(x => x.id === id);
-      if (item) setTimeout(() => speak(item.sentence.text), 300);
+
+    function openDefinition(word) {
+      const entry = WORDS.find(item => item.word === word);
+      if (!entry) {
+        setLive('That word definition is not available.');
+        return;
+      }
+      cancelSpeak();
+      document.getElementById('dialogTitle').textContent = entry.word;
+      document.getElementById('definitionCards').innerHTML = entry.senses.map(sense => {
+        const number = sense.num ? `<span class="pos" aria-label="Sense ${escapeAttribute(sense.num)}">${escapeHTML(sense.num)}</span>` : '';
+        return `<section class="def-card">
+          <button class="def-play" type="button" data-speak="${escapeAttribute(buildDefinitionSpeech(sense))}" aria-label="Read definition and example aloud">▶</button>
+          <div>
+            <div class="def-word">${escapeHTML(sense.form)} <span class="pos ${POS_CLASS[sense.pos]}">${sense.pos}</span> ${number}</div>
+            <div class="def-part" role="button" tabindex="0" data-speak="${escapeAttribute(sense.definition)}" aria-label="Read definition aloud"><span class="def-label">Definition</span><span class="def-copy">${escapeHTML(sense.definition)}</span></div>
+            <div class="def-part def-example" role="button" tabindex="0" data-speak="${escapeAttribute(sense.example)}" aria-label="Read example aloud"><span class="def-label">Example</span><span class="def-copy">${escapeHTML(sense.example)}</span></div>
+          </div>
+        </section>`;
+      }).join('');
+      document.getElementById('definitionDialog').showModal();
     }
-  });
-  $("activity").addEventListener("keydown", event => {
-    if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-sentence]")) {
-      event.preventDefault();
-      const item = items.find(x => x.id === event.target.dataset.sentence);
-      if (item) speak(item.sentence.text);
+
+    function statusText(index) {
+      if (state.revised[index]) return { className: 'revised', text: 'Changed since your last check' };
+      const status = state.statuses[index];
+      if (!status) return null;
+      if (status === 'correct') return { className: 'correct', text: '✅ Correct' };
+      if (status === 'unanswered') return { className: 'unanswered', text: '○ Unanswered' };
+      const item = flatItems()[index];
+      const hint = item.sentence.hint || item.group.hint ||
+        `Think about the meaning of “${item.group.word}” in this sentence.`;
+      return { className: 'attention', text: `💡 Hint: ${hint}` };
     }
-  });
-  $("checkButton").addEventListener("click", () => {
-    if (checks >= allowedChecks() || allVerified()) return;
-    const missing = items.filter(x => !answers[x.id]);
-    if (missing.length) {
-      $("missingText").textContent = `${missing.length} sentence${missing.length===1?"":"s"} still to answer. Keep working or use one check to review every answer.`;
-      $("incompleteWarning").hidden = false;
-      return;
+
+    function paintStatus(index) {
+      const element = document.querySelector(`[data-status="${index}"]`);
+      if (!element) return;
+      const status = statusText(index);
+      if (!status) {
+        element.hidden = true;
+        element.className = 'row-status';
+        element.textContent = '';
+        return;
+      }
+      element.hidden = false;
+      element.className = `row-status ${status.className}`;
+      element.replaceChildren(document.createTextNode(status.text));
+      if (status.className === 'attention') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'status-speak';
+        button.textContent = '🔊';
+        button.setAttribute('aria-label', 'Read hint aloud');
+        button.dataset.speak = status.text;
+        element.append(' ', button);
+      }
     }
-    runCheck();
-  });
-  $("keepWorking").addEventListener("click", () => { $("incompleteWarning").hidden = true; });
-  $("checkAnyway").addEventListener("click", runCheck);
-  $("adultUnlockButton").addEventListener("click", openAdultUnlock);
-  $("adultUnlockSubmit").addEventListener("click", grantOneMoreCheck);
-  $("adultUnlockCancel").addEventListener("click", cancelAdultUnlock);
-  $("adultCheckCode").addEventListener("keydown", event => {
-    if (event.key === "Enter") { event.preventDefault(); grantOneMoreCheck(); }
-  });
-  $("resetButton").addEventListener("click", () => {
-    const btn = $("resetButton");
-    if (btn.dataset.confirming !== "true") { // Double-tap confirmation, never confirm().
-      btn.dataset.confirming = "true";
-      btn.textContent = "⚠️ Tap again to confirm";
-      setTimeout(() => { btn.dataset.confirming = "false"; btn.textContent = "Clear answers"; }, 3000);
-      return;
+
+    function updateAllStatuses() {
+      for (let index = 0; index < ITEM_COUNT; index++) paintStatus(index);
+      updateProgress();
+      updateCheckPanel();
     }
-    btn.dataset.confirming = "false";
-    btn.textContent = "Clear answers";
-    answers = {}; checks = 0; extraChecks = 0; statuses = {}; revised = {};
-    try { localStorage.removeItem(key); } catch (_) {}
-    $("complete").classList.add("hidden");
-    $("incompleteWarning").hidden = true;
-    render();
-  });
-  $("printButton").addEventListener("click", () => window.print());
-  restore();
-  render();
-})();
-</script>
+
+    function updateProgress() {
+      const answered = state.answers.filter(Boolean).length;
+      document.getElementById('progressText').textContent = `${answered} / ${ITEM_COUNT} answered`;
+      document.getElementById('pips').innerHTML = GROUPS.map((group, groupIndex) => {
+        const indices = GROUP_INDICES[groupIndex];
+        const statuses = indices.map(index => state.statuses[index]);
+        let pipClass = '';
+        let label = 'not started';
+        if (statuses.every(status => status !== '')) { // Checked and not edited since.
+          if (statuses.every(status => status === 'correct')) { pipClass = 'correct'; label = 'correct'; }
+          else if (statuses.includes('attention')) { pipClass = 'attention'; label = 'incorrect, needs another look'; }
+          else { label = 'unanswered or incomplete'; }
+        } else if (indices.some(index => state.answers[index])) {
+          pipClass = 'answered';
+          label = 'answered, not yet checked';
+        }
+        return `<span class="pip ${pipClass}" title="Question ${groupIndex + 1}: ${label}" aria-label="Question ${groupIndex + 1}: ${label}"></span>`;
+      }).join('');
+      for (let index = 0; index < ITEM_COUNT; index++) {
+        const answer = state.answers[index];
+        const print = document.querySelector(`[data-print-answer="${index}"]`);
+        if (print) print.innerHTML = answer ? `<strong>${answer}</strong>` : '____';
+      }
+    }
+
+    function allCorrect() {
+      return state.statuses.length === ITEM_COUNT &&
+        state.statuses.every(status => status === 'correct') &&
+        state.revised.every(value => !value);
+    }
+
+    function allowedChecks() {
+      return MAX_CHECKS + state.extraChecksGranted;
+    }
+
+    function updateCheckPanel() {
+      const button = document.getElementById('checkButton');
+      const finished = allCorrect();
+      const exhausted = state.checksUsed >= allowedChecks();
+      button.disabled = exhausted || finished;
+      button.textContent = finished ? '✅ All responses correct' : 'Check all responses';
+      const remaining = Math.max(0, allowedChecks() - state.checksUsed);
+      document.getElementById('checksRemaining').textContent = `${remaining} ${remaining === 1 ? 'check' : 'checks'} left`;
+      document.getElementById('adultUnlockButton').hidden = finished || !exhausted;
+      if (finished || !exhausted) cancelAdultUnlock();
+    }
+
+    function openAdultUnlock() {
+      if (state.checksUsed < allowedChecks() || allCorrect()) return;
+      const input = document.getElementById('adultCheckCode');
+      document.getElementById('adultUnlockMessage').textContent = '';
+      input.value = '';
+      document.getElementById('adultUnlockPanel').hidden = false;
+      document.getElementById('adultUnlockButton').setAttribute('aria-expanded', 'true');
+      input.focus();
+    }
+
+    function cancelAdultUnlock() {
+      document.getElementById('adultUnlockPanel').hidden = true;
+      document.getElementById('adultCheckCode').value = '';
+      document.getElementById('adultUnlockMessage').textContent = '';
+      document.getElementById('adultUnlockButton').setAttribute('aria-expanded', 'false');
+    }
+
+    function grantOneMoreCheck() {
+      if (state.checksUsed < allowedChecks() || allCorrect()) return;
+      const input = document.getElementById('adultCheckCode');
+      if (input.value !== ADULT_UNLOCK_CODE) {
+        document.getElementById('adultUnlockMessage').textContent = 'Code not recognized.';
+        input.value = '';
+        input.focus();
+        return;
+      }
+      state.extraChecksGranted++; // Exactly one more check; checksUsed is never reset.
+      saveState();
+      cancelAdultUnlock();
+      updateCheckPanel();
+      setLive('One more check unlocked.');
+    }
+
+    function setAnswer(index, value) {
+      if (state.answers[index] === value) return;
+      state.answers[index] = value;
+      if (state.checksUsed > 0) {
+        state.statuses[index] = '';
+        state.revised[index] = true;
+      }
+      document.querySelectorAll(`[data-answer^="${index}:"]`).forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.answer.endsWith(`:${value}`)));
+      });
+      paintStatus(index);
+      updateProgress();
+      updateCheckPanel();
+      document.getElementById('incompleteWarning').hidden = true;
+      saveState();
+      const item = flatItems()[index];
+      window.setTimeout(() => speak(item.sentence.text), 300);
+    }
+
+    function incompleteIndices() {
+      return state.answers.map((answer, index) => answer ? -1 : index).filter(index => index >= 0);
+    }
+
+    function showIncompleteWarning(indices) {
+      const labels = indices.map(index => {
+        const item = flatItems()[index];
+        return `${item.groupIndex + 1}(${String.fromCharCode(97 + item.sentenceIndex)})`;
+      });
+      document.getElementById('missingText').textContent =
+        `Unanswered sentences: ${labels.join(', ')}. Keep working or use one check to review every response.`;
+      document.getElementById('incompleteWarning').hidden = false;
+      document.getElementById('incompleteWarning').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function checkAll() {
+      if (state.checksUsed >= allowedChecks() || allCorrect()) return;
+      state.checksUsed++;
+      state.statuses = flatItems().map((item, index) => {
+        if (!state.answers[index]) return 'unanswered';
+        return (state.answers[index] === 'C') === (item.sentence.correctUse === true) ? 'correct' : 'attention';
+      });
+      state.revised.fill(false);
+      document.getElementById('incompleteWarning').hidden = true;
+      saveState();
+      updateAllStatuses();
+      const correct = state.statuses.filter(status => status === 'correct').length;
+      setLive(`${correct} of ${ITEM_COUNT} responses are correct. ${allowedChecks() - state.checksUsed} checks left.`);
+    }
+
+    function clearAllResponses() {
+      const button = document.getElementById('clearButton');
+      if (button.dataset.confirming === 'true') {
+        state = createState();
+        let clearFailed = false;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          clearFailed = true;
+          setLive(`Saved responses could not be cleared: ${error.message}`);
+        }
+        document.querySelectorAll('.binary-btn').forEach(answer => answer.setAttribute('aria-pressed', 'false'));
+        document.getElementById('incompleteWarning').hidden = true;
+        button.dataset.confirming = 'false';
+        button.textContent = '🗑️ Clear all responses';
+        updateAllStatuses();
+        updateProgress();
+        if (!clearFailed) setLive('All responses and checks were cleared.');
+        return;
+      }
+      button.dataset.confirming = 'true';
+      button.textContent = '⚠️ Tap again to confirm';
+      window.setTimeout(() => {
+        if (button.dataset.confirming === 'true') {
+          button.dataset.confirming = 'false';
+          button.textContent = '🗑️ Clear all responses';
+        }
+      }, 3000);
+    }
+
+    function renderHeader() {
+      const fill = (id, text) => {
+        const element = document.getElementById(id);
+        element.textContent = text || '';
+        element.hidden = !text;
+      };
+      const title = META.title || 'Using Words in Context';
+      document.title = [META.bookLabel, META.lessonLabel, title].filter(Boolean).join(' · ');
+      fill('bookLabel', META.bookLabel);
+      fill('lessonLabel', META.lessonLabel);
+      fill('pageTitle', title);
+      fill('printName', META.studentName ? `Name: ${META.studentName}` : '');
+      fill('pageSubtitle', META.subtitle);
+      fill('instructionsText', META.instructions);
+      fill('bankTitle', `${META.wordListLabel || 'Word List'} · tap a word for its definition`);
+      if (META.backHref) {
+        const link = document.getElementById('backLink');
+        link.href = META.backHref;
+        link.textContent = META.backLabel || '← Back';
+        document.getElementById('topnav').hidden = false;
+      }
+    }
+
+    function wireEvents() {
+      document.getElementById('instructions').addEventListener('click', () => speak(META.instructions));
+      document.getElementById('wordBank').addEventListener('click', event => {
+        const button = event.target.closest('[data-definition]');
+        if (button) openDefinition(button.dataset.definition);
+      });
+      document.getElementById('questions').addEventListener('click', event => {
+        const definition = event.target.closest('[data-definition]');
+        if (definition) {
+          openDefinition(definition.dataset.definition);
+          return;
+        }
+        const speechButton = event.target.closest('[data-speak]');
+        if (speechButton) {
+          speak(speechButton.dataset.speak);
+          return;
+        }
+        const answer = event.target.closest('[data-answer]');
+        if (answer) {
+          const [index, value] = answer.dataset.answer.split(':');
+          setAnswer(Number(index), value);
+          return;
+        }
+        const groupButton = event.target.closest('[data-read-group]');
+        if (groupButton) {
+          speak(GROUPS[Number(groupButton.dataset.readGroup)].sentences.map(sentence => sentence.text).join(' '));
+          return;
+        }
+        const sentence = event.target.closest('[data-sentence]');
+        if (sentence) speak(flatItems()[Number(sentence.dataset.sentence)].sentence.text);
+      });
+      document.getElementById('questions').addEventListener('keydown', event => {
+        const sentence = event.target.closest('[data-sentence]');
+        if (sentence && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          speak(flatItems()[Number(sentence.dataset.sentence)].sentence.text);
+        }
+      });
+      document.getElementById('checkButton').addEventListener('click', () => {
+        if (state.checksUsed >= allowedChecks() || allCorrect()) return;
+        const missing = incompleteIndices();
+        if (missing.length) {
+          showIncompleteWarning(missing);
+          return;
+        }
+        checkAll();
+      });
+      document.getElementById('keepWorking').addEventListener('click', () => {
+        document.getElementById('incompleteWarning').hidden = true;
+        setLive('Keep working on the unanswered sentences.');
+      });
+      document.getElementById('checkAnyway').addEventListener('click', checkAll);
+      document.getElementById('adultUnlockButton').addEventListener('click', openAdultUnlock);
+      document.getElementById('adultUnlockSubmit').addEventListener('click', grantOneMoreCheck);
+      document.getElementById('adultUnlockCancel').addEventListener('click', cancelAdultUnlock);
+      document.getElementById('adultCheckCode').addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); grantOneMoreCheck(); }
+      });
+      document.getElementById('clearButton').addEventListener('click', clearAllResponses);
+      document.getElementById('printButton').addEventListener('click', () => window.print());
+      document.getElementById('closeDialog').addEventListener('click', () => document.getElementById('definitionDialog').close());
+      document.getElementById('definitionDialog').addEventListener('click', event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+        const button = event.target.closest('[data-speak]');
+        if (button) speak(button.dataset.speak);
+      });
+      // Native buttons handle Enter/Space themselves; the tappable text rows need it added.
+      document.getElementById('definitionDialog').addEventListener('keydown', event => {
+        const part = event.target.closest('.def-part[data-speak]');
+        if (part && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          speak(part.dataset.speak);
+        }
+      });
+      document.getElementById('definitionDialog').addEventListener('close', cancelSpeak);
+      document.getElementById('speakingToast').addEventListener('click', cancelSpeak);
+    }
+
+    validateData();
+    state = loadState();
+    renderHeader();
+    renderWordBank();
+    renderQuestions();
+    wireEvents();
+    updateCheckPanel();
+    if (storageIssue) setLive(storageIssue);
+  </script>
 </body>
 </html>

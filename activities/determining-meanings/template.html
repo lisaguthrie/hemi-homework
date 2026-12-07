@@ -34,6 +34,7 @@ dialog.definition-dialog{width:min(680px,calc(100% - 26px));max-height:90vh;over
   "backHref": "../index.html",
   "backLabel": "← Back",
   "bookLabel": "Wordly Wise 3000 · Book 6",
+  "wordListLabel": "Word List 6",
   "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 6C",
   "studentName": "Tina #14"
  },
@@ -564,7 +565,7 @@ function markVocabulary(text){const str=String(text);vocabRegExp.lastIndex=0;let
 function sentenceTap(text,css='question-prompt'){return `<div class="${css} click-to-hear" tabindex="0" role="button" aria-label="Read aloud: ${attr(text)}" data-speak="${attr(text)}">${markVocabulary(text)}</div>`;}
 function vocabButton(word){return `<button type="button" class="headword" data-def="${attr(word)}" aria-label="Definition of ${attr(word)}">${h(word)} <span aria-hidden="true">📖</span></button>`;}
 function makeHeader(){const [id,title,inst]=HEADERS[MODE];return `<div class="topnav"><a class="back-link" href="${INDEX_URL}">${h(CFG.meta.backLabel)}</a><span class="eyebrow">${h(CFG.meta.bookLabel)}</span></div><header><p class="eyebrow">${id}</p><h1>${h(title)}</h1><p class="subline">Tap words for definitions. Tap sentences to listen.</p></header>${MODE==='e'?'':`<button type="button" class="instructions" data-speak="${attr(inst)}" aria-label="Read instructions">🔊 ${h(inst)}</button>`}`;}
-function makeBank(collapsed=false){if(collapsed)return `<details class="reading-bank"><summary>📖 Show / hide Word List 6</summary><div class="word-bank">${bankButtons()}</div></details>`;return `<aside class="bank-panel"><div class="bank-title">Word List 6 · tap a word for its definition</div><div class="word-bank">${bankButtons()}</div></aside>`;}
+function makeBank(collapsed=false){if(collapsed)return `<details class="reading-bank"><summary>📖 Show / hide ${h(CFG.meta.wordListLabel||'Word List')}</summary><div class="word-bank">${bankButtons()}</div></details>`;return `<aside class="bank-panel"><div class="bank-title">${h(CFG.meta.wordListLabel||'Word List')} · tap a word for its definition</div><div class="word-bank">${bankButtons()}</div></aside>`;}
 function statusMarkup(s,i,hint){if(!s){return `<div class="card-status" id="status-${i}" aria-live="polite"></div>`}const obj=statusObj(s,hint);return `<div class="card-status show ${s}" id="status-${i}" aria-live="polite"><span>${h(obj.text)}</span><button type="button" class="status-speak" data-speak="${attr(obj.text)}" aria-label="Read feedback aloud">🔊</button></div>`;}
 function statusObj(s,hint){return s==='correct'?{text:'✅ Correct'}:s==='attention'?{text:'💡 '+hint}:s==='unanswered'?{text:'○ Unanswered'}:s==='revised'?{text:'Changed since your last check'}:{text:''}}
 function rowStatusMarkup(s,i,hint){if(!s)return `<div class="row-status hidden" id="row-status-${i}" aria-live="polite"></div>`;const ob=statusObj(s,hint);return `<div class="row-status ${s}" id="row-status-${i}" aria-live="polite">${h(ob.text)} <button class="status-speak" type="button" data-speak="${attr(ob.text)}" aria-label="Read feedback aloud">🔊</button></div>`;}

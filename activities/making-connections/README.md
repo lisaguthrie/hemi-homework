@@ -10,6 +10,7 @@ Copy `template.html` (never a previous instance) to `worksheets/{child}/YYYY-MM-
 - `meta.storageKey` — **must be unique per activity instance** (progress is saved under this key)
 - `meta.backHref`, `meta.backLabel` — link back to the lesson index
 - `meta.bookLabel`, `meta.printTitle`, `meta.studentName` — header and Export / Print heading
+- `meta.wordListLabel` — title on the word bank (e.g. `Word List 8`); defaults to `Word List`
 - `words` — one object per word: `senses` with `form`, `pos` (`n`/`v`/`adj`/`adv`), `num`, `definition`, `example`. Powers tap-for-definition.
 - `formPairs` — optional; word → inflected forms to make tappable (e.g. `"bungle": ["bungle","bungled"]`). Defaults to the word itself.
 - `questions` — array of `[prompt, [4 choices], "answer letters", hint]`. Wrap the key phrase in `<em>…</em>`; it is shown but never read aloud. Answer letters are `a`–`d`, e.g. `"bc"` for two correct choices.

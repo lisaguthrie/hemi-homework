@@ -1,6 +1,6 @@
 ---
 name: Worksheet Brainstorm
-description: Use for pure worksheet accessibility brainstorming before any build. Trigger phrases: brainstorm accessibility, discuss approach only, draft plan only, no build.
+description: "Use for pure worksheet accessibility brainstorming before any build. Trigger phrases: brainstorm accessibility, discuss approach only, draft plan only, no build."
 tools: [read, search]
 argument-hint: Share worksheet path, child name, and notes to discuss.
 user-invocable: true

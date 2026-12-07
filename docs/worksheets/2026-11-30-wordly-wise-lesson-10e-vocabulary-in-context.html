@@ -1,0 +1,601 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Vocabulary in Context</title><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#e0f4ff;--bg2:#f0e8ff;--ink:#1a2a3a;--muted:#526b80;--blue:#1a6fa8;--line:#d9e8f3;--yellow:#fff3c4;--yellow-line:#e6c800;--green:#5dca7e}
+*{box-sizing:border-box}html{font-size:16px}body{margin:0;min-height:100vh;padding:16px 15px 70px;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font-family:Nunito,Arial,sans-serif;line-height:1.5}
+button,select,textarea{font:inherit}button{cursor:pointer;min-height:44px;min-width:44px}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid #7950b6;outline-offset:2px}
+h1,h2,h3{font-family:'Fredoka One','Arial Rounded MT Bold',Arial,sans-serif;font-weight:400}h1{font-size:1.8rem;margin:2px 0 1px;line-height:1.2}h2{font-size:1.15rem;margin:0}.eyebrow{color:var(--blue);font-weight:900;letter-spacing:.05em;margin:0;font-size:.86rem}
+.app{max-width:1320px;margin:0 auto}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:0 0 14px}.back{display:inline-flex;align-items:center;background:#fff;border:2px solid #b9d6e9;border-radius:12px;color:var(--blue);padding:9px 14px;min-height:44px;text-decoration:none;font-weight:900}
+.instructions{border:2px solid #b8d6f6;background:#e6f3ff;border-radius:13px;color:#174e77;font-weight:850;text-align:left;display:block;width:100%;padding:11px 14px;min-height:48px;margin-bottom:14px}.instructions:hover{background:#d5edff}
+.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.word-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-height:44px;border-radius:10px;border:2px solid var(--yellow-line);background:var(--yellow);font-weight:900;color:#604500;padding:6px 5px;line-height:1.1;font-size:.9rem}.word-btn:hover{background:#ffe58e}
+.pos{display:inline-flex;min-width:22px;min-height:19px;align-items:center;justify-content:center;padding:1px 4px;border-radius:10px;font-size:.7rem;font-weight:900;border:1px solid #a4acc0}.pos-n{background:#e8f0ff;color:#2457a7;border-color:#b9cdf4}.pos-v{background:#e7f7ed;color:#257044;border-color:#b8dfc5}.pos-adj,.pos-adv{background:#fff0df;color:#9a4c00;border-color:#f0c79b}
+.question{border:2px solid var(--line);background:#fff;border-radius:17px;padding:15px 16px;margin:0 0 13px}.card-top{display:flex;align-items:flex-start;gap:10px}.qnum{font-family:'Fredoka One',Arial,sans-serif;background:#e4f2fd;color:var(--blue);height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:1.15rem}.qbody{flex:1;min-width:0}.q-title{font-weight:850;font-size:1.06rem;line-height:1.52;margin:3px 0 9px}.tools{display:flex;flex-direction:column;gap:7px}.play{border:0;background:var(--green);border-radius:50%;width:44px;height:44px;min-width:44px;color:#0d3a20;font-weight:900;font-size:1.15rem}.play:hover{background:#42b966}.tap{cursor:pointer}.tap:hover{background:#f0f8ff;border-radius:5px}
+.inline-vocab{display:inline;background:var(--yellow);border:1.6px solid var(--yellow-line);color:#674700;border-radius:7px;padding:0 4px;line-height:inherit;font-size:inherit;font-weight:900;white-space:normal;min-height:44px;vertical-align:baseline}.inline-vocab:hover{background:#ffe58e}
+.brief-help{font-size:.85rem;color:var(--muted);margin:0}
+.reading-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}.pane{min-width:0;min-height:0;background:#fff;border:2px solid var(--line);border-radius:17px;box-shadow:0 4px 14px #22365515}.pane-head{display:flex;position:sticky;top:0;z-index:10;background:#fff;justify-content:space-between;align-items:center;gap:9px;padding:13px 15px;border-radius:15px 15px 0 0;border-bottom:1px solid var(--line)}.pane-content{padding:10px 14px 15px}
+.passage-card{background:#f8fbfe;border:1px solid #dce8f2;padding:11px 12px 10px;border-radius:13px;margin:0 0 13px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}.passage-text{font-size:1.03rem;line-height:1.72}.sentence{cursor:pointer;display:inline}.sentence:hover{background:#eff8ff;border-radius:3px}
+.reading-bank{border:2px solid #cfe2ef;border-radius:12px;margin:0 0 12px;background:#f9fcff}.reading-bank summary{padding:10px 12px;min-height:44px;font-weight:900;color:var(--blue);cursor:pointer}.reading-bank .word-grid{padding:5px 9px 12px}
+textarea{width:100%;min-height:125px;resize:vertical;border:2px solid #b7ccdf;border-radius:11px;padding:12px;font-size:1.03rem;background:#fff;line-height:1.5}textarea:focus{border-color:#3b9ede}.write-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:7px}.secondary{background:#e6f4ff;border:2px solid #b8d6ed;border-radius:10px;color:var(--blue);font-weight:900;padding:7px 12px}.mic{background:#3b9ede;border:2px solid #1a6fa8;border-radius:11px;color:#fff;font-weight:900;padding:7px 11px}.mic.listening{background:#ec6b87;border-color:#d44562}
+.extra-word{margin:4px 0 9px;font-weight:800;color:#325774}.extra-word select{display:block;margin-top:4px;max-width:100%;min-height:45px;border:2px solid #74b5df;background:#eaf6ff;color:var(--blue);padding:8px;border-radius:11px;font-weight:800}.adult-note{font-size:.88rem;color:#4f6b7f;margin-top:6px;font-weight:700}
+dialog{border:3px solid #bdd7e9;border-radius:18px;padding:15px;max-width:min(94vw,750px);width:100%;max-height:min(83vh,840px);overflow:auto;box-shadow:0 14px 60px #152d4970}dialog::backdrop{background:#20334bcc}.dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:11px;position:sticky;top:-15px;background:#fff;padding:6px 2px 12px;z-index:2}.close{min-width:85px;background:#f5faff;border:2px solid #aacadc;border-radius:10px;font-weight:900;color:var(--blue)}.definition-card{border:2px solid #d9e8f3;border-radius:13px;padding:12px;margin:0 0 10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}.definition-word{font-size:1.04rem;font-weight:900;color:#173d61}.definition-row{display:grid;grid-template-columns:84px 1fr;gap:10px;margin-top:7px}.definition-row[role=button]{min-height:44px;padding:4px 6px;border-radius:8px;cursor:pointer}.definition-row[role=button]:hover,.definition-row[role=button]:focus-visible{background:rgba(124,92,191,.10);outline:none}.definition-label{color:#205e94;font-weight:900;background:#e8f4ff;border-radius:6px;padding:3px 5px;align-self:start;font-size:.78rem}.definition-row.example .definition-label{color:#257044;background:#e7f7ed}.definition-row.example .definition-copy{font-style:italic;color:#4f6576}
+.progress-box{border:2px solid var(--line);border-radius:15px;background:#fff;padding:13px 15px;margin:16px 0}.pips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pip{height:15px;min-width:15px;border-radius:50%;background:#dae1e9}.pip.answered{background:#5dca7e}.progress-label{font-weight:900;color:var(--blue)}.footer-buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:9px}.clear{background:#f7fafc;border:2px solid #b7cbd9;border-radius:11px;color:#44627b;padding:8px 12px;font-weight:850}.print{background:#7c5cbf;border:2px solid #6b48af;border-radius:11px;color:#fff;padding:8px 12px;font-weight:900}
+.speak-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:250;border:0;background:#e55b71;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 6px 30px #1234;font-weight:900}.speak-toast[hidden]{display:none}.sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(min-width:1280px){.reading-workspace{height:calc(100vh - 170px);min-height:560px}.pane{overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:1279px){.reading-workspace{grid-template-columns:1fr}}
+@media(max-width:730px){h1{font-size:1.48rem}.question{padding:11px}.passage-text{font-size:1rem}.definition-row{grid-template-columns:1fr;gap:3px}}
+@media(max-width:420px){body{padding:10px 8px 60px}.card-top{gap:6px}.qnum{height:38px;min-width:38px}.word-btn{font-size:.8rem}}
+#printSheet{display:none}
+@media print{@page{size:letter;margin:.65in}html,body{background:#fff!important;padding:0;margin:0;color:#111;font:10.5pt/1.45 Arial,sans-serif}.app,dialog,.speak-toast{display:none!important}#printSheet{display:block!important}#printSheet h1{font:bold 18pt Arial,sans-serif;margin:0 0 6px}#printSheet h2{font:bold 13pt Arial,sans-serif;margin:14px 0 5px}#printSheet p{margin:6px 0}#printSheet .print-q{break-inside:avoid;margin:0 0 12px}#printSheet .printed-answer{white-space:pre-wrap;border-bottom:1px solid #aaa;min-height:34px;padding:4px 1px 3px;margin:4px 0}#printSheet .print-meta{font-size:9pt}}
+</style></head><body><div class="app" id="app"></div><dialog id="definitionDlg" aria-label="Vocabulary definition"></dialog><button type="button" id="speakingToast" class="speak-toast" hidden>🔊 Reading aloud · tap to stop</button><div id="printSheet" aria-hidden="true"></div><div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div><script type="application/json" id="activityConfig">
+{
+  "meta": {
+    "lessonLabel": "10E",
+    "title": "Vocabulary in Context",
+    "passageTitle": "Fun and Games",
+    "instructions": "Answer each of the following questions with a sentence. If a question does not contain a vocabulary word from the lesson's word list, use one in your answer. Use each word only once.",
+    "wordListLabel": "Word List 10",
+    "storageKey": "ww6_lesson_10e_vocabulary_in_context_christina_2026_11_30_v1",
+    "backHref": "2026-11-30-wordly-wise-lesson-10-index.html",
+    "backLabel": "← Lesson 10",
+    "bookLabel": "Wordly Wise 3000 · Book 6",
+    "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 10E",
+    "studentName": "Tina #14"
+  },
+  "words": [
+    {
+      "word": "anticipate",
+      "senses": [
+        {
+          "form": "anticipate",
+          "pos": "v",
+          "num": "1",
+          "definition": "To look forward to; to expect.",
+          "example": "We anticipated having a good time at the party."
+        },
+        {
+          "form": "anticipate",
+          "pos": "v",
+          "num": "2",
+          "definition": "To be aware of and to provide for beforehand.",
+          "example": "The teacher anticipated their questions by explaining the assignment thoroughly."
+        }
+      ]
+    },
+    {
+      "word": "bankrupt",
+      "senses": [
+        {
+          "form": "bankrupt",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Unable to pay one’s debts and freed by law from doing so.",
+          "example": "The store owner was bankrupt after the business failed."
+        },
+        {
+          "form": "bankrupt",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Left without any worth or value.",
+          "example": "Kylie was bankrupt of ideas for the project."
+        },
+        {
+          "form": "bankrupt",
+          "pos": "v",
+          "num": "",
+          "definition": "To leave without worth or value.",
+          "example": "His extravagances bankrupted him."
+        }
+      ]
+    },
+    {
+      "word": "brief",
+      "senses": [
+        {
+          "form": "brief",
+          "pos": "adj",
+          "num": "",
+          "definition": "Short; not long-lasting.",
+          "example": "The guests had time for just a brief visit, so they did not linger when it was time to leave."
+        },
+        {
+          "form": "brief",
+          "pos": "v",
+          "num": "",
+          "definition": "To give a short explanation or set of instructions to.",
+          "example": "An assistant briefed the mayor before the debate."
+        },
+        {
+          "form": "brief",
+          "pos": "n",
+          "num": "",
+          "definition": "A statement giving the main points in a case, for use in a court of law.",
+          "example": "The attorney glanced at her brief before addressing the judge."
+        }
+      ]
+    },
+    {
+      "word": "brisk",
+      "senses": [
+        {
+          "form": "brisk",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Quick; active.",
+          "example": "The runners kept up a brisk pace at the start of the race."
+        },
+        {
+          "form": "brisk",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Stimulating; refreshing.",
+          "example": "The brisk wind blowing off the ocean felt good."
+        }
+      ]
+    },
+    {
+      "word": "budget",
+      "senses": [
+        {
+          "form": "budget",
+          "pos": "n",
+          "num": "",
+          "definition": "A plan for spending money during a certain period.",
+          "example": "The extravagant dinner caused the family to overspend their weekly food budget."
+        },
+        {
+          "form": "budget",
+          "pos": "v",
+          "num": "",
+          "definition": "To plan the use of carefully.",
+          "example": "A part-time job may affect your schoolwork unless you budget your time."
+        }
+      ]
+    },
+    {
+      "word": "compete",
+      "senses": [
+        {
+          "form": "compete",
+          "pos": "v",
+          "num": "",
+          "definition": "To try to win against others.",
+          "example": "Five students competed for first prize."
+        },
+        {
+          "form": "competition",
+          "pos": "n",
+          "num": "1",
+          "definition": "The act of trying to win against others.",
+          "example": "Competition to get into a good college can be fierce."
+        },
+        {
+          "form": "competition",
+          "pos": "n",
+          "num": "2",
+          "definition": "A contest.",
+          "example": "The team entered the competition even though it had little chance of winning."
+        },
+        {
+          "form": "competitor",
+          "pos": "n",
+          "num": "",
+          "definition": "One who competes against others.",
+          "example": "Six competitors entered the race."
+        }
+      ]
+    },
+    {
+      "word": "complicate",
+      "senses": [
+        {
+          "form": "complicate",
+          "pos": "v",
+          "num": "",
+          "definition": "To make difficult.",
+          "example": "An extra guest may complicate the seating arrangements."
+        },
+        {
+          "form": "complicated",
+          "pos": "adj",
+          "num": "",
+          "definition": "Not easy or simple; having many different parts.",
+          "example": "The instructions are so complicated that no one could figure them out."
+        }
+      ]
+    },
+    {
+      "word": "effect",
+      "senses": [
+        {
+          "form": "effect",
+          "pos": "v",
+          "num": "",
+          "definition": "To make happen.",
+          "example": "The new principal will effect many changes."
+        },
+        {
+          "form": "effect",
+          "pos": "n",
+          "num": "",
+          "definition": "A result.",
+          "example": "The medicine I took for my headache had no effect."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Bringing about the desired result.",
+          "example": "Gargling with salt water is an effective treatment for a minor sore throat."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "2",
+          "definition": "In operation; active.",
+          "example": "A new dress code was effective the day school opened."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "3",
+          "definition": "Making a strong and favorable impression.",
+          "example": "People are likely to remember what an effective speaker says."
+        }
+      ]
+    },
+    {
+      "word": "err",
+      "senses": [
+        {
+          "form": "err",
+          "pos": "v",
+          "num": "",
+          "definition": "To be wrong or to do wrong.",
+          "example": "I erred when I accused you of lying."
+        },
+        {
+          "form": "error",
+          "pos": "n",
+          "num": "",
+          "definition": "A mistake.",
+          "example": "Errors in punctuation are easily corrected."
+        },
+        {
+          "form": "erroneous",
+          "pos": "adj",
+          "num": "",
+          "definition": "Mistaken; wrong.",
+          "example": "The facts are correct, but the conclusion is erroneous."
+        }
+      ]
+    },
+    {
+      "word": "factor",
+      "senses": [
+        {
+          "form": "factor",
+          "pos": "n",
+          "num": "",
+          "definition": "Something that contributes to a result.",
+          "example": "Paying attention and studying diligently are two factors in getting good grades."
+        }
+      ]
+    },
+    {
+      "word": "fad",
+      "senses": [
+        {
+          "form": "fad",
+          "pos": "n",
+          "num": "",
+          "definition": "Something that is very popular for a short time, then forgotten.",
+          "example": "Ankle bracelets were the fad one summer."
+        }
+      ]
+    },
+    {
+      "word": "gripe",
+      "senses": [
+        {
+          "form": "gripe",
+          "pos": "v",
+          "num": "1",
+          "definition": "To complain.",
+          "example": "The children always gripe about having to get up early."
+        },
+        {
+          "form": "gripe",
+          "pos": "v",
+          "num": "2",
+          "definition": "To annoy or irritate.",
+          "example": "Crowded streets gripe the traveling public."
+        },
+        {
+          "form": "gripe",
+          "pos": "n",
+          "num": "",
+          "definition": "A complaint.",
+          "example": "Too much homework and too few lunch choices were two of the students’ gripes."
+        }
+      ]
+    },
+    {
+      "word": "knack",
+      "senses": [
+        {
+          "form": "knack",
+          "pos": "n",
+          "num": "",
+          "definition": "A special talent or skill; ability to do something easily.",
+          "example": "My mother has a knack for making friends wherever she goes."
+        }
+      ]
+    },
+    {
+      "word": "leisure",
+      "senses": [
+        {
+          "form": "leisure",
+          "pos": "n",
+          "num": "",
+          "definition": "Free time not taken up with work.",
+          "example": "My father’s sixty-hour work week allows little time for leisure."
+        },
+        {
+          "form": "leisurely",
+          "pos": "adj",
+          "num": "",
+          "definition": "Slow; relaxed.",
+          "example": "The friends strolled at a leisurely pace through the park."
+        }
+      ]
+    },
+    {
+      "word": "unique",
+      "senses": [
+        {
+          "form": "unique",
+          "pos": "adj",
+          "num": "",
+          "definition": "The only one of its kind.",
+          "example": "The platypus, a mammal that lays eggs, is unique among animals."
+        }
+      ]
+    }
+  ],
+  "formPairs": {
+    "anticipate": [
+      "anticipate",
+      "anticipates",
+      "anticipated",
+      "anticipating"
+    ],
+    "bankrupt": [
+      "bankrupt",
+      "bankrupts",
+      "bankrupted",
+      "bankrupting",
+      "bankruptcy"
+    ],
+    "brief": [
+      "brief",
+      "briefs",
+      "briefed",
+      "briefing",
+      "briefly"
+    ],
+    "brisk": [
+      "brisk",
+      "briskly"
+    ],
+    "budget": [
+      "budget",
+      "budgets",
+      "budgeted",
+      "budgeting"
+    ],
+    "compete": [
+      "compete",
+      "competes",
+      "competed",
+      "competing",
+      "competition",
+      "competitions",
+      "competitor",
+      "competitors"
+    ],
+    "complicate": [
+      "complicate",
+      "complicates",
+      "complicated",
+      "complicating",
+      "complication"
+    ],
+    "effect": [
+      "effect",
+      "effects",
+      "effected",
+      "effecting",
+      "effective"
+    ],
+    "err": [
+      "err",
+      "errs",
+      "erred",
+      "erring",
+      "error",
+      "errors",
+      "erroneous"
+    ],
+    "factor": [
+      "factor",
+      "factors"
+    ],
+    "fad": [
+      "fad",
+      "fads"
+    ],
+    "gripe": [
+      "gripe",
+      "gripes",
+      "griped",
+      "griping"
+    ],
+    "knack": [
+      "knack",
+      "knacks"
+    ],
+    "leisure": [
+      "leisure",
+      "leisurely"
+    ],
+    "unique": [
+      "unique",
+      "uniqueness"
+    ]
+  },
+  "passage": [
+    [
+      "Have you ever invented a new game or toy?",
+      "Lots of people have, and most of them would tell you that it's not all fun and games.",
+      "In fact, inventing and producing games is a very serious business."
+    ],
+    [
+      "Many of those who have tried to interest a company in their inventions have a common gripe: Most companies will not consider an idea from someone unknown to them.",
+      "Companies prefer to deal only with established inventors with whom they have developed a long-term relationship.",
+      "These veteran inventors have a knack for thinking up ideas—lots of them—for new toys and games.",
+      "Just as important, they are willing to spend the time to develop their ideas.",
+      "Only then do they take their new game or toy to a company and try to sell it."
+    ],
+    [
+      "Toys and games are big business.",
+      "People may complain that they have less leisure time than they used to, but today they spend far more money on ways to fill this time.",
+      "Billions of dollars are spent this way in the United States alone each year.",
+      "Toy stores do a brisk business in the weeks between Thanksgiving and the end of the year.",
+      "They can anticipate selling more toys and games in this one period than in the entire rest of the year!",
+      "Companies compete to meet the enormous demand by engaging in a perpetual search for new products.",
+      "These companies aren't interested in warmed-over ideas from previous years; they are looking for something unique."
+    ],
+    [
+      "Originality may be the main consideration, but companies must also keep other factors in mind when deciding which games or toys to produce.",
+      "First, the cost of producing a new product is very important; the less complicated the toy or game is, the cheaper it will be to make.",
+      "Companies also take into account the age of the children for whom the toy or game is intended; if it is easy to understand, then younger children will be able to play it.",
+      "The result is an increase in the number of likely buyers.",
+      "Finally, the larger companies with big advertising budgets must ask whether they can make an effective television commercial for the new product."
+    ],
+    [
+      "Producing a new toy or game is risky, but the rewards can be great.",
+      "If a company errs by putting a lot of money into a new toy or game that fails to sell, the company can go bankrupt.",
+      "If it is successful, on the other hand, everyone is ecstatic.",
+      "Even success is not without risks.",
+      "Should a game or toy catch on, the maker may not be in a position to meet the sudden demand.",
+      "By the time the factory is able to turn out the items, the fad may have died down.",
+      "Then the company is left with tens of thousands of items it cannot sell."
+    ],
+    [
+      "In fact, most toys and games do have brief lives, but there are always exceptions.",
+      "Monopoly has been a popular game for more than eighty years.",
+      "Over 250 million Monopoly games have been sold.",
+      "Of course, only a handful of lucky inventors create highly successful new toys or games and become millionaires.",
+      "But inventors are natural optimists.",
+      "That is why there is no shortage of newcomers eager to break into this high-stakes business."
+    ]
+  ],
+  "questions": [
+    "Why are large companies able to advertise heavily on television?",
+    "How long do most toys and games remain popular?",
+    "Why might a toy-store owner gripe about a severe storm in December?",
+    "Is the belief that one can get rich by inventing games an erroneous one? Why or why not?",
+    "What is the meaning of brisk as it is used in the passage?",
+    "What happens when more and more companies get into the games business?",
+    "What are some ways you spend your leisure time?",
+    "Why would it be incorrect to call Monopoly a fad?",
+    "What is the meaning of anticipate as it is used in the passage?",
+    "What kind of toy or game usually appeals to very young children?",
+    "What is the meaning of effective as it is used in the passage?",
+    "Why is the decision to make a new toy not a quick and easy process for a company?",
+    "What does a person need in order to be a successful games inventor?",
+    "What is the meaning of bankrupt as it is used in the passage?",
+    "What is the most important thing that games companies look for when considering a game?"
+  ]
+}
+</script><script>
+'use strict';
+const CFG=JSON.parse(document.getElementById('activityConfig').textContent);
+const META=CFG.meta,QUESTIONS=CFG.questions,PASSAGE=CFG.passage,WORDS=CFG.words;
+const FORMS=CFG.formPairs||Object.fromEntries(WORDS.map(w=>[w.word,[w.word]]));
+const KEY=META.storageKey,TOTAL=QUESTIONS.length;
+const POS_NAMES={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=s=>esc(s).replace(/\n/g,'&#10;');
+document.title=META.printTitle+' · '+META.title;
+/* ---------- state ---------- */
+const initState=()=>({answers:QUESTIONS.map(()=>''),choices:QUESTIONS.map(()=>'')});
+function load(){try{const old=JSON.parse(localStorage.getItem(KEY));const x=initState();if(old&&Array.isArray(old.answers)&&old.answers.length===TOTAL){x.answers=old.answers.map(v=>String(v||''));if(Array.isArray(old.choices)&&old.choices.length===TOTAL)x.choices=old.choices.map(v=>String(v||''))}return x}catch(e){return initState()}}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){setLive('Answers cannot be saved in this browser. Export or print before closing.')}}
+function setLive(msg){$('liveStatus').textContent=msg}
+/* ---------- vocabulary matching ---------- */
+const wordMap={};Object.keys(FORMS).forEach(k=>FORMS[k].forEach(f=>wordMap[f.toLowerCase()]=k));
+const reVocab=new RegExp('\\b(?:'+Object.keys(wordMap).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
+function hasLessonWord(text){return (String(text).match(/\b[a-z]+\b/gi)||[]).some(w=>wordMap[w.toLowerCase()])}
+/* Lesson words printed in a question are already used, so the menus do not offer them. */
+const questionWords=new Set(QUESTIONS.flatMap(q=>(String(q).match(reVocab)||[]).map(m=>wordMap[m.toLowerCase()])));
+function vocabify(text){const src=String(text),rex=new RegExp(reVocab.source,'gi');let out='',last=0,m;while((m=rex.exec(src))){out+=esc(src.slice(last,m.index));out+='<button type="button" class="inline-vocab" data-def="'+attr(wordMap[m[0].toLowerCase()])+'" aria-label="Definition of '+attr(m[0])+'">'+esc(m[0])+'</button>';last=m.index+m[0].length}return out+esc(src.slice(last))}
+function complete(i){return Boolean(String(state.answers[i]||'').trim())&&(hasLessonWord(QUESTIONS[i])||Boolean(state.choices[i]))}
+/* ---------- speech out ---------- */
+const toast=$('speakingToast');let spoken=null;
+function cancelSpeak(){if('speechSynthesis' in window)window.speechSynthesis.cancel();spoken=null;toast.hidden=true}
+function speak(raw){const text=String(raw??'').replace(/\s+/g,' ').trim();if(!text)return;stopMic();cancelSpeak();if(!('speechSynthesis' in window)){setLive('Read-aloud is not available in this browser.');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.pitch=1.05;spoken=u;u.onend=u.onerror=()=>{if(spoken===u){spoken=null;toast.hidden=true}};toast.hidden=false;window.speechSynthesis.speak(u)}
+/* ---------- rendering ---------- */
+const posBadge=p=>'<span class="pos pos-'+attr(p)+'">'+esc(p)+'</span>';
+function wordBank(){return '<div class="word-grid">'+WORDS.map(w=>'<button type="button" class="word-btn" data-def="'+attr(w.word)+'">'+esc(w.word)+' '+[...new Set(w.senses.map(s=>s.pos))].map(posBadge).join('')+'</button>').join('')+'</div>'}
+function micButton(i){if(!MicCtor)return '<button type="button" class="mic" disabled aria-label="Dictation unavailable in this browser">🎙️ Unavailable</button>';return '<button type="button" class="mic" data-mic="'+i+'" aria-label="Start dictation for question '+(i+1)+'">🎙️ Dictate</button>'}
+function questionCard(q,i){const extra=!hasLessonWord(q);return '<section class="question" id="card-'+i+'"><div class="card-top"><span class="qnum">'+(i+1)+'</span><div class="qbody"><div class="q-title tap" role="button" tabindex="0" data-say="'+attr(q)+'">'+vocabify(q)+'</div>'+(extra?'<div class="extra-word"><label for="choice-'+i+'">Use one lesson word in your answer:</label><select id="choice-'+i+'" data-choice="'+i+'" aria-label="Choose a lesson vocabulary word for question '+(i+1)+'"><option value="">Choose a word…</option></select></div>':'')+'<label class="sr-only" for="answer-'+i+'">Answer for question '+(i+1)+'</label><textarea id="answer-'+i+'" data-text="'+i+'" placeholder="Write or dictate a complete sentence…" spellcheck="true" autocomplete="off">'+esc(state.answers[i])+'</textarea><div class="write-actions"><button type="button" class="secondary" data-read-answer="'+i+'">▶ Read my answer</button>'+micButton(i)+'</div></div><div class="tools"><button class="play" type="button" data-say="'+attr(q)+'" aria-label="Read question '+(i+1)+'">▶</button></div></div></section>'}
+function normalizePassage(paragraphs){return paragraphs.map(entry=>{const values=Array.isArray(entry)?entry:[entry];return values.flatMap(value=>{const text=String(value??'').trim();if(!text)return[];return text.split(/(?<=[.!?])\s+(?=[A-Z"'])/).map(s=>s.trim()).filter(Boolean)})})}
+function render(){
+  const passage=normalizePassage(PASSAGE);
+  const paragraphs=passage.map((sentences,i)=>'<section class="passage-card"><button class="play" type="button" data-say="'+attr(sentences.join(' '))+'" aria-label="Read paragraph '+(i+1)+'">▶</button><div class="passage-text">'+sentences.map(s=>'<span class="sentence" tabindex="0" role="button" data-say="'+attr(s)+'" aria-label="Read sentence">'+vocabify(s)+'</span>').join(' ')+'</div></section>').join('');
+  $('app').innerHTML='<header><div><p class="eyebrow">'+esc(META.bookLabel)+'</p><h1>Lesson '+esc(META.lessonLabel)+' · '+esc(META.title)+'</h1></div><a class="back" href="'+attr(META.backHref)+'">'+esc(META.backLabel)+'</a></header>'
+  +'<main class="reading-workspace"><section class="pane" aria-label="Reading passage"><div class="pane-head"><h2>📖 '+esc(META.passageTitle)+'</h2><span class="brief-help">Tap a sentence or ▶ paragraph</span></div><div class="pane-content">'+paragraphs+'</div></section>'
+  +'<section class="pane" aria-label="Questions"><div class="pane-head"><h2>✍️ Questions</h2><span id="headerProgress" class="brief-help"></span></div><div class="pane-content"><button class="instructions" type="button" data-say="'+attr(META.instructions)+'">🔊 '+esc(META.instructions)+'</button><details class="reading-bank"><summary>📖 Show / hide '+esc(META.wordListLabel)+'</summary>'+wordBank()+'</details>'+QUESTIONS.map(questionCard).join('')
+  +'<div class="progress-box"><div class="progress-label" id="progressText"></div><div class="pips" id="progressPips" aria-label="Question progress"></div><p class="adult-note">Open-ended sentences are reviewed by an adult. Answers are saved as you type or dictate.</p><div class="footer-buttons"><button class="clear" type="button" id="clearBtn" data-action="clear">🗑️ Clear all responses</button><button class="print" type="button" data-action="print">🖨️ Export / Print</button></div></div></div></section></main>';
+  updateChoiceMenus();refreshProgress();
+}
+function refreshProgress(){const n=QUESTIONS.filter((_,i)=>complete(i)).length;$('progressText').textContent=n+' of '+TOTAL+' answered · adult review';$('headerProgress').textContent=n+' / '+TOTAL+' answered';$('progressPips').innerHTML=QUESTIONS.map((_,i)=>'<span class="pip '+(complete(i)?'answered':'')+'" title="Question '+(i+1)+': '+(complete(i)?'answered':'unanswered')+'"></span>').join('')}
+function updateChoiceMenus(){const claimed=new Set(state.choices.filter(x=>x&&x!=='__different__'));QUESTIONS.forEach((q,i)=>{const el=$('choice-'+i);if(!el)return;const old=state.choices[i]||'';const words=WORDS.map(x=>x.word).filter(x=>x===old||(!claimed.has(x)&&!questionWords.has(x)));el.innerHTML='<option value="">Choose a word…</option>'+words.map(w=>'<option value="'+attr(w)+'">'+esc(w)+'</option>').join('')+'<option value="__different__">Choose a different word…</option>';el.value=old})}
+/* ---------- definitions ---------- */
+const dlg=$('definitionDlg');
+function openDefinition(word){const w=WORDS.find(x=>x.word===word);if(!w)return;cancelSpeak();const cards=w.senses.map(s=>{const say=s.form+'. '+(POS_NAMES[s.pos]||s.pos)+'. '+(s.num?'Meaning '+s.num+'. ':'')+'Definition: '+s.definition+' Example: '+s.example;return '<div class="definition-card"><button type="button" class="play" data-say="'+attr(say)+'" aria-label="Read definition and example">▶</button><div><div class="definition-word">'+esc(s.form)+' '+posBadge(s.pos)+(s.num?' · Sense '+esc(s.num):'')+'</div><div class="definition-row" role="button" tabindex="0" data-say="'+attr(s.definition)+'" aria-label="Read definition aloud"><span class="definition-label">Definition</span><span>'+esc(s.definition)+'</span></div><div class="definition-row example" role="button" tabindex="0" data-say="'+attr(s.example)+'" aria-label="Read example aloud"><span class="definition-label">Example</span><span class="definition-copy">'+esc(s.example)+'</span></div></div></div>'}).join('');dlg.innerHTML='<div class="dialog-heading"><h2>'+esc(w.word)+'</h2><button type="button" class="close" data-action="closeDef">✕ Close</button></div>'+cards;dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',cancelSpeak);
+/* ---------- dictation ---------- */
+const MicCtor=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recorder=null,recordingButton=null,listening=false,micTarget=null;
+function micIdle(btn){if(btn){btn.classList.remove('listening');btn.textContent='🎙️ Dictate';btn.setAttribute('aria-label','Start dictation for question '+(Number(btn.dataset.mic)+1))}}
+function stopMic(){listening=false;if(recorder){const r=recorder;recorder=null;try{r.stop()}catch(e){}}micIdle(recordingButton);recordingButton=null;micTarget=null}
+function appendDictation(area,text){const t=String(text||'').trim();if(!t)return;const cur=area.value.replace(/\s+$/,'');area.value=cur?cur+' '+t:t;area.dispatchEvent(new Event('input',{bubbles:true}))}
+function startRecognition(){const r=new MicCtor();recorder=r;r.lang='en-US';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{let add='';for(let j=e.resultIndex;j<e.results.length;j++)if(e.results[j].isFinal)add+=e.results[j][0].transcript+' ';if(micTarget)appendDictation(micTarget,add)};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;const denied=e.error==='not-allowed'||e.error==='service-not-allowed';setLive(denied?'The microphone is blocked. Allow microphone access in the browser, or type your answer.':'Dictation stopped. You can still type your answer.');stopMic()};
+  r.onend=()=>{if(recorder!==r)return;if(listening){try{startRecognition();return}catch(err){}}stopMic()};
+  r.start()}
+function toggleMic(i,btn){if(recordingButton===btn){stopMic();setLive('Dictation stopped.');return}stopMic();if(!MicCtor){setLive('Dictation is not available in this browser. You can still type your answer.');return}cancelSpeak();try{listening=true;recordingButton=btn;micTarget=$('answer-'+i);btn.classList.add('listening');btn.textContent='■ Stop recording';btn.setAttribute('aria-label','Stop dictation for question '+(i+1));setLive('Listening. Say your sentence.');startRecognition()}catch(e){setLive('Dictation could not start. You can still type your answer.');stopMic()}}
+/* ---------- clear / print ---------- */
+let clearArmed=false,clearTimer=null;
+function clearTwice(){if(!clearArmed){clearArmed=true;const b=$('clearBtn');b.textContent='Tap again to clear every answer';b.style.borderColor='#d94f58';setLive('Tap Clear again to remove all answers.');clearTimer=setTimeout(()=>{clearArmed=false;const c=$('clearBtn');if(c){c.textContent='🗑️ Clear all responses';c.style.borderColor=''}},4000);return}clearTimeout(clearTimer);clearArmed=false;stopMic();cancelSpeak();state=initState();try{localStorage.removeItem(KEY)}catch(e){}render();setLive('All answers cleared.')}
+function exportPrint(){cancelSpeak();stopMic();const passage=normalizePassage(PASSAGE);const body='<h2>'+esc(META.passageTitle)+'</h2>'+passage.map(p=>'<p>'+esc(p.join(' '))+'</p>').join('')+'<h2>Questions</h2>'+QUESTIONS.map((q,i)=>'<div class="print-q"><strong>'+(i+1)+'. '+esc(q)+'</strong><div class="printed-answer">'+esc(state.answers[i])+'</div>'+(state.choices[i]?'<small>Vocabulary choice: '+esc(state.choices[i]==='__different__'?'Chosen in written response':state.choices[i])+'</small>':'')+'</div>').join('');$('printSheet').innerHTML='<h1>'+esc(META.printTitle)+'</h1><div class="print-meta"><strong>'+esc(META.title)+'</strong> · Name: '+esc(META.studentName)+'</div><p>'+esc(META.instructions)+'</p>'+body;window.print()}
+/* ---------- events ---------- */
+toast.addEventListener('click',cancelSpeak);
+document.addEventListener('click',e=>{
+  const def=e.target.closest('[data-def]');if(def){openDefinition(def.dataset.def);return}
+  const ra=e.target.closest('[data-read-answer]');if(ra){const t=String(state.answers[Number(ra.dataset.readAnswer)]||'').trim();speak(t||'No answer entered yet.');return}
+  const mic=e.target.closest('[data-mic]');if(mic){toggleMic(Number(mic.dataset.mic),mic);return}
+  const act=e.target.closest('[data-action]');if(act){const a=act.dataset.action;if(a==='closeDef')dlg.close();else if(a==='clear')clearTwice();else if(a==='print')exportPrint();return}
+  const say=e.target.closest('[data-say]');if(say){speak(say.dataset.say)}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(el.getAttribute&&el.getAttribute('role')==='button'&&el.dataset.say&&!el.matches('button')){e.preventDefault();speak(el.dataset.say)}});
+document.addEventListener('input',e=>{const k=e.target.dataset.text;if(k!==undefined){state.answers[Number(k)]=e.target.value;save();refreshProgress()}});
+document.addEventListener('change',e=>{const c=e.target.dataset.choice;if(c!==undefined){state.choices[Number(c)]=e.target.value;save();updateChoiceMenus();refreshProgress()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()});
+render();
+</script></body></html>

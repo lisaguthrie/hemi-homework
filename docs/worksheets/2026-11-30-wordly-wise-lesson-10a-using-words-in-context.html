@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using Words in Context</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #e0f4ff;
+      --bg-end: #f0e8ff;
+      --card-bg: #fff;
+      --text: #1a2a3a;
+      --muted: #526b80;
+      --blue: #1a6fa8;
+      --border: #d9e8f3;
+      --gold: #fff3c4;
+      --gold-border: #e6c800;
+      --green: #5dca7e;
+      --hint: #ffeedd;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 17px 15px 60px;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+      font: 600 1rem/1.45 'Nunito', Arial, sans-serif;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
+      outline: 3px solid #8051b0;
+      outline-offset: 3px;
+    }
+    h1, h2, h3 { font-family: 'Fredoka One', 'Arial Rounded MT Bold', Arial, sans-serif; font-weight: 400; }
+    h1 { margin: 4px 0 3px; font-size: 1.9rem; line-height: 1.18; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: .35rem 0; }
+    .app { max-width: 900px; margin: 0 auto; }
+    .eyebrow {
+      margin: 0;
+      color: var(--blue);
+      font-size: .83rem;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .subtitle { margin: 5px 0 15px; color: var(--muted); font-weight: 700; }
+    .instructions {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 2px solid #b7dafa;
+      border-radius: 15px;
+      background: #e8f4ff;
+      color: #17496d;
+      text-align: left;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .bank-panel, .question-card, .progress, .check-panel {
+      border: 2px solid var(--border);
+      border-radius: 17px;
+      background: var(--card-bg);
+      box-shadow: 0 4px 17px #20365615;
+    }
+    .bank-panel {
+      position: sticky;
+      top: 5px;
+      z-index: 15;
+      margin: 10px 0 15px;
+      padding: 9px 10px;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(8px);
+    }
+    .bank-title { margin-bottom: 7px; color: var(--blue); font-size: .86rem; font-weight: 900; }
+    .word-bank { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+    .bank-word {
+      display: flex;
+      min-width: 0;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 3px;
+      border: 2px solid var(--gold-border);
+      border-radius: 10px;
+      background: var(--gold);
+      color: #5a3a00;
+      font-size: .88rem;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    .bank-word:hover, .headword:hover { background: #ffe791; }
+    .pos {
+      display: inline-block;
+      min-width: 24px;
+      padding: 2px 5px;
+      border: 1.5px solid;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+    }
+    .pos-n { border-color: #b9cdf4; background: #e8f0ff; color: #2457a7; }
+    .pos-v { border-color: #b8dfc5; background: #e7f7ed; color: #257044; }
+    .pos-adj { border-color: #f0c79b; background: #fff0df; color: #9a4c00; }
+    .question-card { margin: 0 0 13px; padding: 15px; overflow: hidden; }
+    .card-heading { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 8px; }
+    .qnum {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #e8f4ff;
+      color: var(--blue);
+      font-weight: 900;
+    }
+    .headword {
+      min-height: 44px;
+      padding: 7px 13px;
+      border: 2px solid var(--gold-border);
+      border-radius: 11px;
+      background: var(--gold);
+      color: #5a3a00;
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+    .group-play {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #123d20;
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 2px 8px #5dca7e55;
+    }
+    .group-play:hover { background: #3aaa5a; color: white; }
+    .spacer { flex: 1; }
+    .sentence-row { padding: 9px 0; border-top: 1px solid #edf1f5; }
+    .sentence-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .sentence-text {
+      display: flex;
+      min-width: 0;
+      min-height: 44px;
+      align-items: center;
+      padding: 3px 1px;
+      border-radius: 9px;
+      line-height: 1.63;
+      cursor: pointer;
+    }
+    .sentence-text:hover { background: #f4faff; }
+    .sentence-text .letter { flex: 0 0 auto; margin-right: 7px; color: var(--muted); font-weight: 900; }
+    .sentence-text strong { font-weight: 900; }
+    .binary-controls { display: flex; align-items: center; gap: 5px; }
+    .binary-btn {
+      min-width: 91px;
+      min-height: 44px;
+      padding: 5px 9px;
+      border: 2px solid #b8d0e4;
+      border-radius: 11px;
+      background: #f7fbff;
+      color: #1e557b;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .binary-btn[aria-pressed="true"] {
+      border-color: #2aaa56;
+      background: #d0f5e0;
+      color: #145b30;
+      box-shadow: 0 0 0 2px #a6e4bb inset;
+    }
+    .binary-btn small { font-weight: 750; }
+    .row-status {
+      min-height: 0;
+      margin: 3px 0 0 30px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-size: .86rem;
+      font-weight: 900;
+    }
+    .row-status[hidden] { display: none; }
+    .row-status.correct { background: #d0f5e0; color: #1d7a40; }
+    .row-status.attention { background: var(--hint); color: #92420d; }
+    .row-status.unanswered, .row-status.revised {
+      border: 1px dashed #adb6c2;
+      background: #f0f2f5;
+      color: #5b6470;
+    }
+    .status-speak {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 3px 6px;
+      border: 0;
+      background: transparent;
+    }
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      padding: 11px 15px;
+      font-weight: 900;
+    }
+    .pips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pip { width: 15px; height: 15px; border: 1px solid #c4ced6; border-radius: 50%; background: #dce0e8; }
+    .pip.answered { border-color: #5a9fd0; background: #8cc3ec; }
+    .pip.correct { border-color: #2da65a; background: var(--green); }
+    .pip.attention { border-color: #c0392b; background: #e85d4f; }
+    .check-panel { margin: 12px 0; padding: 15px; }
+    .check-panel p { margin: 3px 0 8px; color: var(--muted); font-weight: 800; }
+    .action-btn, .export-btn, .clear-btn, .warning-btn {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+    .action-btn {
+      border: 2px solid #c5ae67;
+      background: linear-gradient(180deg, #ffedb2, #ffd86a);
+      color: #604900;
+    }
+    .export-btn { border: 2px solid #9dccee; background: #e8f4ff; color: var(--blue); }
+    .clear-btn { border: 2px solid #b7c4d0; background: white; color: var(--muted); }
+    .warning {
+      margin-top: 10px;
+      padding: 12px;
+      border: 2px solid #e8ad5e;
+      border-radius: 11px;
+      background: #fff4df;
+      color: #784216;
+    }
+    .warning-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 9px; }
+    .warning-btn { border: 2px solid #b88a4d; background: white; color: #654217; }
+    .adult-unlock-btn, .adult-code-action {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 2px solid #b6c9d9;
+      border-radius: 11px;
+      background: #f7fbff;
+      color: var(--blue);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .adult-unlock-btn { margin-top: 10px; }
+    .adult-unlock-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border: 2px solid #cfe2ef;
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+    .adult-unlock-panel[hidden], .adult-unlock-btn[hidden] { display: none; }
+    .adult-code-input {
+      display: block;
+      min-height: 44px;
+      width: min(100%, 220px);
+      margin: 6px 0 10px;
+      padding: 8px 10px;
+      border: 2px solid var(--blue);
+      border-radius: 9px;
+      font: inherit;
+    }
+    .check-actions, .footer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-actions { margin: 14px 0; }
+    .speaking-toast {
+      position: fixed;
+      z-index: 100;
+      bottom: 20px;
+      left: 50%;
+      padding: 10px 24px;
+      border-radius: 30px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 4px 20px #0003;
+      transform: translate(-50%, 80px);
+      transition: transform .3s ease;
+      pointer-events: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .speaking-toast.visible { transform: translate(-50%, 0); pointer-events: auto; }
+    .definition-dialog {
+      width: min(94vw, 700px);
+      max-height: 86vh;
+      padding: 15px;
+      border: 3px solid #bdd7e9;
+      border-radius: 18px;
+      background: white;
+      color: var(--text);
+    }
+    .definition-dialog::backdrop { background: #18304788; }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 2px solid #b7c4d0;
+      border-radius: 11px;
+      background: white;
+      color: var(--muted);
+      font-weight: 900;
+    }
+    .def-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: #fbfdff;
+      line-height: 1.45;
+    }
+    .def-play {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #153b20;
+      font-size: 1rem;
+      font-weight: 900;
+      box-shadow: 0 2px 8px #5dca7e55;
+    }
+    .def-word { margin-bottom: 8px; color: #173e58; font-size: 1.02rem; font-weight: 900; }
+    .def-part { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 8px; margin: 7px 0; }
+    .def-label { padding: 4px 7px; border-radius: 8px; background: #e8f4ff; color: var(--blue); font-weight: 900; text-align: center; }
+    .def-copy { padding: 4px 0; font-weight: 750; }
+    .def-example .def-label { background: #e9f8ee; color: #376944; }
+    .def-example .def-copy { color: #405464; font-style: italic; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    [hidden] { display: none !important; }
+    .topnav { margin-bottom: 8px; }
+    .back-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 2px solid #a7c8dd;
+      border-radius: 12px;
+      background: white;
+      color: var(--blue);
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .pos-adv { border-color: #d4c2ee; background: #f2eaff; color: #5f3a96; }
+    .print-only { display: none; }
+    .print-answer { display: none; }
+    @media (max-width: 760px) {
+      .word-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px 9px 50px; }
+      .bank-panel { top: 4px; padding: 8px; }
+      .word-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .bank-word { font-size: .84rem; }
+      .question-card { padding: 12px; }
+      .sentence-line { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .binary-controls { padding-left: 29px; }
+      .binary-btn { flex: 1; }
+      .row-status { margin-left: 29px; }
+      .def-part { grid-template-columns: 78px minmax(0, 1fr); }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body { padding: 0; background: white; color: #111; font-size: 11pt; }
+      .app { max-width: none; }
+      .print-only { display: block; margin: 5px 0; font-weight: 900; }
+      .screen-only, .bank-panel, .progress, .check-panel, .footer-actions,
+      .binary-controls, .row-status, .group-play, .speaking-toast, dialog { display: none !important; }
+      .instructions { min-height: 0; margin: 4px 0 8px; padding: 0; border: 0; background: transparent; color: #111; font-weight: 700; }
+      .listen-icon { display: none; }
+      .question-card { margin: 0 0 10px; padding: 8px 0; border: 0; border-bottom: 1px solid #bbb; border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .card-heading { margin-bottom: 2px; }
+      .headword { padding: 0; border: 0; background: transparent; color: #111; font-size: 1rem; }
+      .sentence-row { padding: 3px 0; border: 0; }
+      .sentence-text { min-height: 0; padding: 0; cursor: default; }
+      .sentence-text:hover { background: transparent; }
+      .print-answer { display: inline; grid-column: 2; grid-row: 1; min-width: 35px; margin-left: 10px; text-align: center; }
+      .print-answer strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+      .bank-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <nav class="topnav screen-only" id="topnav" hidden><a class="back-link" id="backLink"></a></nav>
+
+    <header>
+      <p class="eyebrow" id="bookLabel"></p>
+      <p class="eyebrow" id="lessonLabel"></p>
+      <h1 id="pageTitle">Using Words in Context</h1>
+      <p class="print-only" id="printName"></p>
+      <p class="subtitle screen-only" id="pageSubtitle"></p>
+    </header>
+
+    <button class="instructions" id="instructions" type="button">
+      <span class="listen-icon" aria-hidden="true">🔊 </span><span id="instructionsText"></span>
+    </button>
+
+    <aside class="bank-panel" aria-label="Lesson word list">
+      <div class="bank-title" id="bankTitle"></div>
+      <div class="word-bank" id="wordBank"></div>
+    </aside>
+
+    <section class="progress" aria-label="Worksheet progress">
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <span id="progressText" aria-live="polite">0 / 0 answered</span>
+    </section>
+
+    <div id="questions"></div>
+
+    <section class="check-panel screen-only" aria-label="Check all responses">
+      <h2>Check your responses</h2>
+      <p id="checksRemaining">3 checks left</p>
+      <div class="check-actions">
+        <button class="action-btn" id="checkButton" type="button">Check all responses</button>
+        <button class="export-btn" id="printButton" type="button">🖨️ Export / Print</button>
+      </div>
+      <div class="warning" id="incompleteWarning" role="status" aria-live="polite" hidden>
+        <div id="missingText"></div>
+        <div class="warning-actions">
+          <button class="warning-btn" id="keepWorking" type="button">Keep working</button>
+          <button class="warning-btn" id="checkAnyway" type="button">Check anyway · use 1 check</button>
+        </div>
+      </div>
+      <button id="adultUnlockButton" class="adult-unlock-btn" type="button" hidden
+              aria-expanded="false" aria-controls="adultUnlockPanel">🔒 Adult: add one check</button>
+      <div id="adultUnlockPanel" class="adult-unlock-panel" hidden>
+        <label for="adultCheckCode">Adult code</label>
+        <input id="adultCheckCode" class="adult-code-input" type="password"
+               inputmode="numeric" autocomplete="off" aria-describedby="adultUnlockMessage">
+        <button class="adult-code-action" id="adultUnlockSubmit" type="button">Unlock one check</button>
+        <button class="adult-code-action" id="adultUnlockCancel" type="button">Cancel</button>
+        <p id="adultUnlockMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="footer-actions screen-only">
+      <button class="clear-btn" id="clearButton" type="button">🗑️ Clear all responses</button>
+    </div>
+    <div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog class="definition-dialog" id="definitionDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <h2 id="dialogTitle"></h2>
+      <button class="modal-close" id="closeDialog" type="button">✕ Close</button>
+    </div>
+    <div id="definitionCards"></div>
+  </dialog>
+  <div class="speaking-toast" id="speakingToast" role="status" aria-live="polite" title="Tap to stop">🔊 <span>Reading aloud…</span></div>
+
+  <!-- All lesson content lives here. For a new activity, edit only this JSON block. -->
+  <script type="application/json" id="activityConfig">
+{
+  "meta": {
+    "title": "Using Words in Context",
+    "bookLabel": "Wordly Wise 3000 · Book 6",
+    "lessonLabel": "Lesson 10A",
+    "subtitle": "Tap a sentence to hear it. Tap a word in the list for its definition.",
+    "instructions": "Read the following sentences. If the word in bold is used correctly, write C on the line. If the word is used incorrectly, write I on the line.",
+    "wordListLabel": "Word List 10",
+    "storageKey": "ww6_lesson_10a_using_words_in_context_christina_2026_11_30_v2",
+    "speechRate": 0.88,
+    "speechPitch": 1.05,
+    "maxChecks": 3,
+    "studentName": "Tina #14",
+    "backHref": "2026-11-30-wordly-wise-lesson-10-index.html",
+    "backLabel": "← Lesson 10"
+  },
+  "words": [
+    {
+      "word": "anticipate",
+      "senses": [
+        {
+          "form": "anticipate",
+          "pos": "v",
+          "num": "1",
+          "definition": "To look forward to; to expect.",
+          "example": "We anticipated having a good time at the party."
+        },
+        {
+          "form": "anticipate",
+          "pos": "v",
+          "num": "2",
+          "definition": "To be aware of and to provide for beforehand.",
+          "example": "The teacher anticipated their questions by explaining the assignment thoroughly."
+        }
+      ]
+    },
+    {
+      "word": "bankrupt",
+      "senses": [
+        {
+          "form": "bankrupt",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Unable to pay one’s debts and freed by law from doing so.",
+          "example": "The store owner was bankrupt after the business failed."
+        },
+        {
+          "form": "bankrupt",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Left without any worth or value.",
+          "example": "Kylie was bankrupt of ideas for the project."
+        },
+        {
+          "form": "bankrupt",
+          "pos": "v",
+          "num": "",
+          "definition": "To leave without worth or value.",
+          "example": "His extravagances bankrupted him."
+        }
+      ]
+    },
+    {
+      "word": "brief",
+      "senses": [
+        {
+          "form": "brief",
+          "pos": "adj",
+          "num": "",
+          "definition": "Short; not long-lasting.",
+          "example": "The guests had time for just a brief visit, so they did not linger when it was time to leave."
+        },
+        {
+          "form": "brief",
+          "pos": "v",
+          "num": "",
+          "definition": "To give a short explanation or set of instructions to.",
+          "example": "An assistant briefed the mayor before the debate."
+        },
+        {
+          "form": "brief",
+          "pos": "n",
+          "num": "",
+          "definition": "A statement giving the main points in a case, for use in a court of law.",
+          "example": "The attorney glanced at her brief before addressing the judge."
+        }
+      ]
+    },
+    {
+      "word": "brisk",
+      "senses": [
+        {
+          "form": "brisk",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Quick; active.",
+          "example": "The runners kept up a brisk pace at the start of the race."
+        },
+        {
+          "form": "brisk",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Stimulating; refreshing.",
+          "example": "The brisk wind blowing off the ocean felt good."
+        }
+      ]
+    },
+    {
+      "word": "budget",
+      "senses": [
+        {
+          "form": "budget",
+          "pos": "n",
+          "num": "",
+          "definition": "A plan for spending money during a certain period.",
+          "example": "The extravagant dinner caused the family to overspend their weekly food budget."
+        },
+        {
+          "form": "budget",
+          "pos": "v",
+          "num": "",
+          "definition": "To plan the use of carefully.",
+          "example": "A part-time job may affect your schoolwork unless you budget your time."
+        }
+      ]
+    },
+    {
+      "word": "compete",
+      "senses": [
+        {
+          "form": "compete",
+          "pos": "v",
+          "num": "",
+          "definition": "To try to win against others.",
+          "example": "Five students competed for first prize."
+        },
+        {
+          "form": "competition",
+          "pos": "n",
+          "num": "1",
+          "definition": "The act of trying to win against others.",
+          "example": "Competition to get into a good college can be fierce."
+        },
+        {
+          "form": "competition",
+          "pos": "n",
+          "num": "2",
+          "definition": "A contest.",
+          "example": "The team entered the competition even though it had little chance of winning."
+        },
+        {
+          "form": "competitor",
+          "pos": "n",
+          "num": "",
+          "definition": "One who competes against others.",
+          "example": "Six competitors entered the race."
+        }
+      ]
+    },
+    {
+      "word": "complicate",
+      "senses": [
+        {
+          "form": "complicate",
+          "pos": "v",
+          "num": "",
+          "definition": "To make difficult.",
+          "example": "An extra guest may complicate the seating arrangements."
+        },
+        {
+          "form": "complicated",
+          "pos": "adj",
+          "num": "",
+          "definition": "Not easy or simple; having many different parts.",
+          "example": "The instructions are so complicated that no one could figure them out."
+        }
+      ]
+    },
+    {
+      "word": "effect",
+      "senses": [
+        {
+          "form": "effect",
+          "pos": "v",
+          "num": "",
+          "definition": "To make happen.",
+          "example": "The new principal will effect many changes."
+        },
+        {
+          "form": "effect",
+          "pos": "n",
+          "num": "",
+          "definition": "A result.",
+          "example": "The medicine I took for my headache had no effect."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Bringing about the desired result.",
+          "example": "Gargling with salt water is an effective treatment for a minor sore throat."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "2",
+          "definition": "In operation; active.",
+          "example": "A new dress code was effective the day school opened."
+        },
+        {
+          "form": "effective",
+          "pos": "adj",
+          "num": "3",
+          "definition": "Making a strong and favorable impression.",
+          "example": "People are likely to remember what an effective speaker says."
+        }
+      ]
+    },
+    {
+      "word": "err",
+      "senses": [
+        {
+          "form": "err",
+          "pos": "v",
+          "num": "",
+          "definition": "To be wrong or to do wrong.",
+          "example": "I erred when I accused you of lying."
+        },
+        {
+          "form": "error",
+          "pos": "n",
+          "num": "",
+          "definition": "A mistake.",
+          "example": "Errors in punctuation are easily corrected."
+        },
+        {
+          "form": "erroneous",
+          "pos": "adj",
+          "num": "",
+          "definition": "Mistaken; wrong.",
+          "example": "The facts are correct, but the conclusion is erroneous."
+        }
+      ]
+    },
+    {
+      "word": "factor",
+      "senses": [
+        {
+          "form": "factor",
+          "pos": "n",
+          "num": "",
+          "definition": "Something that contributes to a result.",
+          "example": "Paying attention and studying diligently are two factors in getting good grades."
+        }
+      ]
+    },
+    {
+      "word": "fad",
+      "senses": [
+        {
+          "form": "fad",
+          "pos": "n",
+          "num": "",
+          "definition": "Something that is very popular for a short time, then forgotten.",
+          "example": "Ankle bracelets were the fad one summer."
+        }
+      ]
+    },
+    {
+      "word": "gripe",
+      "senses": [
+        {
+          "form": "gripe",
+          "pos": "v",
+          "num": "1",
+          "definition": "To complain.",
+          "example": "The children always gripe about having to get up early."
+        },
+        {
+          "form": "gripe",
+          "pos": "v",
+          "num": "2",
+          "definition": "To annoy or irritate.",
+          "example": "Crowded streets gripe the traveling public."
+        },
+        {
+          "form": "gripe",
+          "pos": "n",
+          "num": "",
+          "definition": "A complaint.",
+          "example": "Too much homework and too few lunch choices were two of the students’ gripes."
+        }
+      ]
+    },
+    {
+      "word": "knack",
+      "senses": [
+        {
+          "form": "knack",
+          "pos": "n",
+          "num": "",
+          "definition": "A special talent or skill; ability to do something easily.",
+          "example": "My mother has a knack for making friends wherever she goes."
+        }
+      ]
+    },
+    {
+      "word": "leisure",
+      "senses": [
+        {
+          "form": "leisure",
+          "pos": "n",
+          "num": "",
+          "definition": "Free time not taken up with work.",
+          "example": "My father’s sixty-hour work week allows little time for leisure."
+        },
+        {
+          "form": "leisurely",
+          "pos": "adj",
+          "num": "",
+          "definition": "Slow; relaxed.",
+          "example": "The friends strolled at a leisurely pace through the park."
+        }
+      ]
+    },
+    {
+      "word": "unique",
+      "senses": [
+        {
+          "form": "unique",
+          "pos": "adj",
+          "num": "",
+          "definition": "The only one of its kind.",
+          "example": "The platypus, a mammal that lays eggs, is unique among animals."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "word": "effect",
+      "sentences": [
+        {
+          "text": "Dinner is at six, so please get effective for it.",
+          "target": "effective",
+          "correctUse": false,
+          "hint": "Effective means bringing about a result, in operation, or making a strong impression. Does that describe getting set for dinner?"
+        },
+        {
+          "text": "The new coach plans to effect some changes on the team.",
+          "target": "effect",
+          "correctUse": true,
+          "hint": "As a verb, effect means to make happen."
+        },
+        {
+          "text": "The rule was effective immediately.",
+          "target": "effective",
+          "correctUse": true,
+          "hint": "Effective can mean in operation, or active."
+        },
+        {
+          "text": "The tea I drank for the flu had the desired effect.",
+          "target": "effect",
+          "correctUse": true,
+          "hint": "As a noun, an effect is a result."
+        }
+      ]
+    },
+    {
+      "word": "brief",
+      "sentences": [
+        {
+          "text": "For a brief moment, I thought I was dreaming.",
+          "target": "brief",
+          "correctUse": true,
+          "hint": "Brief can mean short, not long-lasting."
+        },
+        {
+          "text": "The mayor was briefed on the earthquake that night.",
+          "target": "briefed",
+          "correctUse": true,
+          "hint": "To brief someone is to give them a short explanation."
+        },
+        {
+          "text": "The lawyer took her brief to the courthouse.",
+          "target": "brief",
+          "correctUse": true,
+          "hint": "A brief can be a statement of the main points in a court case."
+        },
+        {
+          "text": "We briefed a sigh of relief when we made it through the snow.",
+          "target": "briefed",
+          "correctUse": false,
+          "hint": "To brief means to give a short explanation or instructions. Is that something you do with a sigh?"
+        }
+      ]
+    },
+    {
+      "word": "err",
+      "sentences": [
+        {
+          "text": "When my little brother starts to get erroneous, I tell him to be quiet.",
+          "target": "erroneous",
+          "correctUse": false,
+          "hint": "Erroneous means mistaken. Does that describe someone getting noisy?"
+        },
+        {
+          "text": "It is erroneous to say that a kitten is a baby dog.",
+          "target": "erroneous",
+          "correctUse": true,
+          "hint": "Erroneous means mistaken. Think about what the sentence says about a kitten."
+        },
+        {
+          "text": "There is an error in the book.",
+          "target": "error",
+          "correctUse": true,
+          "hint": "An error is a mistake."
+        },
+        {
+          "text": "I erred to the top of the hill.",
+          "target": "erred",
+          "correctUse": false,
+          "hint": "To err is to make a mistake. Is it a way of moving somewhere?"
+        }
+      ]
+    },
+    {
+      "word": "compete",
+      "sentences": [
+        {
+          "text": "The competition for the spelling bee is intense.",
+          "target": "competition",
+          "correctUse": true,
+          "hint": "Competition is the act of trying to win against others."
+        },
+        {
+          "text": "Over two hundred nations compete in the Olympic Games.",
+          "target": "compete",
+          "correctUse": true,
+          "hint": "To compete is to try to win against others."
+        },
+        {
+          "text": "She was a competitor who hated to lose.",
+          "target": "competitor",
+          "correctUse": true,
+          "hint": "A competitor is one who competes against others."
+        },
+        {
+          "text": "I competed that we had only one slice of bread left.",
+          "target": "competed",
+          "correctUse": false,
+          "hint": "To compete is to try to win. Is it a way of telling someone about bread?"
+        }
+      ]
+    },
+    {
+      "word": "anticipate",
+      "sentences": [
+        {
+          "text": "Four teams anticipated in the finals.",
+          "target": "anticipated",
+          "correctUse": false,
+          "hint": "To anticipate is to expect, or to provide for beforehand. Is that the same as playing in a game?"
+        },
+        {
+          "text": "We anticipated a few problems, but nothing serious happened.",
+          "target": "anticipated",
+          "correctUse": true,
+          "hint": "To anticipate can mean to expect something."
+        },
+        {
+          "text": "They anticipated that a lot of people would be at the carnival.",
+          "target": "anticipated",
+          "correctUse": true,
+          "hint": "To anticipate can mean to expect something."
+        },
+        {
+          "text": "I anticipated the cat down from the tree.",
+          "target": "anticipated",
+          "correctUse": false,
+          "hint": "To anticipate is to expect, or to provide for beforehand. Is that a way to move a cat?"
+        }
+      ]
+    },
+    {
+      "word": "brisk",
+      "sentences": [
+        {
+          "text": "Jana started her day with a brisk cold shower.",
+          "target": "brisk",
+          "correctUse": true,
+          "hint": "Brisk can mean stimulating or refreshing."
+        },
+        {
+          "text": "His brisk personality did not make him very popular.",
+          "target": "brisk",
+          "correctUse": true,
+          "hint": "Brisk can mean quick and active. A person's manner can be described that way."
+        },
+        {
+          "text": "Why brisk the floor if it’s already clean?",
+          "target": "brisk",
+          "correctUse": false,
+          "hint": "Brisk describes something quick or refreshing. Is it an action you do to a floor?"
+        },
+        {
+          "text": "You need plenty of brisk to win the game.",
+          "target": "brisk",
+          "correctUse": false,
+          "hint": "Brisk is a describing word. Is it a thing you can have plenty of?"
+        }
+      ]
+    },
+    {
+      "word": "complicate",
+      "sentences": [
+        {
+          "text": "The instructions were very complicated, so I wrote them down.",
+          "target": "complicated",
+          "correctUse": true,
+          "hint": "Complicated means not easy or simple."
+        },
+        {
+          "text": "Cheyenne complicates things more than they need to be.",
+          "target": "complicates",
+          "correctUse": true,
+          "hint": "To complicate is to make difficult."
+        },
+        {
+          "text": "The teacher complicated that the students did a great job on the homework.",
+          "target": "complicated",
+          "correctUse": false,
+          "hint": "To complicate is to make difficult. Is it a way of praising someone?"
+        },
+        {
+          "text": "Josiah was complicated for having the highest grade on the test.",
+          "target": "complicated",
+          "correctUse": false,
+          "hint": "Complicated means difficult or having many parts. Is that something a person gets for a high grade?"
+        }
+      ]
+    },
+    {
+      "word": "factor",
+      "sentences": [
+        {
+          "text": "The weather will be a factor in whether we play.",
+          "target": "factor",
+          "correctUse": true,
+          "hint": "A factor is something that contributes to a result."
+        },
+        {
+          "text": "Several factors led to the Great Depression.",
+          "target": "factors",
+          "correctUse": true,
+          "hint": "Factors are things that contribute to a result."
+        },
+        {
+          "text": "The factors make the parts for the cars.",
+          "target": "factors",
+          "correctUse": false,
+          "hint": "Factors are things that help cause a result. Are they places or workers that build parts?"
+        },
+        {
+          "text": "You can’t factor if you want me to like you.",
+          "target": "factor",
+          "correctUse": false,
+          "hint": "A factor is something that contributes to a result. Does that name a way of behaving?"
+        }
+      ]
+    },
+    {
+      "word": "leisure",
+      "sentences": [
+        {
+          "text": "My mom said my leisure was crooked.",
+          "target": "leisure",
+          "correctUse": false,
+          "hint": "Leisure is free time. Can free time be crooked?"
+        },
+        {
+          "text": "My leisure time is spent reading.",
+          "target": "leisure",
+          "correctUse": true,
+          "hint": "Leisure is free time not taken up with work."
+        },
+        {
+          "text": "We took a leisurely walk through the park.",
+          "target": "leisurely",
+          "correctUse": true,
+          "hint": "Leisurely means slow and relaxed."
+        },
+        {
+          "text": "Crack open the leisure so we can see what’s inside.",
+          "target": "leisure",
+          "correctUse": false,
+          "hint": "Leisure is free time. Is it an object you can crack open?"
+        }
+      ]
+    },
+    {
+      "word": "gripe",
+      "sentences": [
+        {
+          "text": "Tiana griped because she was in a bad mood.",
+          "target": "griped",
+          "correctUse": true,
+          "hint": "To gripe is to complain."
+        },
+        {
+          "text": "My gripe is that we have too much schoolwork to do.",
+          "target": "gripe",
+          "correctUse": true,
+          "hint": "A gripe is a complaint."
+        },
+        {
+          "text": "The gripes are picked in October before it gets too cold.",
+          "target": "gripes",
+          "correctUse": false,
+          "hint": "A gripe is a complaint. Can complaints be picked like fruit?"
+        },
+        {
+          "text": "The teacher listened to our gripes and promised to make some changes.",
+          "target": "gripes",
+          "correctUse": true,
+          "hint": "Gripes are complaints."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const CONFIG = JSON.parse(document.getElementById('activityConfig').textContent);
+    const META = CONFIG.meta || {};
+    const WORDS = CONFIG.words || [];
+    const GROUPS = CONFIG.questions || [];
+    const STORAGE_KEY = META.storageKey || 'using_words_in_context_v1';
+    const MAX_CHECKS = Number(META.maxChecks || 3);
+    const ADULT_UNLOCK_CODE = '17931793'; // Public in source; not visible in the normal UI.
+    const SPEECH_RATE = Number(META.speechRate || 0.88);
+    const SPEECH_PITCH = Number(META.speechPitch || 1.05);
+
+    // One entry per sentence, in page order. A question may hold any number of sentences.
+    const ITEMS = [];
+    GROUPS.forEach((group, groupIndex) => group.sentences.forEach((sentence, sentenceIndex) => {
+      ITEMS.push({ group, groupIndex, sentence, sentenceIndex, index: ITEMS.length });
+    }));
+    const GROUP_INDICES = GROUPS.map((_, groupIndex) =>
+      ITEMS.filter(item => item.groupIndex === groupIndex).map(item => item.index));
+
+    const ITEM_COUNT = ITEMS.length;
+    const POS_NAMES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' };
+    const POS_CLASS = { n: 'pos-n', v: 'pos-v', adj: 'pos-adj', adv: 'pos-adv' };
+    let speechSerial = 0;
+    let state = createState();
+    let storageIssue = '';
+
+    function createState() {
+      return {
+        answers: Array.from({ length: ITEM_COUNT }, () => ''),
+        checksUsed: 0,
+        extraChecksGranted: 0,
+        statuses: Array.from({ length: ITEM_COUNT }, () => ''),
+        revised: Array.from({ length: ITEM_COUNT }, () => false)
+      };
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function escapeAttribute(value) {
+      return escapeHTML(value).replace(/\n/g, '&#10;');
+    }
+
+    function flatItems() {
+      return ITEMS;
+    }
+
+    // Splits a sentence around the first whole-word match of its bold target.
+    // Speech always uses the plain sentence text.
+    function splitAtTarget(sentence) {
+      const target = String(sentence.target || '').trim();
+      if (!target) return null;
+      const pattern = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const match = new RegExp(`\\b${pattern}\\b`, 'i').exec(sentence.text);
+      if (!match) return null;
+      const end = match.index + match[0].length;
+      return [sentence.text.slice(0, match.index), match[0], sentence.text.slice(end)];
+    }
+
+    function sentenceHTML(sentence) {
+      const parts = splitAtTarget(sentence);
+      if (!parts) return escapeHTML(sentence.text);
+      return `${escapeHTML(parts[0])}<strong>${escapeHTML(parts[1])}</strong>${escapeHTML(parts[2])}`;
+    }
+
+    // Reports content mistakes in the browser console without blanking the page.
+    function validateData() {
+      GROUPS.forEach((group, groupIndex) => {
+        if (!WORDS.some(entry => entry.word === group.word)) {
+          console.error(`Question ${groupIndex + 1}: "${group.word}" is not in the word list.`);
+        }
+      });
+      ITEMS.forEach(({ sentence, groupIndex, sentenceIndex }) => {
+        const where = `Question ${groupIndex + 1}${String.fromCharCode(97 + sentenceIndex)}`;
+        if (sentence.target && !splitAtTarget(sentence)) console.error(`${where}: bold target not found.`);
+        if (typeof sentence.correctUse !== 'boolean') console.error(`${where}: correctUse must be true or false.`);
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createState();
+        const saved = JSON.parse(raw);
+        const valid = saved &&
+          Array.isArray(saved.answers) && saved.answers.length === ITEM_COUNT &&
+          saved.answers.every(answer => ['', 'C', 'I'].includes(answer)) &&
+          Number.isInteger(saved.checksUsed) && saved.checksUsed >= 0 &&
+          (saved.extraChecksGranted === undefined ||
+            (Number.isInteger(saved.extraChecksGranted) && saved.extraChecksGranted >= 0)) &&
+          saved.checksUsed <= MAX_CHECKS + (saved.extraChecksGranted || 0) &&
+          Array.isArray(saved.statuses) && saved.statuses.length === ITEM_COUNT &&
+          saved.statuses.every(status => ['', 'correct', 'attention', 'unanswered'].includes(status)) &&
+          Array.isArray(saved.revised) && saved.revised.length === ITEM_COUNT &&
+          saved.revised.every(value => typeof value === 'boolean');
+        if (!valid) throw new Error('Saved answers do not match this worksheet version.');
+        saved.extraChecksGranted = saved.extraChecksGranted || 0;
+        return saved;
+      } catch (error) {
+        storageIssue = `Saved responses could not be loaded: ${error.message}`;
+        return createState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        setLive(`Responses could not be saved in this browser: ${error.message}`);
+      }
+    }
+
+    function setLive(message) {
+      const live = document.getElementById('liveStatus');
+      if (live) live.textContent = message;
+    }
+
+    function speak(text) {
+      const value = String(text || '').trim();
+      if (!value) return;
+      if (!('speechSynthesis' in window)) {
+        setLive('Read-aloud is not available in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const serial = ++speechSerial;
+      const utterance = new SpeechSynthesisUtterance(value);
+      utterance.lang = 'en-US';
+      utterance.rate = SPEECH_RATE;
+      utterance.pitch = SPEECH_PITCH;
+      const toast = document.getElementById('speakingToast');
+      utterance.onstart = () => {
+        if (serial === speechSerial) toast.classList.add('visible');
+      };
+      utterance.onend = utterance.onerror = () => {
+        if (serial === speechSerial) toast.classList.remove('visible');
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function cancelSpeak() {
+      speechSerial++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('speakingToast').classList.remove('visible');
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById('wordBank');
+      bank.innerHTML = WORDS.map(entry => {
+        const tags = [...new Set(entry.senses.map(sense => sense.pos))];
+        const pos = tags.map(tag => `<span class="pos ${POS_CLASS[tag]}">${tag}</span>`).join('');
+        return `<button class="bank-word" type="button" data-definition="${escapeAttribute(entry.word)}" aria-label="Definition of ${escapeAttribute(entry.word)}">${escapeHTML(entry.word)} ${pos}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const questions = document.getElementById('questions');
+      questions.innerHTML = GROUPS.map((group, groupIndex) => {
+        const rows = group.sentences.map((sentence, sentenceIndex) => {
+          const index = GROUP_INDICES[groupIndex][sentenceIndex];
+          const value = state.answers[index];
+          return `<div class="sentence-row" data-row="${index}">
+            <div class="sentence-line">
+              <div class="sentence-text" role="button" tabindex="0" data-sentence="${index}" aria-label="Read sentence ${groupIndex + 1}${'abcd'[sentenceIndex]} aloud">
+                <span class="letter">(${String.fromCharCode(97 + sentenceIndex)})</span>
+                <span>${sentenceHTML(sentence)}</span>
+              </div>
+              <div class="binary-controls" role="group" aria-label="Sentence ${groupIndex + 1}${'abcd'[sentenceIndex]} judgment">
+                <button class="binary-btn" type="button" data-answer="${index}:C" aria-pressed="${value === 'C'}" aria-label="C: Used correctly">C <small>Correct</small></button>
+                <button class="binary-btn" type="button" data-answer="${index}:I" aria-pressed="${value === 'I'}" aria-label="I: Used incorrectly">I <small>Incorrect</small></button>
+              </div>
+              <span class="print-answer" aria-hidden="true" data-print-answer="${index}">${value ? `<strong>${value}</strong>` : '____'}</span>
+            </div>
+            <div class="row-status" data-status="${index}" role="status" aria-live="polite" hidden></div>
+          </div>`;
+        }).join('');
+        return `<article class="question-card">
+          <div class="card-heading">
+            <span class="qnum" aria-hidden="true">${groupIndex + 1}</span>
+            <button class="headword" type="button" data-definition="${escapeAttribute(group.word)}" aria-label="Definition of ${escapeAttribute(group.word)}">${escapeHTML(group.word)} <span class="screen-only" aria-hidden="true">📖</span></button>
+            <button class="group-play" type="button" data-read-group="${groupIndex}" aria-label="Read all sentences for ${escapeAttribute(group.word)}">▶</button>
+            <span class="spacer"></span>
+          </div>
+          ${rows}
+        </article>`;
+      }).join('');
+      updateAllStatuses();
+      updateProgress();
+    }
+
+    function buildDefinitionSpeech(sense) {
+      const number = sense.num ? `, meaning ${sense.num}` : '';
+      return `${sense.form}. ${POS_NAMES[sense.pos]}${number}. Definition: ${sense.definition} Example: ${sense.example}`;
+    }
+
+    function openDefinition(word) {
+      const entry = WORDS.find(item => item.word === word);
+      if (!entry) {
+        setLive('That word definition is not available.');
+        return;
+      }
+      cancelSpeak();
+      document.getElementById('dialogTitle').textContent = entry.word;
+      document.getElementById('definitionCards').innerHTML = entry.senses.map(sense => {
+        const number = sense.num ? `<span class="pos" aria-label="Sense ${escapeAttribute(sense.num)}">${escapeHTML(sense.num)}</span>` : '';
+        return `<section class="def-card">
+          <button class="def-play" type="button" data-speak="${escapeAttribute(buildDefinitionSpeech(sense))}" aria-label="Read definition and example aloud">▶</button>
+          <div>
+            <div class="def-word">${escapeHTML(sense.form)} <span class="pos ${POS_CLASS[sense.pos]}">${sense.pos}</span> ${number}</div>
+            <div class="def-part"><span class="def-label">Definition</span><span class="def-copy">${escapeHTML(sense.definition)}</span></div>
+            <div class="def-part def-example"><span class="def-label">Example</span><span class="def-copy">${escapeHTML(sense.example)}</span></div>
+          </div>
+        </section>`;
+      }).join('');
+      document.getElementById('definitionDialog').showModal();
+    }
+
+    function statusText(index) {
+      if (state.revised[index]) return { className: 'revised', text: 'Changed since your last check' };
+      const status = state.statuses[index];
+      if (!status) return null;
+      if (status === 'correct') return { className: 'correct', text: '✅ Correct' };
+      if (status === 'unanswered') return { className: 'unanswered', text: '○ Unanswered' };
+      const item = flatItems()[index];
+      const hint = item.sentence.hint || item.group.hint ||
+        `Think about the meaning of “${item.group.word}” in this sentence.`;
+      return { className: 'attention', text: `💡 Hint: ${hint}` };
+    }
+
+    function paintStatus(index) {
+      const element = document.querySelector(`[data-status="${index}"]`);
+      if (!element) return;
+      const status = statusText(index);
+      if (!status) {
+        element.hidden = true;
+        element.className = 'row-status';
+        element.textContent = '';
+        return;
+      }
+      element.hidden = false;
+      element.className = `row-status ${status.className}`;
+      element.replaceChildren(document.createTextNode(status.text));
+      if (status.className === 'attention') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'status-speak';
+        button.textContent = '🔊';
+        button.setAttribute('aria-label', 'Read hint aloud');
+        button.dataset.speak = status.text;
+        element.append(' ', button);
+      }
+    }
+
+    function updateAllStatuses() {
+      for (let index = 0; index < ITEM_COUNT; index++) paintStatus(index);
+      updateProgress();
+      updateCheckPanel();
+    }
+
+    function updateProgress() {
+      const answered = state.answers.filter(Boolean).length;
+      document.getElementById('progressText').textContent = `${answered} / ${ITEM_COUNT} answered`;
+      document.getElementById('pips').innerHTML = GROUPS.map((group, groupIndex) => {
+        const indices = GROUP_INDICES[groupIndex];
+        const statuses = indices.map(index => state.statuses[index]);
+        let pipClass = '';
+        let label = 'not started';
+        if (statuses.every(status => status !== '')) { // Checked and not edited since.
+          if (statuses.every(status => status === 'correct')) { pipClass = 'correct'; label = 'correct'; }
+          else if (statuses.includes('attention')) { pipClass = 'attention'; label = 'incorrect, needs another look'; }
+          else { label = 'unanswered or incomplete'; }
+        } else if (indices.some(index => state.answers[index])) {
+          pipClass = 'answered';
+          label = 'answered, not yet checked';
+        }
+        return `<span class="pip ${pipClass}" title="Question ${groupIndex + 1}: ${label}" aria-label="Question ${groupIndex + 1}: ${label}"></span>`;
+      }).join('');
+      for (let index = 0; index < ITEM_COUNT; index++) {
+        const answer = state.answers[index];
+        const print = document.querySelector(`[data-print-answer="${index}"]`);
+        if (print) print.innerHTML = answer ? `<strong>${answer}</strong>` : '____';
+      }
+    }
+
+    function allCorrect() {
+      return state.statuses.length === ITEM_COUNT &&
+        state.statuses.every(status => status === 'correct') &&
+        state.revised.every(value => !value);
+    }
+
+    function allowedChecks() {
+      return MAX_CHECKS + state.extraChecksGranted;
+    }
+
+    function updateCheckPanel() {
+      const button = document.getElementById('checkButton');
+      const finished = allCorrect();
+      const exhausted = state.checksUsed >= allowedChecks();
+      button.disabled = exhausted || finished;
+      button.textContent = finished ? '✅ All responses correct' : 'Check all responses';
+      const remaining = Math.max(0, allowedChecks() - state.checksUsed);
+      document.getElementById('checksRemaining').textContent = `${remaining} ${remaining === 1 ? 'check' : 'checks'} left`;
+      document.getElementById('adultUnlockButton').hidden = finished || !exhausted;
+      if (finished || !exhausted) cancelAdultUnlock();
+    }
+
+    function openAdultUnlock() {
+      if (state.checksUsed < allowedChecks() || allCorrect()) return;
+      const input = document.getElementById('adultCheckCode');
+      document.getElementById('adultUnlockMessage').textContent = '';
+      input.value = '';
+      document.getElementById('adultUnlockPanel').hidden = false;
+      document.getElementById('adultUnlockButton').setAttribute('aria-expanded', 'true');
+      input.focus();
+    }
+
+    function cancelAdultUnlock() {
+      document.getElementById('adultUnlockPanel').hidden = true;
+      document.getElementById('adultCheckCode').value = '';
+      document.getElementById('adultUnlockMessage').textContent = '';
+      document.getElementById('adultUnlockButton').setAttribute('aria-expanded', 'false');
+    }
+
+    function grantOneMoreCheck() {
+      if (state.checksUsed < allowedChecks() || allCorrect()) return;
+      const input = document.getElementById('adultCheckCode');
+      if (input.value !== ADULT_UNLOCK_CODE) {
+        document.getElementById('adultUnlockMessage').textContent = 'Code not recognized.';
+        input.value = '';
+        input.focus();
+        return;
+      }
+      state.extraChecksGranted++; // Exactly one more check; checksUsed is never reset.
+      saveState();
+      cancelAdultUnlock();
+      updateCheckPanel();
+      setLive('One more check unlocked.');
+    }
+
+    function setAnswer(index, value) {
+      if (state.answers[index] === value) return;
+      state.answers[index] = value;
+      if (state.checksUsed > 0) {
+        state.statuses[index] = '';
+        state.revised[index] = true;
+      }
+      document.querySelectorAll(`[data-answer^="${index}:"]`).forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.answer.endsWith(`:${value}`)));
+      });
+      paintStatus(index);
+      updateProgress();
+      updateCheckPanel();
+      document.getElementById('incompleteWarning').hidden = true;
+      saveState();
+      const item = flatItems()[index];
+      window.setTimeout(() => speak(item.sentence.text), 300);
+    }
+
+    function incompleteIndices() {
+      return state.answers.map((answer, index) => answer ? -1 : index).filter(index => index >= 0);
+    }
+
+    function showIncompleteWarning(indices) {
+      const labels = indices.map(index => {
+        const item = flatItems()[index];
+        return `${item.groupIndex + 1}(${String.fromCharCode(97 + item.sentenceIndex)})`;
+      });
+      document.getElementById('missingText').textContent =
+        `Unanswered sentences: ${labels.join(', ')}. Keep working or use one check to review every response.`;
+      document.getElementById('incompleteWarning').hidden = false;
+      document.getElementById('incompleteWarning').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function checkAll() {
+      if (state.checksUsed >= allowedChecks() || allCorrect()) return;
+      state.checksUsed++;
+      state.statuses = flatItems().map((item, index) => {
+        if (!state.answers[index]) return 'unanswered';
+        return (state.answers[index] === 'C') === (item.sentence.correctUse === true) ? 'correct' : 'attention';
+      });
+      state.revised.fill(false);
+      document.getElementById('incompleteWarning').hidden = true;
+      saveState();
+      updateAllStatuses();
+      const correct = state.statuses.filter(status => status === 'correct').length;
+      setLive(`${correct} of ${ITEM_COUNT} responses are correct. ${allowedChecks() - state.checksUsed} checks left.`);
+    }
+
+    function clearAllResponses() {
+      const button = document.getElementById('clearButton');
+      if (button.dataset.confirming === 'true') {
+        state = createState();
+        let clearFailed = false;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          clearFailed = true;
+          setLive(`Saved responses could not be cleared: ${error.message}`);
+        }
+        document.querySelectorAll('.binary-btn').forEach(answer => answer.setAttribute('aria-pressed', 'false'));
+        document.getElementById('incompleteWarning').hidden = true;
+        button.dataset.confirming = 'false';
+        button.textContent = '🗑️ Clear all responses';
+        updateAllStatuses();
+        updateProgress();
+        if (!clearFailed) setLive('All responses and checks were cleared.');
+        return;
+      }
+      button.dataset.confirming = 'true';
+      button.textContent = '⚠️ Tap again to confirm';
+      window.setTimeout(() => {
+        if (button.dataset.confirming === 'true') {
+          button.dataset.confirming = 'false';
+          button.textContent = '🗑️ Clear all responses';
+        }
+      }, 3000);
+    }
+
+    function renderHeader() {
+      const fill = (id, text) => {
+        const element = document.getElementById(id);
+        element.textContent = text || '';
+        element.hidden = !text;
+      };
+      const title = META.title || 'Using Words in Context';
+      document.title = [META.bookLabel, META.lessonLabel, title].filter(Boolean).join(' · ');
+      fill('bookLabel', META.bookLabel);
+      fill('lessonLabel', META.lessonLabel);
+      fill('pageTitle', title);
+      fill('printName', META.studentName ? `Name: ${META.studentName}` : '');
+      fill('pageSubtitle', META.subtitle);
+      fill('instructionsText', META.instructions);
+      fill('bankTitle', `${META.wordListLabel || 'Word List'} · tap a word for its definition`);
+      if (META.backHref) {
+        const link = document.getElementById('backLink');
+        link.href = META.backHref;
+        link.textContent = META.backLabel || '← Back';
+        document.getElementById('topnav').hidden = false;
+      }
+    }
+
+    function wireEvents() {
+      document.getElementById('instructions').addEventListener('click', () => speak(META.instructions));
+      document.getElementById('wordBank').addEventListener('click', event => {
+        const button = event.target.closest('[data-definition]');
+        if (button) openDefinition(button.dataset.definition);
+      });
+      document.getElementById('questions').addEventListener('click', event => {
+        const definition = event.target.closest('[data-definition]');
+        if (definition) {
+          openDefinition(definition.dataset.definition);
+          return;
+        }
+        const speechButton = event.target.closest('[data-speak]');
+        if (speechButton) {
+          speak(speechButton.dataset.speak);
+          return;
+        }
+        const answer = event.target.closest('[data-answer]');
+        if (answer) {
+          const [index, value] = answer.dataset.answer.split(':');
+          setAnswer(Number(index), value);
+          return;
+        }
+        const groupButton = event.target.closest('[data-read-group]');
+        if (groupButton) {
+          speak(GROUPS[Number(groupButton.dataset.readGroup)].sentences.map(sentence => sentence.text).join(' '));
+          return;
+        }
+        const sentence = event.target.closest('[data-sentence]');
+        if (sentence) speak(flatItems()[Number(sentence.dataset.sentence)].sentence.text);
+      });
+      document.getElementById('questions').addEventListener('keydown', event => {
+        const sentence = event.target.closest('[data-sentence]');
+        if (sentence && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          speak(flatItems()[Number(sentence.dataset.sentence)].sentence.text);
+        }
+      });
+      document.getElementById('checkButton').addEventListener('click', () => {
+        if (state.checksUsed >= allowedChecks() || allCorrect()) return;
+        const missing = incompleteIndices();
+        if (missing.length) {
+          showIncompleteWarning(missing);
+          return;
+        }
+        checkAll();
+      });
+      document.getElementById('keepWorking').addEventListener('click', () => {
+        document.getElementById('incompleteWarning').hidden = true;
+        setLive('Keep working on the unanswered sentences.');
+      });
+      document.getElementById('checkAnyway').addEventListener('click', checkAll);
+      document.getElementById('adultUnlockButton').addEventListener('click', openAdultUnlock);
+      document.getElementById('adultUnlockSubmit').addEventListener('click', grantOneMoreCheck);
+      document.getElementById('adultUnlockCancel').addEventListener('click', cancelAdultUnlock);
+      document.getElementById('adultCheckCode').addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); grantOneMoreCheck(); }
+      });
+      document.getElementById('clearButton').addEventListener('click', clearAllResponses);
+      document.getElementById('printButton').addEventListener('click', () => window.print());
+      document.getElementById('closeDialog').addEventListener('click', () => document.getElementById('definitionDialog').close());
+      document.getElementById('definitionDialog').addEventListener('click', event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+        const button = event.target.closest('[data-speak]');
+        if (button) speak(button.dataset.speak);
+      });
+      document.getElementById('definitionDialog').addEventListener('close', cancelSpeak);
+      document.getElementById('speakingToast').addEventListener('click', cancelSpeak);
+    }
+
+    validateData();
+    state = loadState();
+    renderHeader();
+    renderWordBank();
+    renderQuestions();
+    wireEvents();
+    updateCheckPanel();
+    if (storageIssue) setLive(storageIssue);
+  </script>
+</body>
+</html>

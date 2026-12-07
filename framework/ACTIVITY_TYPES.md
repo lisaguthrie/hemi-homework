@@ -4,153 +4,19 @@ Activities are different from worksheets. A worksheet's interaction model varies
 
 For worksheet taxonomy behavior (including the rule that printed Part A / Part B / Part C sections map to separate worksheet types), follow `framework/WORKSHEET_TYPES.md` and `framework/BUILD_CONSTRAINTS.md`. This file defines activity templates only.
 
-When you need to create a new proofreading activity, do not rebuild the container — fill in the template. NEVER use a prior instance of the same activity type as a base — fill in the template. 
+Activity 1 (Proofreading + Comprehension) is archived in `framework/ARCHIVED_ACTIVITY_TYPES.md`.
 
-**Non-negotiable template rule:** For `activities/proofreading/*.html` outputs, copy `activities/proofreading/template.html` as-is and edit only the top `#worksheetData` JSON block. Do not modify HTML structure, CSS, JS logic, or print/export layout outside that JSON block. Do not use any other files as a template.
-
----
-
-## Activity 1: Proofreading + Comprehension
-
-**Template:** `activities/proofreading/template.html`
-
-### What it does
-
-The student works through a passage sentence by sentence using standard proofreading marks, then answers comprehension questions about the corrected passage. Two phases:
-
-1. **Proofreading phase** — passage panel always visible at top; one sentence work card active at a time. First pass, then automatic second pass for any missed sentences.
-2. **Comprehension phase** — proofreading UI hides; corrected passage card + open-response questions appear.
-
-The interaction model is identical every time. Only the top JSON data block changes.
-
----
-
-### What to fill in
-
-Four things change per instance. All are at the top of the `<script>` block, clearly marked with `// CONTENT:` comments.
-
-#### 1. `sentences` — the passage with errors seeded in
-
-```javascript
-const sentences = [
-  // No-error sentence
-  {
-    text: "Exact sentence text as it appears, errors preserved.",
-    hasError: false, noError: true,
-    feedbackOk: "Right! This sentence is correct."
-  },
-  // Single-error sentence
-  {
-    text: "Exact sentence text as it appears, errors preserved.",
-    hasError: true,
-    errors: [
-      {
-        wordIndex: 3,              // 0-based index in text.split(' ') — verify programmatically
-        errorType: "capitalize",   // see Mark Type IDs below
-        altErrorType: null,        // optional second accepted mark, or null
-        feedbackCorrect: "Yes! [Word] is a proper noun and should be capitalized.",
-        correctSpelling: null      // corrected word string, only for spelling errors
-      }
-    ],
-    errorNote: "Brief description for wrong-mark hint",
-    feedbackHint: "Hint shown when student chooses Looks good on an error sentence, or picks wrong word/mark."
-  },
-  // Multi-error sentence
-  {
-    text: "Exact sentence text as it appears.",
-    hasError: true,
-    errors: [
-      { wordIndex: 2,  errorType: "spelling",   altErrorType: null, feedbackCorrect: "...", correctSpelling: "together" },
-      { wordIndex: 10, errorType: "punctuation", altErrorType: "comma", feedbackCorrect: "...", correctSpelling: null }
-    ],
-    errorNote: "Two errors in this sentence",
-    feedbackHint: "There are two errors in this sentence — ..."
-  }
-];
-```
-
-**Mark type IDs:** `capitalize` | `lowercase` | `delete` | `comma` | `spelling` | `apostrophe` | `punctuation` | `verb`
-
-**`wordIndex` verification:** Split the sentence string on spaces and count from 0. Punctuation attached to a word (e.g. `bears,`) counts as part of that token.
-
-**`altErrorType`:** Use when two marks are both defensible for the same error (e.g. `comma` and `punctuation` for a missing comma). The engine accepts either.
-
-#### 2. `correctedSentences` — the fully corrected passage
-
-```javascript
-const correctedSentences = [
-  "Sentence one, fully corrected.",
-  "Sentence two, fully corrected.",
-  // one string per sentence — shown in the corrected passage reference card
-];
-```
-
-Note: if the original has two sentences run together (common in multi-error sentences), the corrected version may need to be split into two strings.
-
-#### 3. `compQuestions` — comprehension questions
-
-```javascript
-const compQuestions = [
-  { text: "What does the title mean?", num: 1 },
-  { text: "Name two things that happen in spring.", num: 2 },
-  // ...
-];
-```
-
-Open-response only — no answer key. Student speaks or types. Typically 3–5 questions.
-
-#### 4. `STORAGE_KEY` — unique localStorage key
-
-```javascript
-const STORAGE_KEY = 'worksheet_proofreading_{topic}_{YYYY_MM_DD}_v1';
-```
-
-Replace `{topic}` and `{YYYY_MM_DD}` with the subject slug and date. Increment `v1` if the content is revised in a way that would make old saved state incompatible (e.g. sentence count changes).
-
----
-
-### Page metadata to update
-
-In the `<head>`:
-```html
-<title>PASSAGE TITLE</title>
-```
-
-In the `<body>`:
-```html
-<h1>🦁 PASSAGE TITLE</h1>
-<p class="subtitle">Proofreading Practice + Comprehension Questions</p>
-```
-
-In `exportPrint()`, update the print document title and footer date:
-```javascript
-<title>PASSAGE TITLE — Marked Worksheet</title>
-...
-<h1>PASSAGE TITLE</h1>
-...
-<div class="footer">PASSAGE TITLE · Generated YYYY-MM-DD</div>
-```
-
----
-
-### Output path
-
-Save completed instances to:
-```
-activities/proofreading/{child}/YYYY-MM-DD-{subject}.html
-```
-
-Example: `activities/proofreading/christina/2026-04-20-polar-bears.html`
+**Non-negotiable output rule:** Save every completed activity instance to `worksheets/{child}/`. Never save output to `activities/{type}/{child}/` or `activities/proofreading/{child}/`. The `activities/` folder contains reusable templates and engines only.
 
 ---
 
 ## Wordly Wise activities (Activities 2–9)
 
-Activities 2–9 share one pattern: a Wordly Wise lesson section (8A, 8B, 8C, …) delivered as a **template-driven activity** instead of a rebuilt worksheet. Each has `template.html` plus a `README.md` in `activities/{type}/`. The rules are the same as for proofreading:
+Activities 2–9 share one pattern: a Wordly Wise lesson section (8A, 8B, 8C, …) delivered as a **template-driven activity** instead of a rebuilt worksheet. Each has `template.html` plus a `README.md` in `activities/{type}/`. The common rules are:
 
 - Copy `template.html` as-is — never a prior instance — and edit **only the JSON in the `<script type="application/json" id="activityConfig">` block**. Do not change HTML, CSS, or JS.
 - `meta.storageKey` must be unique per instance (progress autosaves under it). Pattern: `ww{book}_lesson_{N}{letter}_{type}_{child}_{YYYY_MM_DD}_v1`.
-- Save to `activities/{type}/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}{letter}-{type}.html`. `runners/publish.py` flattens these to `docs/activities/{type}/`.
+- Save to `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}{letter}-{type}.html`. Never save the completed instance under `activities/{type}/{child}/`.
 - Correct answers live in the config JSON, never in markup.
 - Source content comes from the scanned worksheet. If the scan does not show the answer key, work answers out from the word meanings and flag the ambiguous items to the user.
 
@@ -163,13 +29,16 @@ Use the activity template when the worksheet section matches one of the types be
 Shape: sentences that either use a vocabulary word correctly or incorrectly. The student taps **C** (correct) or **I** (incorrect).
 
 Config:
-- `meta` — `title`, `subtitle`, `instructions`, `storageKey`, `speechRate`, `speechPitch`, `maxChecks`
-- `words[]` — `word`, `definition` (spoken when the word button is tapped), `sentences[]`
-- `sentences[]` — `text`, `correctUse` (true/false), `hint` (short concept-based explanation shown after checking)
+- `meta` — `title`, `bookLabel`, `lessonLabel`, `subtitle`, `instructions`, `wordListLabel`, `storageKey`, `speechRate`, `speechPitch`, `maxChecks`, `studentName`, `backHref`, `backLabel`
+- `words[]` — the full lesson word list: `word` + `senses[]` (`form`, `pos`, `num`, `definition`, `example`), same shape as Activity 3
+- `questions[]` — `{ word, sentences[] }`; `word` must match an entry in `words`
+- `sentences[]` — `text` (plain, no markup), `target` (word shown in bold, as spelled in `text`), `correctUse` (true/false), `hint` (short concept-based explanation shown after checking)
 
-Behaviour: tapping a vocabulary word reads word + definition; tapping a sentence reads it; choosing C/I reads the sentence back; large C/I controls; progress pips; checks limited by `maxChecks`.
+Print: header, name line, directions, then each numbered question with the selected C or I in bold + underline (`____` if unanswered); no word bank, hints, or check results.
 
-Reference instance: `activities/using-words-in-context/christina/2026-11-09-wordly-wise-lesson-8a-using-words-in-context.html`.
+Behaviour: pinned word bank and headwords open tap-for-definition pop-ups; tapping a sentence reads it; ▶ reads all of a question's sentences; choosing C/I reads the sentence back; compact C/I controls beside each sentence (below it on narrow screens); one progress pip per question; checks limited by `maxChecks` with adult unlock.
+
+Reference instance: built from Lesson 10A (`worksheets/christina/2026-11-30-wordly-wise-lesson-10a-using-words-in-context.html`).
 
 ### Activity 3: Making Connections
 
@@ -179,13 +48,14 @@ Shape: each prompt is a phrase with a key word or phrase; the student picks whic
 
 Config:
 - `meta` — `lessonLabel`, `title`, `instructions`, `storageKey`, `backHref`, `backLabel`, `bookLabel`, `printTitle`, `studentName`
+- `meta.wordListLabel` — title on the word bank (e.g. `Word List 10`); defaults to `Word List`
 - `words[]` — `word` + `senses[]` (`form`, `pos` of `n`/`v`/`adj`/`adv`, `num`, `definition`, `example`); powers tap-for-definition
 - `formPairs` — optional map of word → inflected forms that should be tappable (defaults to the word itself)
 - `questions[]` — `[prompt, [4 choices], "answer letters", hint]`. Wrap the key phrase in `<em>…</em>`: it is displayed but never read aloud. Answer letters are `a`–`d`, e.g. `"bc"`.
 
 Reference instance: built from Lesson 8B (`worksheets/christina/2026-11-10-wordly-wise-lesson-8b-making-connections.html`).
 
-Note: the template's README still says to save to `worksheets/{child}/`; use `activities/making-connections/{child}/` as above.
+Note: the template's README says to save to `worksheets/{child}/`, which is the required output location.
 
 ### Activity 4: Determining Meanings
 
@@ -215,13 +85,13 @@ Config:
 
 Behaviour: tap a vocabulary word for its definition; tap a stem or ▶ to hear it; one textarea per stem with **🎤 Dictate** speech-to-text (continuous, auto-restarts when the browser ends a session, ignores silence, appends finished phrases, stops text-to-speech and the tab-hidden event, reports a blocked microphone, disabled where unsupported); **▶ Read my answer** reads stem + ending; progress pips; autosave; double-tap Clear; Export / Print. No checks, no scoring — an adult reviews meaning.
 
-Reference instance: none yet; the template ships with Lesson 6D content (from `worksheets/christina/archive/2026-10-26-wordly-wise-lesson-6d-completing-sentences.html`).
+Reference instance: `worksheets/christina/archive/2026-11-11-wordly-wise-lesson-8d-completing-sentences.html`.
 
 ### Activity 6: Vocabulary in Context
 
 **Template:** `activities/vocabulary-in-context/template.html` (see its `README.md`)
 
-Shape: the "E" section of a Wordly Wise lesson. A reading passage sits beside a list of comprehension questions; the student answers each with a complete sentence by typing or dictating. Questions that do not already contain a lesson word get a "use one lesson word" menu (each word usable once). Open-response — there is no answer key and no checking.
+Shape: the "E" section of a Wordly Wise lesson. A reading passage sits beside a list of comprehension questions; the student answers each with a complete sentence by typing or dictating. Questions that do not already contain a lesson word get a "use one lesson word" menu (each word usable once; words that appear in any question are not offered). Open-response — there is no answer key and no checking.
 
 Config:
 - `meta` — `lessonLabel`, `title`, `passageTitle`, `instructions`, `wordListLabel`, `storageKey`, `backHref`, `backLabel`, `bookLabel`, `printTitle`, `studentName`
@@ -232,7 +102,7 @@ Config:
 
 Behaviour: passage and questions side by side on wide screens (stacked on narrow); tap a sentence, ▶ paragraph, question, or the directions to hear it; tap a highlighted vocabulary word for its definition; per-question textarea with **🎙️ Dictate** (same continuous, auto-restarting speech-to-text as Completing Sentences) and **▶ Read my answer**; progress pips; autosave; double-tap Clear; Export / Print. No checks, no scoring — an adult reviews meaning.
 
-Output path: `activities/vocabulary-in-context/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}e-vocabulary-in-context.html`.
+Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}e-vocabulary-in-context.html`.
 
 Reference instance: none yet; the template ships with Lesson 7E content (from `worksheets/christina/archive/2026-11-02-wordly-wise-lesson-7e-vocabulary-in-context.html`).
 
@@ -250,7 +120,7 @@ Config:
 
 Behaviour: pick exactly two phrases; the assembled sentence previews and is read aloud; 3 checks, progress pips, adult-unlockable extra check, autosave, double-tap Clear, Export / Print (shared behaviour below).
 
-Output path: `activities/finding-meanings/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}a-finding-meanings.html`.
+Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}a-finding-meanings.html`.
 
 Reference instance: none yet; the template ships with Lesson 7A content (from `worksheets/christina/archive/2026-11-02-wordly-wise-lesson-7a-finding-meanings.html`).
 
@@ -269,7 +139,7 @@ Config:
 
 Behaviour: the bold phrase is colour-coded by its answer's part of speech; choosing a word swaps it into the sentence, shows the original phrase below, and reads the sentence aloud; 💡 filters the menu to the answer's part of speech; 3 checks, progress pips, adult-unlockable extra check, autosave, double-tap Clear, Export / Print (shared behaviour below).
 
-Output path: `activities/just-the-right-word/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}b-just-the-right-word.html`.
+Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}b-just-the-right-word.html`.
 
 Reference instance: none yet; the template ships with Lesson 7B content (from `worksheets/christina/archive/2026-11-02-wordly-wise-lesson-7b-just-the-right-word.html`).
 
@@ -287,7 +157,7 @@ Config:
 
 Behaviour: letters toggle independently of the 🔊 buttons; a question is answered once any letter is selected and correct only on an exact set match; lesson words in questions and choices are tappable for definitions; 3 checks, progress pips, adult-unlockable extra check, autosave, double-tap Clear (shared behaviour below). Export / Print follows `Print / Export — Applying Meanings In-Place Selection` in `framework/INTERACTION_PATTERNS.md` (bold lesson word, two-column choices, chosen answers bold + underlined, no key).
 
-Output path: `activities/applying-meanings/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}c-applying-meanings.html`.
+Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}c-applying-meanings.html`.
 
 Reference instance: none yet; the template ships with Lesson 7C content (from `worksheets/christina/archive/2026-11-02-wordly-wise-lesson-7c-applying-meanings.html`).
 
