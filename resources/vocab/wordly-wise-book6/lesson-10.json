@@ -1,0 +1,418 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 10,
+ "wordListLabel": "Word List 10",
+ "words": [
+  {
+   "word": "anticipate",
+   "senses": [
+    {
+     "form": "anticipate",
+     "pos": "v",
+     "num": "1",
+     "definition": "To look forward to; to expect.",
+     "example": "We anticipated having a good time at the party."
+    },
+    {
+     "form": "anticipate",
+     "pos": "v",
+     "num": "2",
+     "definition": "To be aware of and to provide for beforehand.",
+     "example": "The teacher anticipated their questions by explaining the assignment thoroughly."
+    }
+   ]
+  },
+  {
+   "word": "bankrupt",
+   "senses": [
+    {
+     "form": "bankrupt",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Unable to pay one’s debts and freed by law from doing so.",
+     "example": "The store owner was bankrupt after the business failed."
+    },
+    {
+     "form": "bankrupt",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Left without any worth or value.",
+     "example": "Kylie was bankrupt of ideas for the project."
+    },
+    {
+     "form": "bankrupt",
+     "pos": "v",
+     "num": "",
+     "definition": "To leave without worth or value.",
+     "example": "His extravagances bankrupted him."
+    }
+   ]
+  },
+  {
+   "word": "brief",
+   "senses": [
+    {
+     "form": "brief",
+     "pos": "adj",
+     "num": "",
+     "definition": "Short; not long-lasting.",
+     "example": "The guests had time for just a brief visit, so they did not linger when it was time to leave."
+    },
+    {
+     "form": "brief",
+     "pos": "v",
+     "num": "",
+     "definition": "To give a short explanation or set of instructions to.",
+     "example": "An assistant briefed the mayor before the debate."
+    },
+    {
+     "form": "brief",
+     "pos": "n",
+     "num": "",
+     "definition": "A statement giving the main points in a case, for use in a court of law.",
+     "example": "The attorney glanced at her brief before addressing the judge."
+    }
+   ]
+  },
+  {
+   "word": "brisk",
+   "senses": [
+    {
+     "form": "brisk",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Quick; active.",
+     "example": "The runners kept up a brisk pace at the start of the race."
+    },
+    {
+     "form": "brisk",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Stimulating; refreshing.",
+     "example": "The brisk wind blowing off the ocean felt good."
+    }
+   ]
+  },
+  {
+   "word": "budget",
+   "senses": [
+    {
+     "form": "budget",
+     "pos": "n",
+     "num": "",
+     "definition": "A plan for spending money during a certain period.",
+     "example": "The extravagant dinner caused the family to overspend their weekly food budget."
+    },
+    {
+     "form": "budget",
+     "pos": "v",
+     "num": "",
+     "definition": "To plan the use of carefully.",
+     "example": "A part-time job may affect your schoolwork unless you budget your time."
+    }
+   ]
+  },
+  {
+   "word": "compete",
+   "senses": [
+    {
+     "form": "compete",
+     "pos": "v",
+     "num": "",
+     "definition": "To try to win against others.",
+     "example": "Five students competed for first prize."
+    },
+    {
+     "form": "competition",
+     "pos": "n",
+     "num": "1",
+     "definition": "The act of trying to win against others.",
+     "example": "Competition to get into a good college can be fierce."
+    },
+    {
+     "form": "competition",
+     "pos": "n",
+     "num": "2",
+     "definition": "A contest.",
+     "example": "The team entered the competition even though it had little chance of winning."
+    },
+    {
+     "form": "competitor",
+     "pos": "n",
+     "num": "",
+     "definition": "One who competes against others.",
+     "example": "Six competitors entered the race."
+    }
+   ]
+  },
+  {
+   "word": "complicate",
+   "senses": [
+    {
+     "form": "complicate",
+     "pos": "v",
+     "num": "",
+     "definition": "To make difficult.",
+     "example": "An extra guest may complicate the seating arrangements."
+    },
+    {
+     "form": "complicated",
+     "pos": "adj",
+     "num": "",
+     "definition": "Not easy or simple; having many different parts.",
+     "example": "The instructions are so complicated that no one could figure them out."
+    }
+   ]
+  },
+  {
+   "word": "effect",
+   "senses": [
+    {
+     "form": "effect",
+     "pos": "v",
+     "num": "",
+     "definition": "To make happen.",
+     "example": "The new principal will effect many changes."
+    },
+    {
+     "form": "effect",
+     "pos": "n",
+     "num": "",
+     "definition": "A result.",
+     "example": "The medicine I took for my headache had no effect."
+    },
+    {
+     "form": "effective",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Bringing about the desired result.",
+     "example": "Gargling with salt water is an effective treatment for a minor sore throat."
+    },
+    {
+     "form": "effective",
+     "pos": "adj",
+     "num": "2",
+     "definition": "In operation; active.",
+     "example": "A new dress code was effective the day school opened."
+    },
+    {
+     "form": "effective",
+     "pos": "adj",
+     "num": "3",
+     "definition": "Making a strong and favorable impression.",
+     "example": "People are likely to remember what an effective speaker says."
+    }
+   ]
+  },
+  {
+   "word": "err",
+   "senses": [
+    {
+     "form": "err",
+     "pos": "v",
+     "num": "",
+     "definition": "To be wrong or to do wrong.",
+     "example": "I erred when I accused you of lying."
+    },
+    {
+     "form": "error",
+     "pos": "n",
+     "num": "",
+     "definition": "A mistake.",
+     "example": "Errors in punctuation are easily corrected."
+    },
+    {
+     "form": "erroneous",
+     "pos": "adj",
+     "num": "",
+     "definition": "Mistaken; wrong.",
+     "example": "The facts are correct, but the conclusion is erroneous."
+    }
+   ]
+  },
+  {
+   "word": "factor",
+   "senses": [
+    {
+     "form": "factor",
+     "pos": "n",
+     "num": "",
+     "definition": "Something that contributes to a result.",
+     "example": "Paying attention and studying diligently are two factors in getting good grades."
+    }
+   ]
+  },
+  {
+   "word": "fad",
+   "senses": [
+    {
+     "form": "fad",
+     "pos": "n",
+     "num": "",
+     "definition": "Something that is very popular for a short time, then forgotten.",
+     "example": "Ankle bracelets were the fad one summer."
+    }
+   ]
+  },
+  {
+   "word": "gripe",
+   "senses": [
+    {
+     "form": "gripe",
+     "pos": "v",
+     "num": "1",
+     "definition": "To complain.",
+     "example": "The children always gripe about having to get up early."
+    },
+    {
+     "form": "gripe",
+     "pos": "v",
+     "num": "2",
+     "definition": "To annoy or irritate.",
+     "example": "Crowded streets gripe the traveling public."
+    },
+    {
+     "form": "gripe",
+     "pos": "n",
+     "num": "",
+     "definition": "A complaint.",
+     "example": "Too much homework and too few lunch choices were two of the students’ gripes."
+    }
+   ]
+  },
+  {
+   "word": "knack",
+   "senses": [
+    {
+     "form": "knack",
+     "pos": "n",
+     "num": "",
+     "definition": "A special talent or skill; ability to do something easily.",
+     "example": "My mother has a knack for making friends wherever she goes."
+    }
+   ]
+  },
+  {
+   "word": "leisure",
+   "senses": [
+    {
+     "form": "leisure",
+     "pos": "n",
+     "num": "",
+     "definition": "Free time not taken up with work.",
+     "example": "My father’s sixty-hour work week allows little time for leisure."
+    },
+    {
+     "form": "leisurely",
+     "pos": "adj",
+     "num": "",
+     "definition": "Slow; relaxed.",
+     "example": "The friends strolled at a leisurely pace through the park."
+    }
+   ]
+  },
+  {
+   "word": "unique",
+   "senses": [
+    {
+     "form": "unique",
+     "pos": "adj",
+     "num": "",
+     "definition": "The only one of its kind.",
+     "example": "The platypus, a mammal that lays eggs, is unique among animals."
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "anticipate": [
+   "anticipate",
+   "anticipates",
+   "anticipated",
+   "anticipating"
+  ],
+  "bankrupt": [
+   "bankrupt",
+   "bankrupts",
+   "bankrupted",
+   "bankrupting",
+   "bankruptcy"
+  ],
+  "brief": [
+   "brief",
+   "briefs",
+   "briefed",
+   "briefing",
+   "briefly"
+  ],
+  "brisk": [
+   "brisk",
+   "briskly"
+  ],
+  "budget": [
+   "budget",
+   "budgets",
+   "budgeted",
+   "budgeting"
+  ],
+  "compete": [
+   "compete",
+   "competes",
+   "competed",
+   "competing",
+   "competition",
+   "competitions",
+   "competitor",
+   "competitors"
+  ],
+  "complicate": [
+   "complicate",
+   "complicates",
+   "complicated",
+   "complicating",
+   "complication"
+  ],
+  "effect": [
+   "effect",
+   "effects",
+   "effected",
+   "effecting",
+   "effective"
+  ],
+  "err": [
+   "err",
+   "errs",
+   "erred",
+   "erring",
+   "error",
+   "errors",
+   "erroneous"
+  ],
+  "factor": [
+   "factor",
+   "factors"
+  ],
+  "fad": [
+   "fad",
+   "fads"
+  ],
+  "gripe": [
+   "gripe",
+   "gripes",
+   "griped",
+   "griping"
+  ],
+  "knack": [
+   "knack",
+   "knacks"
+  ],
+  "leisure": [
+   "leisure",
+   "leisurely"
+  ],
+  "unique": [
+   "unique",
+   "uniqueness"
+  ]
+ }
+}

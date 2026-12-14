@@ -7,6 +7,7 @@
     "build": "python runners/cli.py",
     "watch": "python runners/watcher.py",
     "propagate": "python runners/propagate.py",
+    "vocab": "python runners/vocab.py",
     "publish": "python runners/publish.py",
     "install-hooks": ".githooks\\install-hooks.cmd"
   },

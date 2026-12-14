@@ -1,0 +1,320 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 6,
+ "wordListLabel": "Word List 6",
+ "words": [
+  {
+   "word": "apparel",
+   "senses": [
+    {
+     "form": "apparel",
+     "pos": "n",
+     "num": "",
+     "definition": "The things that are worn by a person; clothing.",
+     "example": "Partygoers dressed in their finest apparel for New Year’s Eve."
+    }
+   ]
+  },
+  {
+   "word": "appreciate",
+   "senses": [
+    {
+     "form": "appreciate",
+     "pos": "v",
+     "num": "1",
+     "definition": "To see the worth or quality of.",
+     "example": "I appreciate handmade gifts my friends made for me."
+    },
+    {
+     "form": "appreciate",
+     "pos": "v",
+     "num": "2",
+     "definition": "To increase in value.",
+     "example": "The baseball card I bought for three dollars has appreciated to five dollars in just one year."
+    }
+   ]
+  },
+  {
+   "word": "continuous",
+   "senses": [
+    {
+     "form": "continuous",
+     "pos": "adj",
+     "num": "",
+     "definition": "Going on without stopping.",
+     "example": "The continuous flow of traffic makes it impossible to cross the street here."
+    }
+   ]
+  },
+  {
+   "word": "dissolve",
+   "senses": [
+    {
+     "form": "dissolve",
+     "pos": "v",
+     "num": "1",
+     "definition": "To make or become liquid.",
+     "example": "Sugar dissolves easily in warm water."
+    },
+    {
+     "form": "dissolve",
+     "pos": "v",
+     "num": "2",
+     "definition": "To bring or to come to an end.",
+     "example": "The members agreed to dissolve the chess club."
+    }
+   ]
+  },
+  {
+   "word": "domesticate",
+   "senses": [
+    {
+     "form": "domesticate",
+     "pos": "v",
+     "num": "",
+     "definition": "To tame; to bring plants or animals under human control.",
+     "example": "Some people claim that they can domesticate skunks and that they make good pets."
+    },
+    {
+     "form": "domesticated",
+     "pos": "adj",
+     "num": "",
+     "definition": "Brought under human control; tamed or cultivated.",
+     "example": "The carrot is a domesticated form of a plant called Queen Anne’s lace."
+    }
+   ]
+  },
+  {
+   "word": "emerge",
+   "senses": [
+    {
+     "form": "emerge",
+     "pos": "v",
+     "num": "1",
+     "definition": "To come into view; to appear.",
+     "example": "A large brown bear emerged from the cave."
+    },
+    {
+     "form": "emerge",
+     "pos": "v",
+     "num": "2",
+     "definition": "To become known.",
+     "example": "The truth did not emerge until the trial was under way."
+    }
+   ]
+  },
+  {
+   "word": "fiber",
+   "senses": [
+    {
+     "form": "fiber",
+     "pos": "n",
+     "num": "1",
+     "definition": "A thin, threadlike part of animal hair or plant tissue; also, an artificial thread that resembles this.",
+     "example": "Cotton, wool, and rayon fibers can all be spun into yarn to make cloth."
+    },
+    {
+     "form": "fiber",
+     "pos": "n",
+     "num": "2",
+     "definition": "An arrangement of body cells that forms muscles and nerves.",
+     "example": "Red meat is made up of muscle fiber."
+    },
+    {
+     "form": "fiber",
+     "pos": "n",
+     "num": "3",
+     "definition": "A food substance that provides bulk but is not digested.",
+     "example": "Beans and whole grains are good sources of fiber in one’s diet."
+    }
+   ]
+  },
+  {
+   "word": "function",
+   "senses": [
+    {
+     "form": "function",
+     "pos": "v",
+     "num": "",
+     "definition": "To serve a purpose.",
+     "example": "This couch also functions as a bed."
+    },
+    {
+     "form": "function",
+     "pos": "n",
+     "num": "1",
+     "definition": "The special purpose something is used for.",
+     "example": "One function of a dictionary is to define words."
+    },
+    {
+     "form": "function",
+     "pos": "n",
+     "num": "2",
+     "definition": "An important ceremony or gathering.",
+     "example": "Following tonight’s function to honor the retiring teachers, there will be a buffet."
+    }
+   ]
+  },
+  {
+   "word": "hatch",
+   "senses": [
+    {
+     "form": "hatch",
+     "pos": "v",
+     "num": "1",
+     "definition": "To come or to bring forth from an egg.",
+     "example": "A little yellow chick hatched last night."
+    },
+    {
+     "form": "hatch",
+     "pos": "v",
+     "num": "2",
+     "definition": "To think up.",
+     "example": "The children hatched a plot to scare their parents."
+    },
+    {
+     "form": "hatch",
+     "pos": "n",
+     "num": "",
+     "definition": "A small opening with a door or cover.",
+     "example": "The hatch on the main deck flew open when the ship hit a reef."
+    }
+   ]
+  },
+  {
+   "word": "inhibit",
+   "senses": [
+    {
+     "form": "inhibit",
+     "pos": "v",
+     "num": "",
+     "definition": "To prevent from doing something or to prevent from happening.",
+     "example": "Oil inhibits the formation of rust on metal."
+    },
+    {
+     "form": "inhibited",
+     "pos": "adj",
+     "num": "",
+     "definition": "Held back because of shyness.",
+     "example": "Inhibited people don’t make friends easily."
+    }
+   ]
+  },
+  {
+   "word": "minute",
+   "senses": [
+    {
+     "form": "minute",
+     "pos": "adj",
+     "num": "",
+     "definition": "Very small; tiny.",
+     "example": "A minute speck of dust in one’s eye can be very annoying."
+    }
+   ]
+  },
+  {
+   "word": "motion",
+   "senses": [
+    {
+     "form": "motion",
+     "pos": "n",
+     "num": "1",
+     "definition": "Movement.",
+     "example": "The motion of the train almost put me to sleep."
+    },
+    {
+     "form": "motion",
+     "pos": "n",
+     "num": "2",
+     "definition": "A suggestion on which members at a meeting must vote.",
+     "example": "The motion to end further discussion was defeated by a show of hands."
+    },
+    {
+     "form": "motion",
+     "pos": "v",
+     "num": "",
+     "definition": "To signal.",
+     "example": "The shop owner motioned for the shoppers to come in."
+    },
+    {
+     "form": "motionless",
+     "pos": "adj",
+     "num": "",
+     "definition": "Not moving; stationary.",
+     "example": "The bus remained motionless in the morning traffic jam."
+    }
+   ]
+  },
+  {
+   "word": "sheathe",
+   "senses": [
+    {
+     "form": "sheathe",
+     "pos": "v",
+     "num": "",
+     "definition": "To cover with something that protects.",
+     "example": "Metal workers will sheathe the ship’s bottom with copper plates."
+    }
+   ]
+  },
+  {
+   "word": "shed",
+   "senses": [
+    {
+     "form": "shed",
+     "pos": "v",
+     "num": "1",
+     "definition": "To lose; to give up.",
+     "example": "Cats shed hair in the summer."
+    },
+    {
+     "form": "shed",
+     "pos": "v",
+     "num": "2",
+     "definition": "To cause to flow.",
+     "example": "The family shed tears of joy when they heard their lost dog had been found."
+    },
+    {
+     "form": "shed",
+     "pos": "v",
+     "num": "3",
+     "definition": "To throw off water without letting it soak through.",
+     "example": "A raincoat should shed water."
+    },
+    {
+     "form": "shed",
+     "pos": "v",
+     "num": "4",
+     "definition": "To send out or give off.",
+     "example": "The full moon shed a bright light."
+    }
+   ]
+  },
+  {
+   "word": "transfer",
+   "senses": [
+    {
+     "form": "transfer",
+     "pos": "v",
+     "num": "",
+     "definition": "To move, carry, send, or change from one person or place to another.",
+     "example": "Transfer your notes to a fresh notebook."
+    },
+    {
+     "form": "transfer",
+     "pos": "n",
+     "num": "1",
+     "definition": "The act of transferring.",
+     "example": "After moving his data to a new hard drive, Oscar received a message that said, “The transfer is complete.”"
+    },
+    {
+     "form": "transfer",
+     "pos": "n",
+     "num": "2",
+     "definition": "A ticket used for transferring from one bus or train to another.",
+     "example": "A transfer from the subway allows riders to continue by bus without paying an additional charge."
+    }
+   ]
+  }
+ ]
+}

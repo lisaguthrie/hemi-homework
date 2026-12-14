@@ -6,11 +6,14 @@ Reusable template for Wordly Wise "Applying Meanings" (section C) practice. Each
 
 Copy `template.html` (never a previous instance) to `activities/applying-meanings/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}c-applying-meanings.html` and edit **only** the JSON in the `<script type="application/json" id="activityConfig">` block:
 
+- Add the completed worksheet to the matching Wordly Wise lesson index file and publish the matching index copy. This is required for every new lesson activity.
+
 - `meta.lessonLabel`, `meta.title`, `meta.instructions` — header text (use the printed directions)
 - `meta.storageKey` — **must be unique per activity instance** (progress is saved under this key). Pattern: `ww{book}_lesson_{N}c_applying_meanings_{child}_{YYYY_MM_DD}_v1`
 - `meta.backHref`, `meta.backLabel` — link back to the lesson index
 - `meta.bookLabel`, `meta.wordListLabel`, `meta.printTitle`, `meta.studentName` — header, word-bank title, Export / Print heading
 - `words` — one object per word in the lesson's word list: `word` + `senses` (`form`, `pos` of `n`/`v`/`adj`/`adv`, `num`, `definition`, `example`). Powers the word bank and tap-for-definition.
+- `reviewWords` — optional. Words from *earlier* lessons that this exercise uses (e.g. an answer option from Lesson 6). Same shape as `words`, plus `review: true`, `fromLesson`, and `forms` (every form that appears). They get tap-for-definition but are not in the word bank. Copy from `resources/vocab/` (`python runners/vocab.py add-review <file> <word…>`); see `resources/README.md`.
 - `formPairs` — word → every inflected form that should be tappable (e.g. `punctuate` → `punctuated`, `punctuation`). The lesson word in each question must appear here so it becomes a tap-for-definition button.
 - `questions` — array of `[question, [4 choices], "correct letters", hint]`:
   - `question` — the printed question text, exactly as printed

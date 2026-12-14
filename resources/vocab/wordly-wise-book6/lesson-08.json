@@ -1,0 +1,261 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 8,
+ "wordListLabel": "Word List 8",
+ "words": [
+  {
+   "word": "beneficial",
+   "senses": [
+    {
+     "form": "beneficial",
+     "pos": "adj",
+     "definition": "Helpful; having a good effect.",
+     "example": "The warm soup was beneficial to the patient after a cold day.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "captive",
+   "senses": [
+    {
+     "form": "captive",
+     "pos": "n",
+     "definition": "One who is held prisoner.",
+     "example": "The captives were led away in silence.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "convenient",
+   "senses": [
+    {
+     "form": "convenient",
+     "pos": "adj",
+     "definition": "Suitable for one's needs; making things easy or comfortable.",
+     "example": "The new bus stop was a convenient place to wait for school.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "ecstasy",
+   "senses": [
+    {
+     "form": "ecstasy",
+     "pos": "n",
+     "definition": "A great thrill or joy.",
+     "example": "The cheers from the crowd filled her with ecstasy.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "expanse",
+   "senses": [
+    {
+     "form": "expanse",
+     "pos": "n",
+     "definition": "A wide open area or stretch.",
+     "example": "The expanse of desert seemed endless to the travelers.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "inept",
+   "senses": [
+    {
+     "form": "inept",
+     "pos": "adj",
+     "definition": "Clumsy; not skillful.",
+     "example": "The inept player dropped the ball several times.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "interpret",
+   "senses": [
+    {
+     "form": "interpret",
+     "pos": "v",
+     "definition": "To explain the meaning of; to understand or tell the meaning of.",
+     "example": "The translator was asked to interpret the speech for the visitors.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "invaluable",
+   "senses": [
+    {
+     "form": "invaluable",
+     "pos": "adj",
+     "definition": "Too valuable to measure; priceless.",
+     "example": "The old family photo was an invaluable keepsake.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "linger",
+   "senses": [
+    {
+     "form": "linger",
+     "pos": "v",
+     "definition": "To stay longer than expected; to be slow in leaving.",
+     "example": "After the concert, we lingered to talk with friends.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "skirmish",
+   "senses": [
+    {
+     "form": "skirmish",
+     "pos": "n",
+     "definition": "A minor fight or battle.",
+     "example": "The skirmish ended before the larger battle began.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "territory",
+   "senses": [
+    {
+     "form": "territory",
+     "pos": "n",
+     "definition": "A piece of land; an area ruled by someone.",
+     "example": "The new park is part of the city's territory.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "accompany",
+   "senses": [
+    {
+     "form": "accompany",
+     "pos": "v",
+     "definition": "To go along with; to be together.",
+     "example": "The guide agreed to accompany the hikers on the trail.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "expedition",
+   "senses": [
+    {
+     "form": "expedition",
+     "pos": "n",
+     "definition": "A journey made for a special purpose.",
+     "example": "The expedition crossed the mountains to study the valley.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "retrieve",
+   "senses": [
+    {
+     "form": "retrieve",
+     "pos": "v",
+     "definition": "To get back; to bring back.",
+     "example": "The dog learned to retrieve the stick from the water.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "supplement",
+   "senses": [
+    {
+     "form": "supplement",
+     "pos": "v",
+     "definition": "To add to.",
+     "example": "The school plans to supplement the class with extra reading time.",
+     "num": ""
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "accompany": [
+   "accompany",
+   "accompanies",
+   "accompanied",
+   "accompanying"
+  ],
+  "beneficial": [
+   "beneficial"
+  ],
+  "captive": [
+   "captive",
+   "captives",
+   "captivity"
+  ],
+  "convenient": [
+   "convenient",
+   "convenience",
+   "conveniences"
+  ],
+  "ecstasy": [
+   "ecstasy",
+   "ecstatic",
+   "ecstatically"
+  ],
+  "expanse": [
+   "expanse",
+   "expanses"
+  ],
+  "expedition": [
+   "expedition",
+   "expeditions"
+  ],
+  "inept": [
+   "inept"
+  ],
+  "interpret": [
+   "interpret",
+   "interprets",
+   "interpreted",
+   "interpreting",
+   "interpretation"
+  ],
+  "invaluable": [
+   "invaluable"
+  ],
+  "linger": [
+   "linger",
+   "lingers",
+   "lingered",
+   "lingering"
+  ],
+  "retrieve": [
+   "retrieve",
+   "retrieves",
+   "retrieved",
+   "retrieving"
+  ],
+  "skirmish": [
+   "skirmish",
+   "skirmishes",
+   "skirmished"
+  ],
+  "supplement": [
+   "supplement",
+   "supplements",
+   "supplemented",
+   "supplementing"
+  ],
+  "territory": [
+   "territory",
+   "territories"
+  ]
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 7,
+ "wordListLabel": "Word List 7",
+ "words": [
+  {
+   "word": "brawl",
+   "senses": [
+    {
+     "form": "brawl",
+     "pos": "n",
+     "definition": "A rough, noisy fight.",
+     "example": "Teachers walk the halls between classes to prevent brawls between students.",
+     "num": ""
+    },
+    {
+     "form": "brawl",
+     "pos": "v",
+     "definition": "To fight noisily.",
+     "example": "Players who brawl have to sit out the next game.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "casual",
+   "senses": [
+    {
+     "form": "casual",
+     "pos": "adj",
+     "definition": "Not planned.",
+     "example": "Several friends got together for a casual meeting after the movie.",
+     "num": "1"
+    },
+    {
+     "form": "casual",
+     "pos": "adj",
+     "definition": "Not regular; occasional.",
+     "example": "I have a casual job doing errands for my uncle when he needs me.",
+     "num": "2"
+    },
+    {
+     "form": "casual",
+     "pos": "adj",
+     "definition": "Suitable for everyday use; comfortable.",
+     "example": "The store sells casual apparel for the beach.",
+     "num": "3"
+    }
+   ]
+  },
+  {
+   "word": "constant",
+   "senses": [
+    {
+     "form": "constant",
+     "pos": "adj",
+     "definition": "Not changing.",
+     "example": "When I ride my bike, I try to maintain a constant speed.",
+     "num": "1"
+    },
+    {
+     "form": "constant",
+     "pos": "adj",
+     "definition": "Loyal; faithful.",
+     "example": "The farmer’s constant companion is an affectionate dog.",
+     "num": "2"
+    },
+    {
+     "form": "constant",
+     "pos": "adj",
+     "definition": "Without a pause; unending.",
+     "example": "A small child requires constant attention.",
+     "num": "3"
+    }
+   ]
+  },
+  {
+   "word": "excel",
+   "senses": [
+    {
+     "form": "excel",
+     "pos": "v",
+     "definition": "To do well; to be better or greater than others.",
+     "example": "Jackie Robinson excelled as both a fielder and a batter.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "exhaust",
+   "senses": [
+    {
+     "form": "exhaust",
+     "pos": "v",
+     "definition": "To use up.",
+     "example": "Lost on the mountain, the climbers exhausted their supplies after two days.",
+     "num": "1"
+    },
+    {
+     "form": "exhaust",
+     "pos": "v",
+     "definition": "To tire out.",
+     "example": "A ten-mile hike will exhaust most people.",
+     "num": "2"
+    },
+    {
+     "form": "exhaust",
+     "pos": "n",
+     "definition": "The waste gases from an engine; also, the system that pumps out such waste gases.",
+     "example": "The muffler is often the first part of the exhaust to wear out.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "hardy",
+   "senses": [
+    {
+     "form": "hardy",
+     "pos": "adj",
+     "definition": "Able to survive under bad conditions; tough.",
+     "example": "Sage is a hardy plant that can be left outside during the winter.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "mediocre",
+   "senses": [
+    {
+     "form": "mediocre",
+     "pos": "adj",
+     "definition": "Of low to medium quality; barely passable.",
+     "example": "Mediocre grades make it difficult to get into a good college.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "monotonous",
+   "senses": [
+    {
+     "form": "monotonous",
+     "pos": "adj",
+     "definition": "Always the same; not varying; boring.",
+     "example": "Making photocopies is monotonous work.",
+     "num": ""
+    },
+    {
+     "form": "monotony",
+     "pos": "n",
+     "definition": "Lack of variety resulting in boredom.",
+     "example": "Switching chores with my brother helps relieve the monotony of housework.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "originate",
+   "senses": [
+    {
+     "form": "originate",
+     "pos": "v",
+     "definition": "To bring or come into being.",
+     "example": "The custom of sending Valentine cards originated in the 1800s.",
+     "num": ""
+    },
+    {
+     "form": "origin",
+     "pos": "n",
+     "definition": "A beginning or coming into being.",
+     "example": "What is the origin of the story that alligators live in the New York sewers?",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "punctuate",
+   "senses": [
+    {
+     "form": "punctuate",
+     "pos": "v",
+     "definition": "To add marks such as commas and periods to writing to make the meaning clear.",
+     "example": "Choose the best way to punctuate this sentence.",
+     "num": "1"
+    },
+    {
+     "form": "punctuate",
+     "pos": "v",
+     "definition": "To interrupt from time to time.",
+     "example": "Claps of thunder punctuated the evening.",
+     "num": "2"
+    },
+    {
+     "form": "punctuation",
+     "pos": "n",
+     "definition": "The use of marks such as commas and periods in writing.",
+     "example": "Using a comma instead of a semicolon is a common error in punctuation.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "ravenous",
+   "senses": [
+    {
+     "form": "ravenous",
+     "pos": "adj",
+     "definition": "Very hungry.",
+     "example": "The skaters were ravenous because they’d skipped lunch.",
+     "num": "1"
+    },
+    {
+     "form": "ravenous",
+     "pos": "adj",
+     "definition": "Eager for whatever satisfies one’s needs or wants.",
+     "example": "To be ravenous for praise shows a lack of confidence in oneself.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "realistic",
+   "senses": [
+    {
+     "form": "realistic",
+     "pos": "adj",
+     "definition": "Closely resembling real life.",
+     "example": "This video game has very realistic race-car sounds.",
+     "num": "1"
+    },
+    {
+     "form": "realistic",
+     "pos": "adj",
+     "definition": "Aware of things as they are; practical.",
+     "example": "Running a Saturday car wash is a realistic way for the club to raise money.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "soothe",
+   "senses": [
+    {
+     "form": "soothe",
+     "pos": "v",
+     "definition": "To make calm and relaxed.",
+     "example": "The principal tried to soothe the angry students by promising to consider their demands.",
+     "num": "1"
+    },
+    {
+     "form": "soothe",
+     "pos": "v",
+     "definition": "To relieve soreness; to make less painful.",
+     "example": "Calamine lotion will soothe a sunburn.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "stampede",
+   "senses": [
+    {
+     "form": "stampede",
+     "pos": "n",
+     "definition": "A sudden rush of animals or people, usually caused by fear.",
+     "example": "A breeze carried the lion’s scent to the antelope and began a stampede of the herd.",
+     "num": ""
+    },
+    {
+     "form": "stampede",
+     "pos": "v",
+     "definition": "To take part in a stampede.",
+     "example": "The crowd stampeded for the exit when someone yelled, “Fire!”",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "veteran",
+   "senses": [
+    {
+     "form": "veteran",
+     "pos": "n",
+     "definition": "A person who has served in the armed forces.",
+     "example": "Veterans in their uniforms marched in the Memorial Day parade.",
+     "num": "1"
+    },
+    {
+     "form": "veteran",
+     "pos": "n",
+     "definition": "A person with much experience.",
+     "example": "The director is a veteran who has been with the dance company from its beginning.",
+     "num": "2"
+    },
+    {
+     "form": "veteran",
+     "pos": "adj",
+     "definition": "Experienced.",
+     "example": "We were fortunate to have several veteran musicians in our band.",
+     "num": ""
+    }
+   ]
+  }
+ ]
+}

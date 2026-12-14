@@ -6,11 +6,14 @@ Reusable template for Wordly Wise "Finding Meanings" (section A) practice. Each 
 
 Copy `template.html` (never a previous instance) to `activities/finding-meanings/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}a-finding-meanings.html` and edit **only** the JSON in the `<script type="application/json" id="activityConfig">` block:
 
+- Add the completed worksheet to the matching Wordly Wise lesson index file and publish the matching index copy. This is required for every new lesson activity.
+
 - `meta.lessonLabel`, `meta.title`, `meta.instructions` — header text
 - `meta.storageKey` — **must be unique per activity instance** (progress is saved under this key). Pattern: `ww{book}_lesson_{N}a_finding_meanings_{child}_{YYYY_MM_DD}_v1`
 - `meta.backHref`, `meta.backLabel` — link back to the lesson index
 - `meta.bookLabel`, `meta.wordListLabel`, `meta.printTitle`, `meta.studentName` — header, word-bank title, Export / Print heading
 - `words` — one object per word in the lesson's word list: `word` + `senses` (`form`, `pos` of `n`/`v`/`adj`, `num`, `definition`, `example`). Powers the word bank and tap-for-definition.
+- `reviewWords` — optional. Words from *earlier* lessons that this exercise uses (e.g. an answer option from Lesson 6). Same shape as `words`, plus `review: true`, `fromLesson`, and `forms` (every form that appears). They get tap-for-definition but are not in the word bank. Copy from `resources/vocab/` (`python runners/vocab.py add-review <file> <word…>`); see `resources/README.md`.
 - `formPairs` — word → every inflected form that should be tappable (e.g. `punctuate` → `punctuated`, `punctuation`)
 - `questions` — array of `[[4 phrases], "two answer letters", hint]`. Phrases are in printed order. The answer string names the two phrases that form the correct sentence, e.g. `"ba"`; order does not matter. The sentence is assembled with the phrase beginning with a capital letter or "To" first.
 

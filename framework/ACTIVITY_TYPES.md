@@ -10,15 +10,18 @@ Activity 1 (Proofreading + Comprehension) is archived in `framework/ARCHIVED_ACT
 
 ---
 
-## Wordly Wise activities (Activities 2–9)
+## Wordly Wise activities (Activities 2–10)
 
-Activities 2–9 share one pattern: a Wordly Wise lesson section (8A, 8B, 8C, …) delivered as a **template-driven activity** instead of a rebuilt worksheet. Each has `template.html` plus a `README.md` in `activities/{type}/`. The common rules are:
+Activities 2–10 share one pattern: a Wordly Wise lesson section (8A, 8B, 8C, …) delivered as a **template-driven activity** instead of a rebuilt worksheet. Each has `template.html` plus a `README.md` in `activities/{type}/`. The common rules are:
 
 - Copy `template.html` as-is — never a prior instance — and edit **only the JSON in the `<script type="application/json" id="activityConfig">` block**. Do not change HTML, CSS, or JS.
 - `meta.storageKey` must be unique per instance (progress autosaves under it). Pattern: `ww{book}_lesson_{N}{letter}_{type}_{child}_{YYYY_MM_DD}_v1`.
 - Save to `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}{letter}-{type}.html`. Never save the completed instance under `activities/{type}/{child}/`.
+- Add the new worksheet to the matching lesson index file (for example, `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}-index.html`) and update the matching published copy. Every newly created Wordly Wise worksheet must appear in its lesson index.
 - Correct answers live in the config JSON, never in markup.
 - Source content comes from the scanned worksheet. If the scan does not show the answer key, work answers out from the word meanings and flag the ambiguous items to the user.
+- **Vocabulary comes from `resources/vocab/`, not from the scan.** The first part built for a lesson creates `resources/vocab/{series}/lesson-NN.json`; every later part copies `words` (and `formPairs`) from it instead of re-reading the word list. See `resources/README.md`.
+- **Review words.** If an exercise uses a word from an *earlier* lesson (a Making Connections option, a stem word, etc.), look it up in `resources/vocab/` and put it in `reviewWords[]` — same shape as `words[]` plus `"review": true`, `"fromLesson": N`, `"forms": [...]`. It gets tap-for-definition (pop-up headed "review word, Lesson N") but is **not** added to the word bank. Never invent a definition for a word that is not in the lesson list or in `resources/`; leave it undefined and flag it. Supported by Activities 3, 4, 5, 7 and 9 (Making Connections, Determining Meanings, Completing Sentences, Finding Meanings, Applying Meanings). Activities 2 and 8 only ever show the lesson's own words, so they ignore it.
 
 Use the activity template when the worksheet section matches one of the types below; fall back to a worksheet build (see `WORKSHEET_TYPES.md`) only if it does not.
 
@@ -161,9 +164,27 @@ Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}c-applying-mea
 
 Reference instance: none yet; the template ships with Lesson 7C content (from `worksheets/christina/archive/2026-11-02-wordly-wise-lesson-7c-applying-meanings.html`).
 
-### Shared built-in behaviour (Activities 3, 4, 7, 8 and 9)
+### Activity 10: Word Study: Matching
+
+**Template:** `activities/word-study-matching/template.html` (see its `README.md`)
+
+Shape: a "Word Study" section (usually D) where each of N printed definitions is matched to one word from a short printed bank of about N words, e.g. the prefix exercise 11D (*mono-* / *uni-*). Not Type 11 (sentence blanks with a 30-word shared bank) and not Activity 8 (bold phrase + lesson word list).
+
+Config:
+- `meta` — `lessonLabel`, `title`, `instructions` (screen/read-aloud; say "tap the blank", no hyphens on prefixes), `printInstructions` (directions exactly as printed), `storageKey`, `backHref`, `backLabel`, `bookLabel`, `wordListLabel`, `printTitle`, `studentName`
+- `bank[]` — the printed word list, in printed order
+- `items[]` — `{ clue, answer, hint }`; `answer` must be in `bank`; `hint` names the word-part concept and never contains the answer
+
+Behaviour: the word list at the top only speaks (no definitions: these words are not on the lesson list and the clues are the definitions); tapping a blank opens a picker of every bank word, each with its own 🔊 and a neutral "used" marker; choosing a word reads definition + word aloud after about 300 ms; 3 checks, progress pips, adult-unlockable extra check, autosave, double-tap Clear (shared behaviour below). Export / Print puts the student name large and boxed in the upper right on the same row as the title, then the directions as printed, the word list, and each definition with the chosen word bold + underlined (no key).
+
+Output path: `worksheets/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}d-word-study-{topic}.html` (e.g. `…-11d-word-study-prefixes.html`).
+
+Reference instance: `worksheets/christina/2026-12-07-wordly-wise-lesson-11d-word-study-prefixes.html`; the template ships with the same Lesson 11D content.
+
+### Shared built-in behaviour (Activities 3, 4, 7, 8, 9 and 10)
 
 - Whole-worksheet review with 3 checks; a warning (no check spent) for unanswered items
 - Progress pips: gray unanswered, blue answered/edited, green correct, red needs another look
 - Adult code-gated "add one more check" (see `INTERACTION_PATTERNS.md`)
+- Word-bank definition pop-up: each sense card has a green ▶ that reads the whole card, and the **Definition** row and **Example** row are each their own tap/keyboard target (`role="button"`, 44px min) that reads only that text — never the label word. Every template with a word bank must use this (see "Tap-to-read individual parts" in `INTERACTION_PATTERNS.md`).
 - Tap any prompt/choice to hear it; autosave to localStorage; double-tap Clear; Export / Print

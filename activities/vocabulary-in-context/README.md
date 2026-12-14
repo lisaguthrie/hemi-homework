@@ -6,6 +6,8 @@ Reusable template for the Wordly Wise "Vocabulary in Context" section (the **E**
 
 Copy `template.html` (never a previous instance) to `worksheets/{child}/YYYY-MM-DD-{slug}.html` and edit **only** the JSON in the `activityConfig` block near the top:
 
+- Add the completed worksheet to the matching Wordly Wise lesson index file and publish the matching index copy. This is required for every new lesson activity.
+
 - `meta.lessonLabel`, `meta.title`, `meta.instructions` — header text and the printed directions (read aloud when tapped)
 - `meta.passageTitle` — title of the reading passage
 - `meta.wordListLabel` — label on the collapsible word bank (e.g. `Word List 8`)

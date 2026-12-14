@@ -481,8 +481,99 @@ dialog{border:3px solid #bdd7e9;border-radius:18px;padding:15px;max-width:min(94
 </script><script>
 'use strict';
 const CFG=JSON.parse(document.getElementById('activityConfig').textContent);
-const META=CFG.meta,QUESTIONS=CFG.questions,PASSAGE=CFG.passage,WORDS=CFG.words;
-const FORMS=CFG.formPairs||Object.fromEntries(WORDS.map(w=>[w.word,[w.word]]));
+const META={
+  lessonLabel:"11E",
+  title:"Vocabulary in Context",
+  passageTitle:"Elizabeth Blackwell, M.D.",
+  instructions:"Answer each of the following questions with a sentence. If a question does not contain a vocabulary word from the lesson’s word list, use one in your answer. Use each word only once.",
+  wordListLabel:"Word List 11",
+  storageKey:"ww6_lesson_11e_vocabulary_in_context_christina_2026_12_12_v1",
+  backHref:"2026-12-07-wordly-wise-lesson-11-index.html",
+  backLabel:"← All exercises",
+  bookLabel:"WORDLY WISE 3000 · BOOK 6",
+  printTitle:"Wordly Wise 3000 · Book 6 · Lesson 11E",
+  studentName:"Tina #14"
+};
+const WORDS=[
+ {"word":"abbreviate","senses":[{"form":"abbreviate","pos":"v","num":"","definition":"To shorten by leaving out certain parts.","example":"Main Street can be abbreviated to Main St."},{"form":"abbreviation","pos":"n","num":"","definition":"The result of abbreviating.","example":"Mr. Smith is the accepted abbreviation for Mister Smith."}]},
+ {"word":"appropriate","senses":[{"form":"appropriate","pos":"adj","num":"","definition":"Suitable or right for the purpose.","example":"Sandals are not appropriate footwear for hiking."},{"form":"appropriate","pos":"v","num":"","definition":"To set aside for a particular purpose.","example":"Congress appropriates money for various programs."}]},
+ {"word":"exclude","senses":[{"form":"exclude","pos":"v","num":"","definition":"To leave out; to keep from being a part of.","example":"The gym teacher excluded everyone who could not run a mile from the advanced gym class."}]},
+ {"word":"fanciful","senses":[{"form":"fanciful","pos":"adj","num":"1","definition":"Not based on reason; unrealistic.","example":"One inventor came up with a fanciful scheme to turn water into gasoline."},{"form":"fanciful","pos":"adj","num":"2","definition":"Not real; imaginary.","example":"For the costume party, some of the children dressed up as ghosts, goblins, and other fanciful creatures."}]},
+ {"word":"futile","senses":[{"form":"futile","pos":"adj","num":"","definition":"Certain to fail; hopeless or useless.","example":"Before giving up, we made several futile attempts to retrieve the car keys that had fallen into the lake."}]},
+ {"word":"grudge","senses":[{"form":"grudge","pos":"n","num":"","definition":"A feeling of resentment.","example":"Rosa held a grudge against her friends because of the way they treated her brother."},{"form":"grudge","pos":"v","num":"","definition":"To be unwilling to give.","example":"Do you grudge me this food when you see how ravenous I am?"},{"form":"grudging","pos":"adj","num":"","definition":"Done or said with reluctance.","example":"Everyone knew that such a grudging apology could not be sincere."}]},
+ {"word":"inspire","senses":[{"form":"inspire","pos":"v","num":"","definition":"To fill with emotion or great excitement.","example":"Einstein’s discoveries inspired me to become a scientist."},{"form":"inspiration","pos":"n","num":"","definition":"The power to affect the mind or the emotions; anything that has this effect.","example":"The sight of leaves falling was the inspiration for this poem."}]},
+ {"word":"majority","senses":[{"form":"majority","pos":"n","num":"1","definition":"The greater number or part; more than half.","example":"The majority of teachers at this school live in town."},{"form":"majority","pos":"n","num":"2","definition":"The amount by which one number of votes is greater than another.","example":"The vote was 97 to 91, a majority of six."}]},
+ {"word":"persevere","senses":[{"form":"persevere","pos":"v","num":"","definition":"To refuse to give up despite difficulties.","example":"The workers persevered through the blizzard until the house for the needy family was complete."},{"form":"perseverance","pos":"n","num":"","definition":"Continued efforts in spite of difficulties.","example":"With perseverance, you can overcome extravagance and stick to a budget."}]},
+ {"word":"possess","senses":[{"form":"possess","pos":"v","num":"1","definition":"To have or to own.","example":"The children possess three pairs of shoes."},{"form":"possess","pos":"v","num":"2","definition":"To get power or control over.","example":"Fear possessed them as they entered the haunted house."},{"form":"possession","pos":"n","num":"1","definition":"The act of owning or holding.","example":"The family recipe book is in my grandmother’s possession."},{"form":"possession","pos":"n","num":"2","definition":"The thing that is held or owned.","example":"The immigrants arrived with all their possessions in a few suitcases."}]},
+ {"word":"prejudice","senses":[{"form":"prejudice","pos":"n","num":"","definition":"An opinion or strong feeling formed without careful thought or regard to the facts.","example":"Her prejudice against tomatoes keeps her from trying many delicious dishes."},{"form":"prejudice","pos":"v","num":"","definition":"To cause to have such a feeling.","example":"A student’s casual attire should not prejudice a store owner against him or her."},{"form":"prejudiced","pos":"adj","num":"","definition":"Having such a feeling.","example":"One cannot expect a fair verdict from a prejudiced judge."}]},
+ {"word":"resolute","senses":[{"form":"resolute","pos":"adj","num":"","definition":"Determined not to give in; unyielding.","example":"The shelter was resolute about finding good homes for the kittens."}]},
+ {"word":"sneer","senses":[{"form":"sneer","pos":"v","num":"","definition":"To look down on with scorn; to mock or insult by words or manner.","example":"“That was the most mediocre acting I’ve ever seen,” someone sneered."},{"form":"sneer","pos":"n","num":"","definition":"A scornful look; a mocking remark.","example":"I didn’t let my companion’s sneers diminish my enjoyment of the local artists’ exhibition."}]},
+ {"word":"unanimous","senses":[{"form":"unanimous","pos":"adj","num":"","definition":"Without any disagreement.","example":"The motion passed by a unanimous vote of 57 to 0."},{"form":"unanimity","pos":"n","num":"","definition":"The condition of being unanimous.","example":"The committee voted 12 to 0 in a rare display of unanimity."}]},
+ {"word":"unruly","senses":[{"form":"unruly","pos":"adj","num":"1","definition":"Badly behaved.","example":"An unruly child in a restaurant can be very annoying to the other diners."},{"form":"unruly","pos":"adj","num":"2","definition":"Hard to control.","example":"This hair spray might help keep your unruly hair in place."}]}
+];
+const FORMS={
+ abbreviate:["abbreviate","abbreviated","abbreviates","abbreviating","abbreviation","abbreviations"],
+ appropriate:["appropriate","appropriated","appropriates","appropriating"],
+ exclude:["exclude","excluded","excludes","excluding"],fanciful:["fanciful"],futile:["futile"],
+ grudge:["grudge","grudged","grudges","grudging"],inspire:["inspire","inspired","inspires","inspiring","inspiration"],
+ majority:["majority","majorities"],persevere:["persevere","persevered","perseveres","persevering","perseverance"],
+ possess:["possess","possessed","possesses","possessing","possession","possessions"],
+ prejudice:["prejudice","prejudiced","prejudices","prejudicing"],resolute:["resolute"],
+ sneer:["sneer","sneered","sneers","sneering"],unanimous:["unanimous","unanimously","unanimity"],unruly:["unruly"]
+};
+const PASSAGE=[
+ [
+ "In the early 1800s, a woman in the United States could not vote; that would not happen for a hundred years.",
+ "She was not allowed to own property, and if she married, everything she possessed became the property of her husband.",
+ "And if she wanted to work, she soon learned that careers in medicine or law were not considered appropriate for women; only men were admitted to medical or law schools.",
+ "Most people regarded this as a perfectly normal state of affairs, but Elizabeth Blackwell was not one of them.",
+ "Born in England in 1821, Blackwell came to America as a young girl with her parents.",
+ "Later, when she expressed a desire to become a doctor, her parents and friends told her to put aside such fanciful ideas because it would be futile for her to try to get into medical school.",
+ "But she chose to try; they were not able to persuade her to change her mind.",
+ "In her determination, she studied medicine privately and began applying to medical schools.",
+ "Despite one rejection after another, she persevered."
+ ],
+ [
+ "One of the places to which she applied was the Geneva Medical School in western New York.",
+ "Many of the people in Syracuse and in the medical school were quite prepared to reject her application.",
+ "However, in the belief that a majority would be against Blackwell’s admission, they decided to let the students vote.",
+ "Just to their surprise, the students unanimously voted that a single no vote would exclude her.",
+ "To the professors’ surprise, the students unanimously voted “yes.”",
+ "Blackwell later found out that they had done it as a joke.",
+ "That had no effect on the result, however, and the professors grudgingly accepted her as a student."
+ ],
+ [
+ "In 1847, Elizabeth Blackwell became the first woman in America to be admitted to medical school.",
+ "Life in the classroom, however, was uncomfortable for her at first.",
+ "Some students found it amusing to throw paper darts at her, touch her hair, and make offensive remarks about her presence.",
+ "Blackwell responded to the sneers with a dignified silence, and the unruly behavior soon ended."
+ ],
+ [
+ "Not only had Blackwell become a Doctor of Medicine with the right to put the abbreviation M.D. after her name, she had also entered the history books as the first woman in the United States to do so.",
+ "Her younger sister Emily followed in Elizabeth’s footsteps, and she also became a doctor.",
+ "Together they established the New York Infirmary for Women and Children.",
+ "During the Civil War, Blackwell trained nurses to tend the wounded.",
+ "Most of all, her courage in challenging tradition inspired other women and opened up the medical profession to them.",
+ "By the end of the century, over seven thousand women were practicing medicine in the United States."
+ ]
+];
+const QUESTIONS=[
+ "What effect did Blackwell’s life and career have on other women?",
+ "What is the relationship of the letters M.D. to the New York Infirmary for Women and Children?",
+ "How much property was a woman required to turn over to her husband when she married?",
+ "How were women excluded from the political process during Blackwell’s lifetime?",
+ "Why do you think so few women demanded changes in the way they were treated?",
+ "Why might Blackwell’s desire to become a doctor have shocked some people?",
+ "What is the meaning of fanciful as it is used in the passage?",
+ "How did Blackwell feel when she encountered obstacles to becoming a doctor?",
+ "Why do you think Blackwell’s applications to medical schools were rejected?",
+ "How was Blackwell’s perseverance rewarded?",
+ "What is the meaning of unruly as it is used in the passage?",
+ "Why did the professors insist that the vote on Blackwell’s admission be unanimous?",
+ "What is the meaning of majority as it is used in the passage?",
+ "How did the male students at Geneva Medical School bully Blackwell?",
+ "How did the professors’ feelings about Blackwell as a student change over time?"
+];
 const KEY=META.storageKey,TOTAL=QUESTIONS.length;
 const POS_NAMES={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
 const $=id=>document.getElementById(id);

@@ -6,6 +6,8 @@ A reusable activity template for Wordly Wise-style sentence judgments: the stude
 
 Copy `template.html` (never a previous instance) to `worksheets/{child}/YYYY-MM-DD-{subject}.html` and edit only the JSON in the `activityConfig` block. The template ships with a one-word sample; replace all of it.
 
+- Add the completed worksheet to the matching Wordly Wise lesson index file and publish the matching index copy. This is required for every new lesson activity.
+
 - `meta.title`, `meta.bookLabel`, `meta.lessonLabel`, `meta.subtitle` — page header
 - `meta.instructions` — printed directions; read aloud when tapped
 - `meta.wordListLabel` — title on the word bank (e.g. `Word List 10`); defaults to `Word List`

@@ -406,6 +406,9 @@
       body { padding: 0; background: white; color: #111; font-size: 11pt; }
       .app { max-width: none; }
       .print-only { display: block; margin: 5px 0; font-weight: 900; }
+      header { position: relative; }
+      header h1 { padding-right: 3.2in; }
+      #printName { position: absolute; top: 0; right: 0; margin: 0; padding: 6px 14px; border: 2.5pt solid #111; border-radius: 6pt; font-size: 22pt; line-height: 1.1; font-weight: 700; white-space: nowrap; }
       .screen-only, .bank-panel, .progress, .check-panel, .footer-actions,
       .binary-controls, .row-status, .group-play, .speaking-toast, dialog { display: none !important; }
       .instructions { min-height: 0; margin: 4px 0 8px; padding: 0; border: 0; background: transparent; color: #111; font-weight: 700; }
@@ -977,7 +980,7 @@
       fill('bookLabel', META.bookLabel);
       fill('lessonLabel', META.lessonLabel);
       fill('pageTitle', title);
-      fill('printName', META.studentName ? `Name: ${META.studentName}` : '');
+      fill('printName', META.studentName || '');
       fill('pageSubtitle', META.subtitle);
       fill('instructionsText', META.instructions);
       fill('bankTitle', `${META.wordListLabel || 'Word List'} · tap a word for its definition`);

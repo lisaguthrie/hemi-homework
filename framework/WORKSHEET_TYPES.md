@@ -604,3 +604,17 @@ Use the standard Word List bank and definition modal.
 - Provide double-tap Clear all responses and Export / Print. Print each original sentence and root explanation, showing only the student's selected word in the blank as bold + underline, without revealing a teacher key.
 
 **Reference implementation:** `worksheets/christina/2026-11-02-wordly-wise-lesson-7d-word-study-word-parts.html` with matching published mirror `docs/worksheets/2026-11-02-wordly-wise-lesson-7d-word-study-word-parts.html`.
+
+---
+
+## Type 12: Vocabulary Word Study — Match Definitions to a Printed Word List
+
+*Wordly Wise “Word Study: Prefixes” style (Lesson 11D): the student matches each definition to one word from a short printed list (for example words built from the prefixes* mono- *and* uni-*).*
+
+**Use case:** The printed list has about as many words as there are definitions, and each definition takes one word. Deliver it with the template-driven **Activity 10: Word Study: Matching** in `framework/ACTIVITY_TYPES.md` (`activities/word-study-matching/`) rather than rebuilding the container. Fall back to a bespoke build only if the exercise does not fit (sentence blanks with a large shared bank are Type 11).
+
+- Preserve every printed definition and the printed word list and order. Do not simplify the academic demand.
+- Choosing is done by tapping the blank and picking from a picker of the full list; the word list at the top only speaks. Do not show definitions for the bank words unless the source provides them, since the clues are the definitions.
+- Source-verified key for the three whole-worksheet checks; if the scan has no key, infer from the definitions and flag the answers as inferred. Hints name the word-part concept and never contain the answer.
+
+**Reference implementation:** `worksheets/christina/2026-12-07-wordly-wise-lesson-11d-word-study-prefixes.html`.

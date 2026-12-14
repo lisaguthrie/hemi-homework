@@ -1,0 +1,385 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 9,
+ "wordListLabel": "Word List 9",
+ "words": [
+  {
+   "word": "accumulate",
+   "senses": [
+    {
+     "form": "accumulate",
+     "pos": "v",
+     "definition": "To increase in number or amount; to pile up, collect, or gather.",
+     "example": "An inch of snow accumulated overnight.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "aggravate",
+   "senses": [
+    {
+     "form": "aggravate",
+     "pos": "v",
+     "definition": "To make worse.",
+     "example": "The skater aggravated an old knee injury when she fell.",
+     "num": "1"
+    },
+    {
+     "form": "aggravate",
+     "pos": "v",
+     "definition": "To anger or annoy.",
+     "example": "That loud rock music from the club aggravates the neighbors.",
+     "num": "2"
+    },
+    {
+     "form": "aggravation",
+     "pos": "n",
+     "definition": "Annoyance; exasperation.",
+     "example": "My aggravation increased as the noisy construction continued outside my window.",
+     "num": "1"
+    },
+    {
+     "form": "aggravation",
+     "pos": "n",
+     "definition": "A source of annoyance or exasperation.",
+     "example": "Deer and rabbits are a continuous aggravation to rural gardeners.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "conserve",
+   "senses": [
+    {
+     "form": "conserve",
+     "pos": "v",
+     "definition": "To save by using carefully.",
+     "example": "Lower speed limits help conserve gasoline.",
+     "num": ""
+    },
+    {
+     "form": "conservation",
+     "pos": "n",
+     "definition": "The saving or protection of something through careful use.",
+     "example": "A plan for the conservation of water during the drought was unveiled at the town meeting.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "contaminate",
+   "senses": [
+    {
+     "form": "contaminate",
+     "pos": "v",
+     "definition": "To harm by contact with something undesirable.",
+     "example": "Chemicals spilled last year continue to contaminate the lake.",
+     "num": ""
+    },
+    {
+     "form": "contamination",
+     "pos": "n",
+     "definition": "The act of or result of contaminating.",
+     "example": "Salt used on the roads in winter could lead to the contamination of the river.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "diminish",
+   "senses": [
+    {
+     "form": "diminish",
+     "pos": "v",
+     "definition": "To make or become smaller or less; to reduce.",
+     "example": "The popcorn we ate after school diminished our hunger.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "drastic",
+   "senses": [
+    {
+     "form": "drastic",
+     "pos": "adj",
+     "definition": "Severe; extreme.",
+     "example": "Criminals receive drastic punishment in this new novel.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "extravagant",
+   "senses": [
+    {
+     "form": "extravagant",
+     "pos": "adj",
+     "definition": "Spending, costing, or using more than is required.",
+     "example": "Shawn’s buying lunch for everyone was an extravagant thing to do.",
+     "num": ""
+    },
+    {
+     "form": "extravagance",
+     "pos": "n",
+     "definition": "The quality of being wasteful or spending more than is necessary.",
+     "example": "Emma’s extravagance in early adulthood led to poverty later.",
+     "num": "1"
+    },
+    {
+     "form": "extravagance",
+     "pos": "n",
+     "definition": "A thing that costs more than one can afford.",
+     "example": "I admit the team jacket was an extravagance, but I couldn’t resist buying it.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "frugal",
+   "senses": [
+    {
+     "form": "frugal",
+     "pos": "adj",
+     "definition": "Careful in spending or using something.",
+     "example": "The bill for the splendid wedding ceremony shocked my frugal relatives.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "impurity",
+   "senses": [
+    {
+     "form": "impurity",
+     "pos": "n",
+     "definition": "Something that is harmful or dirty.",
+     "example": "Filtering removes the impurities from water.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "peril",
+   "senses": [
+    {
+     "form": "peril",
+     "pos": "n",
+     "definition": "Danger; something that is dangerous.",
+     "example": "The sailor understood the peril involved in a solo crossing of the Atlantic Ocean.",
+     "num": ""
+    },
+    {
+     "form": "imperil",
+     "pos": "v",
+     "definition": "To place in danger.",
+     "example": "A bad driver’s ineptness imperils the passengers.",
+     "num": ""
+    },
+    {
+     "form": "perilous",
+     "pos": "adj",
+     "definition": "Dangerous.",
+     "example": "An expedition into enemy territory could be perilous.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "perpetual",
+   "senses": [
+    {
+     "form": "perpetual",
+     "pos": "adj",
+     "definition": "Lasting or seeming to last forever or for a long time; continuous.",
+     "example": "A perpetual rain has been falling for nine days.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "resource",
+   "senses": [
+    {
+     "form": "resource",
+     "pos": "n",
+     "definition": "A supply that can be used when there is a need.",
+     "example": "Coal and lumber are natural resources.",
+     "num": "1"
+    },
+    {
+     "form": "resource",
+     "pos": "n",
+     "definition": "Skill in dealing with difficult situations.",
+     "example": "The teacher trusted us to be left to our own resources when she stepped outside to take a phone call.",
+     "num": "2"
+    },
+    {
+     "form": "resourceful",
+     "pos": "adj",
+     "definition": "Able to deal with difficult problems.",
+     "example": "A resourceful person will triumph over difficulties.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "substitute",
+   "senses": [
+    {
+     "form": "substitute",
+     "pos": "v",
+     "definition": "To replace one thing or person for another.",
+     "example": "Cooks sometimes substitute lemon for vinegar in salad dressing.",
+     "num": ""
+    },
+    {
+     "form": "substitute",
+     "pos": "n",
+     "definition": "Something or someone that replaces another.",
+     "example": "Luis will be the substitute in case another player is injured in the soccer match.",
+     "num": ""
+    },
+    {
+     "form": "substitute",
+     "pos": "adj",
+     "definition": "Acting in place of someone or something else.",
+     "example": "The substitute teacher tolerated the class’s antics.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "sustain",
+   "senses": [
+    {
+     "form": "sustain",
+     "pos": "v",
+     "definition": "To keep up; to support.",
+     "example": "Their firm belief that they would be rescued sustained them.",
+     "num": "1"
+    },
+    {
+     "form": "sustain",
+     "pos": "v",
+     "definition": "To suffer; to undergo.",
+     "example": "The driver of the wrecked car sustained serious injuries.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "vital",
+   "senses": [
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Necessary for continued life or prosperity.",
+     "example": "Clean water is vital for our health.",
+     "num": "1"
+    },
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Full of lively spirit.",
+     "example": "Nelson Mandela’s vital personality enabled him to survive years of imprisonment without bitterness.",
+     "num": "2"
+    },
+    {
+     "form": "vital",
+     "pos": "adj",
+     "definition": "Of the greatest importance.",
+     "example": "It is vital that you make a decision immediately.",
+     "num": "3"
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "accumulate": [
+   "accumulate",
+   "accumulated",
+   "accumulates",
+   "accumulating"
+  ],
+  "aggravate": [
+   "aggravate",
+   "aggravated",
+   "aggravates",
+   "aggravating",
+   "aggravation",
+   "aggravations"
+  ],
+  "conserve": [
+   "conserve",
+   "conserved",
+   "conserves",
+   "conserving",
+   "conservation"
+  ],
+  "contaminate": [
+   "contaminate",
+   "contaminated",
+   "contaminates",
+   "contaminating",
+   "contamination"
+  ],
+  "diminish": [
+   "diminish",
+   "diminished",
+   "diminishes",
+   "diminishing"
+  ],
+  "drastic": [
+   "drastic",
+   "drastically"
+  ],
+  "extravagant": [
+   "extravagant",
+   "extravagance",
+   "extravagances"
+  ],
+  "frugal": [
+   "frugal",
+   "frugally"
+  ],
+  "impurity": [
+   "impurity",
+   "impurities"
+  ],
+  "peril": [
+   "peril",
+   "perils",
+   "imperil",
+   "imperils",
+   "imperiled",
+   "perilous"
+  ],
+  "perpetual": [
+   "perpetual",
+   "perpetually"
+  ],
+  "resource": [
+   "resource",
+   "resources",
+   "resourceful"
+  ],
+  "substitute": [
+   "substitute",
+   "substitutes",
+   "substituted",
+   "substituting"
+  ],
+  "sustain": [
+   "sustain",
+   "sustained",
+   "sustains",
+   "sustaining",
+   "sustainability"
+  ],
+  "vital": [
+   "vital"
+  ]
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 11,
+ "wordListLabel": "Word List 11",
+ "words": [
+  {
+   "word": "abbreviate",
+   "senses": [
+    {
+     "form": "abbreviate",
+     "pos": "v",
+     "definition": "To shorten by leaving out certain parts.",
+     "example": "Main Street can be abbreviated to Main St.",
+     "num": ""
+    },
+    {
+     "form": "abbreviation",
+     "pos": "n",
+     "definition": "The result of abbreviating.",
+     "example": "Mr. Smith is the accepted abbreviation for Mister Smith.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "appropriate",
+   "senses": [
+    {
+     "form": "appropriate",
+     "pos": "adj",
+     "definition": "Suitable or right for the purpose.",
+     "example": "Sandals are not appropriate footwear for hiking.",
+     "num": ""
+    },
+    {
+     "form": "appropriate",
+     "pos": "v",
+     "definition": "To set aside for a particular purpose.",
+     "example": "Congress appropriates money for various programs.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "exclude",
+   "senses": [
+    {
+     "form": "exclude",
+     "pos": "v",
+     "definition": "To leave out; to keep from being a part of.",
+     "example": "The gym teacher excluded everyone who could not run a mile from the advanced gym class.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "fanciful",
+   "senses": [
+    {
+     "form": "fanciful",
+     "pos": "adj",
+     "definition": "Not based on reason; unrealistic.",
+     "example": "One inventor came up with a fanciful scheme to turn water into gasoline.",
+     "num": "1"
+    },
+    {
+     "form": "fanciful",
+     "pos": "adj",
+     "definition": "Not real; imaginary.",
+     "example": "For the costume party, some of the children dressed up as ghosts, goblins, and other fanciful creatures.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "futile",
+   "senses": [
+    {
+     "form": "futile",
+     "pos": "adj",
+     "definition": "Certain to fail; hopeless or useless.",
+     "example": "Before giving up, we made several futile attempts to retrieve the car keys that had fallen into the lake.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "grudge",
+   "senses": [
+    {
+     "form": "grudge",
+     "pos": "n",
+     "definition": "A feeling of resentment.",
+     "example": "Rosa held a grudge against her friends because of the way they treated her brother.",
+     "num": ""
+    },
+    {
+     "form": "grudge",
+     "pos": "v",
+     "definition": "To be unwilling to give.",
+     "example": "Do you grudge me this food when you see how ravenous I am?",
+     "num": ""
+    },
+    {
+     "form": "grudging",
+     "pos": "adj",
+     "definition": "Done or said with reluctance.",
+     "example": "Everyone knew that such a grudging apology could not be sincere.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "inspire",
+   "senses": [
+    {
+     "form": "inspire",
+     "pos": "v",
+     "definition": "To fill with emotion or great excitement.",
+     "example": "Einstein’s discoveries inspired me to become a scientist.",
+     "num": ""
+    },
+    {
+     "form": "inspiration",
+     "pos": "n",
+     "definition": "The power to affect the mind or the emotions; anything that has this effect.",
+     "example": "The sight of leaves falling was the inspiration for this poem.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "majority",
+   "senses": [
+    {
+     "form": "majority",
+     "pos": "n",
+     "definition": "The greater number or part; more than half.",
+     "example": "The majority of teachers at this school live in town.",
+     "num": "1"
+    },
+    {
+     "form": "majority",
+     "pos": "n",
+     "definition": "The amount by which one number of votes is greater than another.",
+     "example": "The vote was 97 to 91, a majority of six.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "persevere",
+   "senses": [
+    {
+     "form": "persevere",
+     "pos": "v",
+     "definition": "To refuse to give up despite difficulties.",
+     "example": "The workers persevered through the blizzard until the house for the needy family was complete.",
+     "num": ""
+    },
+    {
+     "form": "perseverance",
+     "pos": "n",
+     "definition": "Continued efforts in spite of difficulties.",
+     "example": "With perseverance, you can overcome extravagance and stick to a budget.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "possess",
+   "senses": [
+    {
+     "form": "possess",
+     "pos": "v",
+     "definition": "To have or to own.",
+     "example": "The children possess three pairs of shoes.",
+     "num": "1"
+    },
+    {
+     "form": "possess",
+     "pos": "v",
+     "definition": "To get power or control over.",
+     "example": "Fear possessed them as they entered the haunted house.",
+     "num": "2"
+    },
+    {
+     "form": "possession",
+     "pos": "n",
+     "definition": "The act of owning or holding.",
+     "example": "The family recipe book is in my grandmother’s possession.",
+     "num": "1"
+    },
+    {
+     "form": "possession",
+     "pos": "n",
+     "definition": "The thing that is held or owned.",
+     "example": "The immigrants arrived with all their possessions in a few suitcases.",
+     "num": "2"
+    }
+   ]
+  },
+  {
+   "word": "prejudice",
+   "senses": [
+    {
+     "form": "prejudice",
+     "pos": "n",
+     "definition": "An opinion or strong feeling formed without careful thought or regard to the facts.",
+     "example": "Her prejudice against tomatoes keeps her from trying many delicious dishes.",
+     "num": ""
+    },
+    {
+     "form": "prejudice",
+     "pos": "v",
+     "definition": "To cause to have such a feeling.",
+     "example": "A student’s casual attire should not prejudice a store owner against him or her.",
+     "num": ""
+    },
+    {
+     "form": "prejudiced",
+     "pos": "adj",
+     "definition": "Having such a feeling.",
+     "example": "One cannot expect a fair verdict from a prejudiced judge.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "resolute",
+   "senses": [
+    {
+     "form": "resolute",
+     "pos": "adj",
+     "definition": "Determined not to give in; unyielding.",
+     "example": "The shelter was resolute about finding good homes for the kittens.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "sneer",
+   "senses": [
+    {
+     "form": "sneer",
+     "pos": "v",
+     "definition": "To look down on with scorn; to mock or insult by words or manner.",
+     "example": "“That was the most mediocre acting I’ve ever seen,” someone sneered.",
+     "num": ""
+    },
+    {
+     "form": "sneer",
+     "pos": "n",
+     "definition": "A scornful look; a mocking remark.",
+     "example": "I didn’t let my companion’s sneers diminish my enjoyment of the local artists’ exhibition.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "unanimous",
+   "senses": [
+    {
+     "form": "unanimous",
+     "pos": "adj",
+     "definition": "Without any disagreement.",
+     "example": "The motion passed by a unanimous vote of 57 to 0.",
+     "num": ""
+    },
+    {
+     "form": "unanimity",
+     "pos": "n",
+     "definition": "The condition of being unanimous.",
+     "example": "The committee voted 12 to 0 in a rare display of unanimity.",
+     "num": ""
+    }
+   ]
+  },
+  {
+   "word": "unruly",
+   "senses": [
+    {
+     "form": "unruly",
+     "pos": "adj",
+     "definition": "Badly behaved.",
+     "example": "An unruly child in a restaurant can be very annoying to the other diners.",
+     "num": "1"
+    },
+    {
+     "form": "unruly",
+     "pos": "adj",
+     "definition": "Hard to control.",
+     "example": "This hair spray might help keep your unruly hair in place.",
+     "num": "2"
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "abbreviate": [
+   "abbreviate",
+   "abbreviated",
+   "abbreviates",
+   "abbreviating",
+   "abbreviation",
+   "abbreviations"
+  ],
+  "appropriate": [
+   "appropriate",
+   "appropriated",
+   "appropriates",
+   "appropriating"
+  ],
+  "exclude": [
+   "exclude",
+   "excluded",
+   "excludes",
+   "excluding"
+  ],
+  "fanciful": [
+   "fanciful"
+  ],
+  "futile": [
+   "futile"
+  ],
+  "grudge": [
+   "grudge",
+   "grudged",
+   "grudges",
+   "grudging"
+  ],
+  "inspire": [
+   "inspire",
+   "inspired",
+   "inspires",
+   "inspiring",
+   "inspiration"
+  ],
+  "majority": [
+   "majority",
+   "majorities"
+  ],
+  "persevere": [
+   "persevere",
+   "persevered",
+   "perseveres",
+   "persevering",
+   "perseverance"
+  ],
+  "possess": [
+   "possess",
+   "possessed",
+   "possesses",
+   "possessing",
+   "possession",
+   "possessions"
+  ],
+  "prejudice": [
+   "prejudice",
+   "prejudiced",
+   "prejudices",
+   "prejudicing"
+  ],
+  "resolute": [
+   "resolute"
+  ],
+  "sneer": [
+   "sneer",
+   "sneered",
+   "sneers",
+   "sneering"
+  ],
+  "unanimous": [
+   "unanimous",
+   "unanimously",
+   "unanimity"
+  ],
+  "unruly": [
+   "unruly"
+  ]
+ }
+}

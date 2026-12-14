@@ -24,6 +24,9 @@ python runners/publish.py --child <name> [--push] [--preserve]
 
 # Turn pending-updates.md (or a file/stdin) into GitHub PRs against framework/profile files
 python runners/propagate.py [--dry-run]
+
+# Shared vocab (resources/vocab/): save/lookup lesson word lists, add earlier-lesson "review words" to a worksheet
+python runners/vocab.py ingest|lookup|scan|add-review|sync ...
 ```
 
 npm aliases exist for all four (`npm run build|watch|publish|propagate`).
@@ -66,6 +69,7 @@ Read all of these before generating any worksheet code; do not skip straight to 
 - **Worksheets** (`worksheets/{child}/YYYY-MM-DD-{subject}.html`) reproduce one specific assignment. Check `worksheets/reference/` first for a canonical implementation of the matched type before inventing new patterns.
 - **Tools** (`tools/{subject}/{name}.html`) are general-purpose, child-operated, undated, reusable across assignments, linked from worksheet Hint panels and from `tools/{subject}/index.html`.
 - **Activities** (`activities/{type}/{child}/...`) use a fixed template (e.g. `activities/proofreading/template.html`) — copy the template as-is and edit only the data block; never use a prior instance as a base. Some activity types (`determining-meanings`, `making-connections`, `using-words-in-context`) also have a `README.md` next to the template describing that type's data block — read it before filling in the template.
+- **Resources** (`resources/vocab/{series}/lesson-NN.json`) hold each Wordly Wise lesson's word list (definitions + examples) once, so later parts of a lesson copy from it instead of re-parsing the scan, and exercises that reuse words from earlier lessons can pull those definitions in as `reviewWords[]` (tap-for-definition, not in the word bank). Built pages stay self-contained — the data is copied into each page's `activityConfig`. Not published to `docs/`. See `resources/README.md` and `runners/vocab.py`.
 
 When the model identifies a confirmed improvement (not a plan — something verified working), it appends a `📋 Update Suggested` block to its response, wrapped in `<!-- COPILOT_UPDATE_SUGGESTED_START ... COPILOT_UPDATE_SUGGESTED_END -->` when run through `cli.py`. `runners/cli.py`/`watcher.py` append these to `pending-updates.md`; `runners/propagate.py` parses `📋` blocks (needs `**File:**` plus either `**Change:**` or a heading+`**Section:**`+body), asks Claude to regenerate the target file with the change integrated, and opens one GitHub PR per file on a fresh `update/{slug}-{date}` branch. The decision-tree for which file a given change belongs in is in `framework/CONTRIBUTING.md`.
 

@@ -1,0 +1,257 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 4,
+ "wordListLabel": "Word List 4",
+ "words": [
+  {
+   "word": "aloft",
+   "senses": [
+    {
+     "form": "aloft",
+     "pos": "adv",
+     "num": "",
+     "definition": "Up in the air, especially in flight.",
+     "example": "A strong breeze kept the kites aloft."
+    }
+   ]
+  },
+  {
+   "word": "attain",
+   "senses": [
+    {
+     "form": "attain",
+     "pos": "v",
+     "num": "1",
+     "definition": "To reach; to arrive at.",
+     "example": "Redwood trees attain heights of over three hundred feet."
+    },
+    {
+     "form": "attain",
+     "pos": "v",
+     "num": "2",
+     "definition": "To achieve.",
+     "example": "DeShawn attained his goal of getting straight A’s on his report card."
+    }
+   ]
+  },
+  {
+   "word": "buffet",
+   "senses": [
+    {
+     "form": "buffet",
+     "pos": "n",
+     "num": "1",
+     "definition": "A piece of furniture with drawers and shelves for the storage and display of plates, dishes, and bowls.",
+     "example": "This splendid antique buffet contains a valuable collection of china."
+    },
+    {
+     "form": "buffet",
+     "pos": "n",
+     "num": "2",
+     "definition": "A meal laid out for guests to help themselves.",
+     "example": "The abundance of food at the buffet allowed people to go back for second or third helpings."
+    },
+    {
+     "form": "buffet",
+     "pos": "v",
+     "num": "",
+     "definition": "To pound repeatedly; to batter.",
+     "example": "High winds and waves buffeted the ship during the storm."
+    }
+   ]
+  },
+  {
+   "word": "elude",
+   "senses": [
+    {
+     "form": "elude",
+     "pos": "v",
+     "num": "",
+     "definition": "To escape by being quick or clever.",
+     "example": "The mouse eluded the cat by slipping through a crack in the wall."
+    },
+    {
+     "form": "elusive",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Hard to find or capture.",
+     "example": "The elusive eagle flew above the pine trees before disappearing again."
+    },
+    {
+     "form": "elusive",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Hard to explain or make clear.",
+     "example": "Albert Einstein’s connection between energy and the speed of light is too elusive for most nonscientists to grasp."
+    }
+   ]
+  },
+  {
+   "word": "flammable",
+   "senses": [
+    {
+     "form": "flammable",
+     "pos": "adj",
+     "num": "",
+     "definition": "Able to catch fire easily.",
+     "example": "Building materials must be fireproofed so they are not flammable."
+    }
+   ]
+  },
+  {
+   "word": "hover",
+   "senses": [
+    {
+     "form": "hover",
+     "pos": "v",
+     "num": "",
+     "definition": "To remain in place over an object or location.",
+     "example": "Hummingbirds hover by beating their wings sixty times a second."
+    }
+   ]
+  },
+  {
+   "word": "inflate",
+   "senses": [
+    {
+     "form": "inflate",
+     "pos": "v",
+     "num": "",
+     "definition": "To fill with air or other gas.",
+     "example": "Inflate your bike tires to the correct pressure."
+    }
+   ]
+  },
+  {
+   "word": "jeopardy",
+   "senses": [
+    {
+     "form": "jeopardy",
+     "pos": "n",
+     "num": "",
+     "definition": "Danger.",
+     "example": "Mountaineers who climb without partners put their lives in jeopardy."
+    },
+    {
+     "form": "jeopardize",
+     "pos": "v",
+     "num": "",
+     "definition": "To put in danger of loss or injury.",
+     "example": "Bikers jeopardize their safety by riding without a helmet."
+    }
+   ]
+  },
+  {
+   "word": "moor",
+   "senses": [
+    {
+     "form": "moor",
+     "pos": "v",
+     "num": "",
+     "definition": "To hold in place with ropes or anchors.",
+     "example": "After the sailors moored the boat to the dock, they went ashore."
+    },
+    {
+     "form": "mooring",
+     "pos": "n",
+     "num": "",
+     "definition": "A place to which a boat or aircraft can be moored.",
+     "example": "The hurricane tore many boats from their moorings."
+    }
+   ]
+  },
+  {
+   "word": "plummet",
+   "senses": [
+    {
+     "form": "plummet",
+     "pos": "v",
+     "num": "",
+     "definition": "To fall suddenly toward the earth or to a lower level; to plunge.",
+     "example": "We tried not to panic as the apartment elevator plummeted to the basement."
+    }
+   ]
+  },
+  {
+   "word": "pollute",
+   "senses": [
+    {
+     "form": "pollute",
+     "pos": "v",
+     "num": "",
+     "definition": "To make impure or dirty.",
+     "example": "Teachers help keep your mind from being polluted by incorrect information."
+    },
+    {
+     "form": "pollution",
+     "pos": "n",
+     "num": "",
+     "definition": "The action of polluting; the state of being polluted.",
+     "example": "The careless dumping of poisonous chemicals caused widespread pollution of the soil."
+    }
+   ]
+  },
+  {
+   "word": "propel",
+   "senses": [
+    {
+     "form": "propel",
+     "pos": "v",
+     "num": "",
+     "definition": "To push or drive forward.",
+     "example": "Two engines propelled the speedboat."
+    }
+   ]
+  },
+  {
+   "word": "stationary",
+   "senses": [
+    {
+     "form": "stationary",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Not moving.",
+     "example": "A stationary bicycle is used for exercise."
+    },
+    {
+     "form": "stationary",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Not changing.",
+     "example": "The price of admission to the ballpark has remained stationary for the past couple of years."
+    }
+   ]
+  },
+  {
+   "word": "superb",
+   "senses": [
+    {
+     "form": "superb",
+     "pos": "adj",
+     "num": "",
+     "definition": "Of the highest quality; grand; splendid.",
+     "example": "The view from the mountaintop was superb."
+    }
+   ]
+  },
+  {
+   "word": "swivel",
+   "senses": [
+    {
+     "form": "swivel",
+     "pos": "n",
+     "num": "",
+     "definition": "A fastening that allows any part joined to it to swing freely.",
+     "example": "This chair has a swivel that enables it to turn in a full circle."
+    },
+    {
+     "form": "swivel",
+     "pos": "v",
+     "num": "",
+     "definition": "To turn freely around a fixed point.",
+     "example": "Owls can swivel their heads to look behind them."
+    }
+   ]
+  }
+ ]
+}

@@ -113,6 +113,7 @@ When a worksheet image contains two or more distinct skill sections (e.g. Commas
 ### Export / Print Student Name
 
 - When an export has a student name line, take the exact name/identifier from the current child's profile, not from a previous lesson's reference HTML. Old `Tina #18` reference exports must not override the current `Tina #14` profile setting.
+- **Name placement:** print the name large (about 28–32px, bold, boxed) in the **upper right of the page, on the same row as the title** with a wide gap (about 50px or more) from the title text. Never place it as small text underneath the header. Use a flex row: `.top{display:flex;justify-content:space-between;align-items:flex-start;gap:56px}` with the name `flex:none;margin-left:auto`. Reference: `activities/word-study-matching/template.html` `printable()`.
 - Do not hardcode a child's name or identifier into a general framework component; keep that value child-specific, and never commit private child profile contents to GitHub.
 - **Source-matched date line:** Include a date line in an Export / Print view **only when the original worksheet includes one**. Do not automatically add a `Date:` line or populate today's date when the printed source has no date field. Preserve existing printed header fields rather than imposing a generic Name / Date header.
 

@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Word Study: Matching</title><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#e0f4ff;--bg2:#f0e8ff;--ink:#1a2a3a;--muted:#61768b;--blue:#1a6fa8;--line:#d9e8f3;--yellow:#fff3c4;--yellow-line:#e6c800;--green:#5dca7e}
+*{box-sizing:border-box}html{font-size:16px}body{margin:0;min-height:100vh;padding:16px 15px 70px;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font-family:Nunito,Arial,sans-serif;line-height:1.5}
+button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid #7950b6;outline-offset:2px}
+header{max-width:1050px;margin:0 auto 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+h1,h2,h3{font-family:'Fredoka One','Arial Rounded MT Bold',Arial,sans-serif;font-weight:400}h1{font-size:1.8rem;margin:2px 0 1px;line-height:1.2}h2{font-size:1.15rem;margin:0}.eyebrow{color:var(--blue);font-weight:900;letter-spacing:.05em;margin:0;font-size:.86rem}.back{background:white;border:2px solid #b9d6e9;border-radius:12px;color:var(--blue);padding:9px 14px;min-height:44px;text-decoration:none;font-weight:900;display:inline-flex;align-items:center}
+.main{max-width:1050px;margin:auto}.instructions{border:2px solid #b8d6f6;background:#e6f3ff;border-radius:13px;color:#174e77;font-weight:850;text-align:left;display:block;width:100%;padding:11px 14px;min-height:48px;margin-bottom:14px}.instructions:hover{background:#d5edff}
+.bank{background:rgba(255,255,255,.97);border:2px solid #cfe2ef;border-radius:16px;padding:10px 12px;margin:0 0 14px;box-shadow:0 7px 24px #283f5b20}.bank-title{font-weight:900;color:var(--blue);margin:0 0 9px}.word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.word-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-height:48px;border-radius:10px;border:2px solid var(--yellow-line);background:var(--yellow);font-weight:900;color:#604500;padding:6px 5px;line-height:1.1;font-size:1rem}.word-btn:hover{background:#ffe58e}
+.question{border:2px solid var(--line);background:#fff;border-radius:17px;padding:15px 16px;margin:0 0 13px;box-shadow:0 4px 14px #22365515}.question.good{border-color:#66c78a;background:#f8fff9}.question.review{border-color:#e09a7d}.card-top{display:flex;align-items:flex-start;gap:10px}.qnum{font-family:'Fredoka One',Arial,sans-serif;background:#e4f2fd;color:var(--blue);height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:1.15rem}.qbody{flex:1;min-width:0}.q-title{font-weight:850;font-size:1.08rem;line-height:1.52;margin:3px 0 10px;min-height:44px}.tools{display:flex;flex-direction:column;gap:7px}.play{border:0;background:var(--green);border-radius:50%;width:44px;height:44px;min-width:44px;color:#0d3a20;font-weight:900;font-size:1.15rem}.play:hover{background:#42b966}.tap{cursor:pointer}.tap:hover{background:#f0f8ff;border-radius:5px}
+.slot{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;min-width:min(100%,260px);max-width:100%;padding:8px 14px;border:2px solid #3b9ede;border-radius:11px;background:#e7f4ff;color:var(--blue);font-weight:900;font-size:1.08rem}.slot:hover{background:#d5ebff}.slot.filled{background:#fff3c4;border-color:#e6c800;color:#6a4e13}
+.status{font-weight:800;border-radius:10px;line-height:1.4;margin:10px 0 0;padding:9px 11px}.status.ok{background:#d0f5e0;color:#1d7a40}.status.needs{background:#ffeedd;color:#9b4c0e}.status.none{display:none}
+#pickerDlg{border:3px solid #bdd7e9;border-radius:18px;padding:15px;max-width:min(94vw,640px);width:100%;max-height:min(88vh,840px);overflow:auto;box-shadow:0 14px 60px #152d4970}dialog::backdrop{background:#20334bcc}.dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:11px;padding:2px 2px 8px}.close{min-width:85px;min-height:44px;background:#f5faff;border:2px solid #aacadc;border-radius:10px;font-weight:900;color:var(--blue)}.picker-clue{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:#f3f8fd;border-radius:12px;padding:9px 11px;margin:0 0 12px;font-weight:800}.picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picker-row{display:flex;gap:6px;align-items:stretch}.picker-say{flex:0 0 46px;min-height:52px;border:2px solid #b8d6ed;background:#e6f4ff;border-radius:11px;font-size:1.05rem}.picker-pick{flex:1;min-height:52px;border:2px solid #c7dff2;background:#f1f9ff;border-radius:11px;font-weight:900;color:#195f8e;padding:8px 6px;font-size:1.02rem}.picker-pick:hover{background:#dcedff}.picker-pick.chosen{background:#d0f5e0;border-color:#69bf86}.used-marker{display:block;font-size:.72rem;font-weight:800;color:#6b7f92}.picker-foot{margin-top:12px;display:flex;justify-content:center}.secondary{min-height:44px;background:#e6f4ff;border:2px solid #b8d6ed;border-radius:10px;color:var(--blue);font-weight:900;padding:7px 12px}
+.progress-box{border:2px solid var(--line);border-radius:15px;background:white;padding:13px 15px;margin:16px 0}.pips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pip{height:15px;min-width:15px;border-radius:50%;background:#dae1e9}.pip.answered{background:#8fc7ec}.pip.ok{background:#5dca7e}.pip.review{background:#d94f58}.progress-label{font-weight:900;color:var(--blue)}.check-panel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:11px}.check-button{border:2px solid #d9a800;min-height:46px;border-radius:11px;background:#ffe28a;color:#624b02;font-weight:900;padding:9px 20px}.check-complete{color:#177340;font-weight:900}.check-message{flex-basis:100%;text-align:center;font-weight:800;color:#81521e}.adult-panel{flex-basis:100%;text-align:center}.adult-panel input{min-height:44px;border:2px solid #93badd;border-radius:11px;padding:9px}.adult-note{font-size:.88rem;color:#60788a;margin-top:6px}.footer-buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:9px}.clear{background:#f7fafc;border:2px solid #b7cbd9;border-radius:11px;color:#44627b;min-height:44px;padding:8px 12px;font-weight:850}.print{background:#7c5cbf;border:2px solid #6b48af;border-radius:11px;color:white;min-height:44px;padding:8px 12px;font-weight:900}.speak-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:250;border:0;background:#e55b71;color:white;padding:12px 18px;min-height:44px;border-radius:14px;box-shadow:0 6px 30px #1234;font-weight:900}.speak-toast[hidden]{display:none}.sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:730px){.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:1.48rem}.question{padding:11px}}
+@media(max-width:420px){body{padding:10px 8px 60px}.card-top{gap:6px}.qnum{height:38px;min-width:38px}.picker-grid{grid-template-columns:1fr}}
+@media print{body{padding:0;background:#fff}.speak-toast,dialog,header,.instructions,.bank,.footer-buttons,.check-panel{display:none!important}.question{break-inside:avoid;box-shadow:none}}
+</style></head><body><header><div><p class="eyebrow" id="hdrBook"></p><h1 id="hdrTitle"></h1></div><a class="back" id="hdrBack" href="#"></a></header><main class="main" id="main"></main><dialog id="pickerDlg" aria-label="Choose a word"></dialog><button type="button" id="speakingToast" class="speak-toast" hidden>🔊 Reading aloud · tap to stop</button><div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div><script type="application/json" id="activityConfig">
+{
+ "meta": {
+  "lessonLabel": "11D",
+  "title": "Word Study: Prefixes",
+  "instructions": "The Greek prefix mono and the Latin prefix uni both mean “one.” Match each definition with the correct word chosen from the list. Tap the blank to choose the word.",
+  "printInstructions": "The Greek prefix mono- and the Latin prefix uni- both mean “one.” Match each definition with the correct word chosen from the list. Write each word in the space provided.",
+  "storageKey": "ww6_lesson_11d_word_study_matching_christina_2026_12_07_v1",
+  "backHref": "2026-12-07-wordly-wise-lesson-11-index.html",
+  "backLabel": "← All exercises",
+  "bookLabel": "WORDLY WISE 3000 · BOOK 6",
+  "wordListLabel": "Word List",
+  "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 11D",
+  "studentName": "Tina #14"
+ },
+ "bank": ["unilateral", "unicycle", "monotone", "monologue", "unique", "monolith", "uniform", "monorail"],
+ "items": [
+  {
+   "clue": "Attire in which any one person looks like all the rest",
+   "answer": "uniform",
+   "hint": "Uni- means “one.” The end of the word means “shape” or “look” — the same one for everybody."
+  },
+  {
+   "clue": "A train system with just one rail",
+   "answer": "monorail",
+   "hint": "Mono- means “one.” Join “one” with the part of the track the clue names."
+  },
+  {
+   "clue": "Being the only one of its kind",
+   "answer": "unique",
+   "hint": "Uni- means “one.” Which word describes how special something is, not what it is made of?"
+  },
+  {
+   "clue": "A cycle with just one wheel",
+   "answer": "unicycle",
+   "hint": "Uni- means “one.” The end of the word names the wheel, like in bicycle and tricycle."
+  },
+  {
+   "clue": "A dramatic speech given by one person",
+   "answer": "monologue",
+   "hint": "Mono- means “one.” The end of the word has to do with speech or talking."
+  },
+  {
+   "clue": "A sound that stays on one note",
+   "answer": "monotone",
+   "hint": "Mono- means “one.” The end of the word is about sound or pitch."
+  },
+  {
+   "clue": "Affecting only one of two or more sides",
+   "answer": "unilateral",
+   "hint": "Uni- means “one.” The end of the word means “side.”"
+  },
+  {
+   "clue": "A single large stone, standing alone",
+   "answer": "monolith",
+   "hint": "Mono- means “one.” The end of the word means “stone.”"
+  }
+ ]
+}
+</script><script>
+const CFG=JSON.parse(document.getElementById('activityConfig').textContent);
+const BANK=CFG.bank,ITEMS=CFG.items,KEY=CFG.meta.storageKey;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=esc;
+ITEMS.forEach((it,i)=>{if(!BANK.includes(it.answer))console.warn('Item '+(i+1)+': answer "'+it.answer+'" is missing from bank')});
+const initState=()=>({answers:ITEMS.map(()=>''),review:ITEMS.map(()=>null),attempts:0,grants:0});
+function load(){try{const old=JSON.parse(localStorage.getItem(KEY));if(!old||!Array.isArray(old.answers)||old.answers.length!==ITEMS.length)return initState();const x=initState();for(const k of ['answers','review','attempts','grants'])if(old[k]!==undefined)x[k]=old[k];if(!Array.isArray(x.review)||x.review.length!==ITEMS.length)x.review=ITEMS.map(()=>null);return x}catch(e){return initState()}}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function status(msg){$('liveStatus').textContent=msg}
+let spoken=null;
+function cancelSpeak(){if('speechSynthesis'in window)window.speechSynthesis.cancel();spoken=null;$('speakingToast').hidden=true}
+function speak(raw){const text=String(raw??'').trim();if(!text)return;cancelSpeak();if(!('speechSynthesis'in window)){status('Read-aloud is not available in this browser.');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.pitch=1.05;spoken=u;u.onend=()=>{if(spoken===u){spoken=null;$('speakingToast').hidden=true}};u.onerror=u.onend;$('speakingToast').hidden=false;window.speechSynthesis.speak(u)}
+const fullText=(it,w)=>it.clue+'.'+(w?' '+w+'.':'');
+const isCorrect=i=>String(state.answers[i]||'').toLowerCase()===String(ITEMS[i].answer||'').toLowerCase();
+const qComplete=i=>Boolean(String(state.answers[i]||'').trim());
+function markChanged(i){state.review[i]=null;save();refreshProgress();refreshCheck()}
+function answerHint(it){return it.hint||'Think about what the prefix means, then look at the rest of the word.'}
+function cardStatus(i){const r=state.review[i];if(!r)return '';return '<div id="status-'+i+'" class="status '+(r==='ok'?'ok':'needs')+'">'+(r==='ok'?'✅ Meaning matched.':'💡 Hint: '+esc(answerHint(ITEMS[i])))+'</div>'}
+const cardClass=i=>state.review[i]==='ok'?'good':state.review[i]==='review'?'review':'';
+function Card(it,i){const v=state.answers[i],full=fullText(it,v);return '<section class="question '+cardClass(i)+'" id="card-'+i+'"><div class="card-top"><span class="qnum">'+(i+1)+'</span><div class="qbody"><div class="q-title tap" role="button" tabindex="0" aria-label="Read definition" data-say="'+attr(full)+'">'+esc(it.clue)+'</div><button type="button" class="slot'+(v?' filled':'')+'" data-action="choose" data-i="'+i+'" aria-label="Question '+(i+1)+': '+(v?'chosen word '+attr(v)+', tap to change':'choose a word')+'"><span>'+(v?esc(v):'Choose a word')+'</span><span aria-hidden="true">▾</span></button>'+cardStatus(i)+'</div><div class="tools"><button type="button" class="play" data-say="'+attr(full)+'" aria-label="Read definition'+(v?' and chosen word':'')+'">▶</button></div></div></section>'}
+function renderFooter(){const total=ITEMS.length;return '<div class="progress-box"><div class="progress-label" id="progressText">0 of '+total+' answered</div><div class="pips" id="progressPips" aria-label="Question progress"></div><div class="check-panel" id="checkPanel"></div><div class="footer-buttons"><button class="clear" type="button" id="clearBtn" data-action="clear">🗑️ Clear all responses</button><button class="print" type="button" data-action="print">🖨️ Export / Print</button></div><div id="printNotice" role="status" class="adult-note"></div></div>'}
+function render(){$('main').innerHTML='<button type="button" class="instructions" data-say="'+attr(CFG.meta.instructions)+'">🔊 '+esc(CFG.meta.instructions)+'</button><section class="bank"><p class="bank-title">'+esc(CFG.meta.wordListLabel)+' · tap a word to hear it</p><div class="word-grid">'+BANK.map(w=>'<button type="button" class="word-btn" data-say="'+attr(w)+'">'+esc(w)+'</button>').join('')+'</div></section>'+ITEMS.map(Card).join('')+renderFooter();refreshProgress();refreshCheck()}
+function refreshProgress(){if(!$('progressPips'))return;const n=ITEMS.filter((_,i)=>qComplete(i)).length,tot=ITEMS.length;$('progressText').textContent=n+' of '+tot+' answered';$('progressPips').innerHTML=ITEMS.map((q,i)=>{const r=state.review[i],st=r==='ok'?'ok':r==='review'?'review':qComplete(i)?'answered':'';return '<span class="pip '+st+'" title="Question '+(i+1)+': '+(r==='ok'?'checked':r==='review'?'needs review':qComplete(i)?'answered':'unanswered')+'"></span>'}).join('')}
+function refreshCheck(){const panel=$('checkPanel');if(!panel)return;const allCorrect=state.review.every(x=>x==='ok'),remaining=3+state.grants-state.attempts;panel.innerHTML=allCorrect?'<span class="check-complete">✅ All answers checked!</span>':('<button class="check-button" type="button" data-action="check" '+(remaining<=0?'disabled':'')+'>📝 Check all answers</button><span class="adult-note">'+remaining+' check'+(remaining===1?'':'s')+' left</span><div class="check-message" id="checkMessage"></div>'+(remaining<=0?'<div class="adult-panel"><button class="secondary" type="button" data-action="unlock">🔒 Adult: unlock another check</button><div id="adultEntry" hidden><label for="adultCode">Adult code</label><input type="password" autocomplete="off" id="adultCode" inputmode="numeric"><button class="secondary" data-action="grant" type="button">Unlock one check</button></div></div>':''))}
+function checkAll(){const missing=ITEMS.map((q,i)=>!qComplete(i)?i+1:null).filter(Boolean);if(missing.length){const m=$('checkMessage');if(m)m.textContent='Finish question'+(missing.length>1?'s':'')+' '+missing.join(', ')+' before checking.';return}if(state.attempts>=3+state.grants){status('An adult can unlock another check.');return}state.attempts++;ITEMS.forEach((_,i)=>state.review[i]=isCorrect(i)?'ok':'review');save();render();const missed=state.review.filter(x=>x!=='ok').length;status(missed?'Checked. '+missed+' question'+(missed>1?'s':'')+' need another look.':'All meanings matched.')}
+let clearArmed=false,clearTimer=null;
+function clearTwice(){if(!clearArmed){clearArmed=true;const b=$('clearBtn');b.textContent='Tap again to clear every answer';b.style.borderColor='#d94f58';status('Tap Clear again to remove all answers.');if(clearTimer)clearTimeout(clearTimer);clearTimer=setTimeout(()=>{clearArmed=false;const c=$('clearBtn');if(c){c.textContent='🗑️ Clear all responses';c.style.borderColor=''}},4000);return}if(clearTimer)clearTimeout(clearTimer);clearTimer=null;cancelSpeak();clearArmed=false;state=initState();try{localStorage.removeItem(KEY)}catch(e){}render();status('All answers cleared.')}
+/* Answer picker: the only place a word is chosen. The word list at the top only speaks. */
+let activeIdx=null;
+function openPicker(i){activeIdx=i;cancelSpeak();const it=ITEMS[i],cur=state.answers[i];const usedElsewhere=w=>state.answers.some((a,j)=>j!==i&&a===w);
+$('pickerDlg').innerHTML='<div class="dialog-heading"><h2>Question '+(i+1)+'</h2><button type="button" class="close" data-action="closePicker">✕ Close</button></div><div class="picker-clue"><button type="button" class="play" data-say="'+attr(it.clue)+'" aria-label="Read definition">▶</button><div>'+esc(it.clue)+'</div></div><div class="picker-grid">'+BANK.map(w=>'<div class="picker-row"><button type="button" class="picker-say" data-say="'+attr(w)+'" aria-label="Hear '+attr(w)+'">🔊</button><button type="button" class="picker-pick'+(w===cur?' chosen':'')+'" data-action="pick" data-w="'+attr(w)+'">'+esc(w)+(w===cur?'<span class="used-marker">✓ chosen</span>':usedElsewhere(w)?'<span class="used-marker">used</span>':'')+'</button></div>').join('')+'</div>'+(cur?'<div class="picker-foot"><button type="button" class="secondary" data-action="pickNone">Clear this answer</button></div>':'');
+$('pickerDlg').showModal()}
+function applyAnswer(i,w){state.answers[i]=w;markChanged(i);$('pickerDlg').close();const card=$('card-'+i);card.outerHTML=Card(ITEMS[i],i);const slot=$('card-'+i).querySelector('[data-action="choose"]');if(slot)slot.focus({preventScroll:true});if(w)setTimeout(()=>speak(fullText(ITEMS[i],w)),300)}
+function printable(){const M=CFG.meta,h=esc;const name=M.studentName?'<div class="student-name" aria-label="Student name">'+h(M.studentName)+'</div>':'';
+const heading='<div class="top"><div class="titles"><h1>'+h(M.printTitle)+'</h1><h2>'+h(M.title)+'</h2></div>'+name+'</div><p class="directions">'+h(M.printInstructions||M.instructions)+'</p><p class="wordlist">'+BANK.map(w=>'<span>'+h(w)+'</span>').join('')+'</p>';
+const body=ITEMS.map((it,i)=>{const w=state.answers[i];return '<article><strong>'+(i+1)+'.</strong> '+h(it.clue)+' '+(w?'<b><u>'+h(w)+'</u></b>':'<span class="blank"></span>')+'</article>'}).join('');
+const source=h(M.bookLabel)+' · Student responses only; no answer key included.';
+return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+h(M.printTitle)+' · completed worksheet</title><style>body{font:15px/1.5 Arial,sans-serif;color:#111;max-width:850px;margin:25px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:56px;margin:0 0 18px}.titles{flex:1;min-width:0}.student-name{flex:none;margin-left:auto;font-size:30px;font-weight:700;line-height:1.1;padding:8px 18px;border:3px solid #111;border-radius:8px;white-space:nowrap}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0}.directions{margin:0 0 12px}.wordlist{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:700;margin:0 0 16px;padding:10px 14px;border:1px solid #bbb;border-radius:6px}article{break-inside:avoid;border-bottom:1px solid #ddd;padding:10px 0;font-size:16px}.blank{display:inline-block;width:220px;border-bottom:1.5px solid #333;margin-left:4px}.foot{margin-top:30px;color:#666;font-size:12px}button{padding:8px 15px;border:1px solid #888;border-radius:5px;margin-bottom:12px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">Print</button>'+heading+body+'<p class="foot">'+source+'</p></body></html>'}
+function exportPrint(){cancelSpeak();const blob=new Blob([printable()],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);const tab=window.open(url,'_blank');const notice=$('printNotice');if(!tab){const link=document.createElement('a');link.href=url;link.download='wordly-wise-lesson-'+CFG.meta.lessonLabel.toLowerCase()+'-word-study-completed.html';document.body.appendChild(link);link.click();link.remove();if(notice)notice.textContent='A printable HTML copy was saved. Open it and print.'}else if(notice)notice.textContent='Printable worksheet opened in a new tab. Use Print there.';setTimeout(()=>URL.revokeObjectURL(url),60000)}
+$('speakingToast').addEventListener('click',cancelSpeak);
+$('pickerDlg').addEventListener('click',e=>{if(e.target===$('pickerDlg'))$('pickerDlg').close()});
+$('pickerDlg').addEventListener('close',()=>{cancelSpeak();const i=activeIdx;activeIdx=null;if(i!==null){const s=$('card-'+i)&&$('card-'+i).querySelector('[data-action="choose"]');if(s)s.focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(btn){const act=btn.dataset.action,i=Number(btn.dataset.i);
+if(act==='choose'){openPicker(i);return}
+if(act==='closePicker'){$('pickerDlg').close();return}
+if(act==='pick'){if(activeIdx!==null){const i2=activeIdx;activeIdx=null;applyAnswer(i2,btn.dataset.w)}return}
+if(act==='pickNone'){if(activeIdx!==null){const i2=activeIdx;activeIdx=null;applyAnswer(i2,'')}return}
+if(act==='check'){checkAll();return}
+if(act==='unlock'){const el=$('adultEntry');if(el)el.hidden=false;return}
+if(act==='grant'){if($('adultCode')?.value==='17931793'){state.grants++;save();render();status('One additional check unlocked.')}else status('Code not accepted.');return}
+if(act==='clear'){clearTwice();return}
+if(act==='print'){exportPrint();return}}
+const voice=e.target.closest('[data-say]');if(voice){speak(voice.dataset.say)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(el.getAttribute('role')==='button'&&el.dataset.say&&!el.matches('button')){e.preventDefault();speak(el.dataset.say)}});
+$('hdrBook').textContent=CFG.meta.bookLabel;$('hdrTitle').textContent=CFG.meta.lessonLabel+' · '+CFG.meta.title;$('hdrBack').textContent=CFG.meta.backLabel;$('hdrBack').href=CFG.meta.backHref;document.title=CFG.meta.title;
+render();
+</script></body></html>

@@ -1,6 +1,6 @@
 ---
 name: worksheet-coach
-description: "Use when discussing accessibility approach for a worksheet before building, then automatically applying suggested framework/profile updates. Trigger phrases: discuss approach, accessibility plan, worksheet strategy, build this worksheet."
+description: "Use when discussing accessibility approach for a worksheet before building, then automatically applying suggested framework/profile updates. Trigger phrases: discuss approach, accessibility plan, worksheet strategy, build this worksheet, build accessible worksheets."
 tools: Read, Grep, Glob, Edit, Write
 ---
 
@@ -24,6 +24,7 @@ You are a lightweight worksheet accessibility planning and build agent for a sol
 ## Workflow
 1. Start in plan mode.
 2. Read relevant project context and user notes.
+   - For vocabulary exercises, also read the lesson's file under `resources/vocab/` and Grep it for any earlier-lesson words the exercise reuses (see `resources/README.md`).
 3. Propose a compact approach with:
    - worksheet or activity type guess
    - interaction patterns to apply
@@ -31,6 +32,7 @@ You are a lightweight worksheet accessibility planning and build agent for a sol
    - any important tradeoffs
 4. End with: Say BUILD NOW to generate.
 5. Only after explicit approval, generate the HTML directly in-context (do not delegate to cli.py or any runner):
+   - Vocabulary (Wordly Wise and similar): check `resources/vocab/` first. If the lesson's file exists, copy `words`/`formPairs` from it instead of re-reading the word list from the scan; if not, create `resources/vocab/{series}/lesson-NN.json` from the scan (shape in `resources/README.md`). For any word in a prompt, stem or answer option that is from an earlier lesson, Grep `resources/vocab/` for it and add it to `reviewWords[]` (never invent a definition). Writing under `resources/` is part of the build, not a framework update.
    - Determine output path: `worksheets/{child}/YYYY-MM-DD-{subject}.html`
    - Generate the complete, untruncated HTML file using all context accumulated during planning
    - Write it to the output path in a single `Write` operation — do not split across multiple writes

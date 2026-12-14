@@ -6,6 +6,8 @@ Reusable template for Wordly Wise "Just the Right Word" (section B) practice. Ea
 
 Copy `template.html` (never a previous instance) to `activities/just-the-right-word/{child}/YYYY-MM-DD-wordly-wise-lesson-{N}b-just-the-right-word.html` and edit **only** the JSON in the `<script type="application/json" id="activityConfig">` block:
 
+- Add the completed worksheet to the matching Wordly Wise lesson index file and publish the matching index copy. This is required for every new lesson activity.
+
 - `meta.lessonLabel`, `meta.title`, `meta.instructions` — header text
 - `meta.storageKey` — **must be unique per activity instance** (progress is saved under this key). Pattern: `ww{book}_lesson_{N}b_just_the_right_word_{child}_{YYYY_MM_DD}_v1`
 - `meta.backHref`, `meta.backLabel` — link back to the lesson index
