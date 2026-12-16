@@ -62,4 +62,4 @@ python runners/vocab.py sync <html...> [--dry-run]   # rewrite words/reviewWords
 
 ## Coverage
 
-Seeded from the existing worksheets: Lessons **4, 6, 7, 8, 9, 10, 11**. Lessons 2, 3 and 5 are not seeded (their worksheets store definitions in older layouts that can't be split into definition + example automatically); add them with `ingest` or by hand if a later exercise needs those words.
+Lessons **4, 6, 7, 8, 9, 10, 11** were seeded from existing worksheets. Lessons **1, 2, 3** were transcribed directly from the scans in `incoming/`. Lesson 5 is not seeded (its worksheet stores definitions in an older layout that can't be split into definition + example automatically); add it with `ingest` or by hand if a later exercise needs those words.

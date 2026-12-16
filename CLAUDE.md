@@ -75,7 +75,7 @@ When the model identifies a confirmed improvement (not a plan — something veri
 
 ### Publishing (`runners/publish.py`)
 
-One-way sync, not a build step for `worksheets/`/`tools/`/`activities/` themselves: copies `worksheets/{child}/*.html` (+ `archive/`) → `docs/worksheets/`, mirrors `tools/` → `docs/tools/` in full, and copies `activities/{type}/{child}/*.html` (+ `archive/`) → `docs/activities/{type}/` (flattened, no child subdir in the published path). Regenerates `docs/worksheets/index.html`, `docs/worksheets/archive/index.html`, and `docs/activities/index.html` from whatever's on disk. `docs/` is a generated artifact — don't hand-edit it, and don't add a child in `worksheets/` or `activities/` without expecting it to appear in `docs/` on next publish/commit.
+One-way sync, not a build step for `worksheets/`/`tools/`/`activities/` themselves: copies `worksheets/{child}/*.html` → `docs/worksheets/`, mirrors `tools/` → `docs/tools/` in full, and copies `activities/{type}/{child}/*.html` (+ `archive/`) → `docs/activities/{type}/` (flattened, no child subdir in the published path). Regenerates `docs/worksheets/index.html` and `docs/activities/index.html` from whatever's on disk. `docs/` is a generated artifact — don't hand-edit it, and don't add a child in `worksheets/` or `activities/` without expecting it to appear in `docs/` on next publish/commit.
 
 ### Chat-first workflow (VS Code agents)
 

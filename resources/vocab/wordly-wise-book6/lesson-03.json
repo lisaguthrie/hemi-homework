@@ -1,0 +1,317 @@
+{
+  "series": "wordly-wise-book6",
+  "lesson": 3,
+  "wordListLabel": "Word List 3",
+  "words": [
+    {
+      "word": "abundant",
+      "senses": [
+        {
+          "form": "abundant",
+          "pos": "adj",
+          "num": "",
+          "definition": "More than enough; plentiful.",
+          "example": "If good weather continues, farmers can expect an abundant harvest."
+        },
+        {
+          "form": "abundance",
+          "pos": "n",
+          "num": "",
+          "definition": "A great amount.",
+          "example": "The Great Lakes are considered a national treasure because of the abundance of fresh water they contain."
+        }
+      ]
+    },
+    {
+      "word": "arid",
+      "senses": [
+        {
+          "form": "arid",
+          "pos": "adj",
+          "num": "",
+          "definition": "Having little or no rainfall; very dry.",
+          "example": "Much of North Africa is arid land."
+        }
+      ]
+    },
+    {
+      "word": "distinct",
+      "senses": [
+        {
+          "form": "distinct",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Not the same; different or separate.",
+          "example": "Apples come in over two thousand distinct varieties."
+        },
+        {
+          "form": "distinct",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Unmistakable; definite.",
+          "example": "Chili peppers add a distinct flavor to this dish."
+        }
+      ]
+    },
+    {
+      "word": "graze",
+      "senses": [
+        {
+          "form": "graze",
+          "pos": "v",
+          "num": "1",
+          "definition": "To feed on growing grass.",
+          "example": "A small herd of cows grazed in the meadow."
+        },
+        {
+          "form": "graze",
+          "pos": "v",
+          "num": "2",
+          "definition": "To touch lightly in passing.",
+          "example": "The snowball grazed my cheek but didn't hurt me."
+        }
+      ]
+    },
+    {
+      "word": "hectic",
+      "senses": [
+        {
+          "form": "hectic",
+          "pos": "adj",
+          "num": "",
+          "definition": "Full of feverish activity, haste, or confusion.",
+          "example": "After a hectic week of sightseeing, the tourists were glad to go home and relax."
+        }
+      ]
+    },
+    {
+      "word": "horde",
+      "senses": [
+        {
+          "form": "horde",
+          "pos": "n",
+          "num": "",
+          "definition": "A large group or crowd, especially one on the move.",
+          "example": "Hordes of swimmers head for the pool in summer."
+        }
+      ]
+    },
+    {
+      "word": "humid",
+      "senses": [
+        {
+          "form": "humid",
+          "pos": "adj",
+          "num": "",
+          "definition": "Having a large amount of water or moisture in the air.",
+          "example": "Residents of Hong Kong escape the hot, humid weather by going inside where it is cool and dry."
+        },
+        {
+          "form": "humidity",
+          "pos": "n",
+          "num": "",
+          "definition": "The amount of moisture in the air.",
+          "example": "The humidity was so high that the slightest activity made us sweat."
+        }
+      ]
+    },
+    {
+      "word": "incredible",
+      "senses": [
+        {
+          "form": "incredible",
+          "pos": "adj",
+          "num": "",
+          "definition": "Hard or impossible to believe.",
+          "example": "It seems incredible that humans and stars are made of the same stuff."
+        }
+      ]
+    },
+    {
+      "word": "inhabit",
+      "senses": [
+        {
+          "form": "inhabit",
+          "pos": "v",
+          "num": "",
+          "definition": "To live in or on.",
+          "example": "Millions of bison once inhabited the great plains of America."
+        },
+        {
+          "form": "inhabitant",
+          "pos": "n",
+          "num": "",
+          "definition": "A person or animal that lives in a certain place.",
+          "example": "Many of the inhabitants of California were born somewhere else."
+        }
+      ]
+    },
+    {
+      "word": "peninsula",
+      "senses": [
+        {
+          "form": "peninsula",
+          "pos": "n",
+          "num": "",
+          "definition": "A piece of land, connected to a larger land mass, that juts out and is almost completely surrounded by water.",
+          "example": "Bays along the Baja peninsula provide shelter for several kinds of whales."
+        }
+      ]
+    },
+    {
+      "word": "rural",
+      "senses": [
+        {
+          "form": "rural",
+          "pos": "adj",
+          "num": "",
+          "definition": "Of or relating to the country and the people who live there.",
+          "example": "The villagers believe that a shopping mall has no place in a rural area."
+        }
+      ]
+    },
+    {
+      "word": "sanctuary",
+      "senses": [
+        {
+          "form": "sanctuary",
+          "pos": "n",
+          "num": "1",
+          "definition": "A place of safety or shelter.",
+          "example": "The neighboring country was a sanctuary to those who were being persecuted."
+        },
+        {
+          "form": "sanctuary",
+          "pos": "n",
+          "num": "2",
+          "definition": "Protection offered by such a place.",
+          "example": "The shelter offers sanctuary for stray animals."
+        }
+      ]
+    },
+    {
+      "word": "splendor",
+      "senses": [
+        {
+          "form": "splendor",
+          "pos": "n",
+          "num": "",
+          "definition": "Magnificence; brilliance of appearance.",
+          "example": "The splendor of the palace at Versailles took our breath away."
+        },
+        {
+          "form": "splendid",
+          "pos": "adj",
+          "num": "",
+          "definition": "Very impressive; magnificent.",
+          "example": "The exhibition of American sculpture includes several splendid Brazilian statues."
+        }
+      ]
+    },
+    {
+      "word": "squalor",
+      "senses": [
+        {
+          "form": "squalor",
+          "pos": "n",
+          "num": "",
+          "definition": "Filth; misery.",
+          "example": "People lived in squalor after their homes were destroyed by the hurricane."
+        },
+        {
+          "form": "squalid",
+          "pos": "adj",
+          "num": "",
+          "definition": "Dirty and unfit for living, especially as a result of neglect.",
+          "example": "When their father climbed into the tree house, he was shocked at the squalid conditions and told them to clean it up before continuing to play."
+        }
+      ]
+    },
+    {
+      "word": "terrain",
+      "senses": [
+        {
+          "form": "terrain",
+          "pos": "n",
+          "num": "1",
+          "definition": "An area of land; a region.",
+          "example": "After hiking for several days, we knew the terrain quite well."
+        },
+        {
+          "form": "terrain",
+          "pos": "n",
+          "num": "2",
+          "definition": "The surface features of a region.",
+          "example": "The mountainous terrain of western Colorado attracts skiers from all parts of the country."
+        }
+      ]
+    }
+  ],
+  "formPairs": {
+    "abundant": [
+      "abundant",
+      "abundantly",
+      "abundance"
+    ],
+    "arid": [
+      "arid"
+    ],
+    "distinct": [
+      "distinct",
+      "distinctly"
+    ],
+    "graze": [
+      "graze",
+      "grazes",
+      "grazed",
+      "grazing"
+    ],
+    "hectic": [
+      "hectic"
+    ],
+    "horde": [
+      "horde",
+      "hordes"
+    ],
+    "humid": [
+      "humid",
+      "humidity"
+    ],
+    "incredible": [
+      "incredible",
+      "incredibly"
+    ],
+    "inhabit": [
+      "inhabit",
+      "inhabits",
+      "inhabited",
+      "inhabiting",
+      "inhabitant",
+      "inhabitants"
+    ],
+    "peninsula": [
+      "peninsula",
+      "peninsulas"
+    ],
+    "rural": [
+      "rural"
+    ],
+    "sanctuary": [
+      "sanctuary",
+      "sanctuaries"
+    ],
+    "splendor": [
+      "splendor",
+      "splendid",
+      "splendidly"
+    ],
+    "squalor": [
+      "squalor",
+      "squalid"
+    ],
+    "terrain": [
+      "terrain",
+      "terrains"
+    ]
+  }
+}

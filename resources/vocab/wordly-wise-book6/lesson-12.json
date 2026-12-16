@@ -1,0 +1,337 @@
+{
+ "series": "wordly-wise-book6",
+ "lesson": 12,
+ "wordListLabel": "Word List 12",
+ "words": [
+  {
+   "word": "abandon",
+   "senses": [
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "1",
+     "definition": "To give up by leaving in a time of danger.",
+     "example": "The captain gave the order to abandon the ship when it began to sink."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "2",
+     "definition": "To lose or give up completely.",
+     "example": "The trapped miners refused to abandon hope of rescue."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "3",
+     "definition": "To withdraw help or support from one in need.",
+     "example": "The city had to abandon its plan for low-income housing because the budget for it was not approved."
+    }
+   ]
+  },
+  {
+   "word": "adversary",
+   "senses": [
+    {
+     "form": "adversary",
+     "pos": "n",
+     "num": "",
+     "definition": "An enemy or opponent.",
+     "example": "France and Germany were adversaries in two world wars but now enjoy friendly relations."
+    }
+   ]
+  },
+  {
+   "word": "baffle",
+   "senses": [
+    {
+     "form": "baffle",
+     "pos": "v",
+     "num": "",
+     "definition": "To confuse; to prevent from understanding.",
+     "example": "Alice was baffled by their inappropriate behavior and didn't know how to respond."
+    }
+   ]
+  },
+  {
+   "word": "blunder",
+   "senses": [
+    {
+     "form": "blunder",
+     "pos": "n",
+     "num": "",
+     "definition": "A stupid or careless mistake.",
+     "example": "The mayor's rude comment was a major blunder that cost him the election."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "1",
+     "definition": "To make such a mistake.",
+     "example": "The chess champion blundered when she failed to protect her knight from her opponent's bishop."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "2",
+     "definition": "To move in a clumsy or careless way.",
+     "example": "The Sheriff of Nottingham blundered into the trap Robin Hood had set for him."
+    }
+   ]
+  },
+  {
+   "word": "colossal",
+   "senses": [
+    {
+     "form": "colossal",
+     "pos": "adj",
+     "num": "",
+     "definition": "Very big; enormous.",
+     "example": "The colossal size of the Great Wall is what impressed the tourists most."
+    }
+   ]
+  },
+  {
+   "word": "detect",
+   "senses": [
+    {
+     "form": "detect",
+     "pos": "v",
+     "num": "",
+     "definition": "To discover something not easily noticed.",
+     "example": "The witness did not detect anything unusual that day."
+    }
+   ]
+  },
+  {
+   "word": "haul",
+   "senses": [
+    {
+     "form": "haul",
+     "pos": "v",
+     "num": "",
+     "definition": "To pull or carry with effort.",
+     "example": "We haul the boat out of the water every winter."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "1",
+     "definition": "The amount caught or taken at one time.",
+     "example": "The crew was delighted with the large haul of fish today."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "2",
+     "definition": "The distance traveled or to be traveled.",
+     "example": "It's a long haul into town."
+    }
+   ]
+  },
+  {
+   "word": "overpower",
+   "senses": [
+    {
+     "form": "overpower",
+     "pos": "v",
+     "num": "",
+     "definition": "To get the better of; to defeat.",
+     "example": "The spider overpowered the insect caught in its web."
+    }
+   ]
+  },
+  {
+   "word": "rejoice",
+   "senses": [
+    {
+     "form": "rejoice",
+     "pos": "v",
+     "num": "",
+     "definition": "To be very happy.",
+     "example": "Family members rejoiced when they heard that members of the Mount Everest expedition had returned safely."
+    }
+   ]
+  },
+  {
+   "word": "scoff",
+   "senses": [
+    {
+     "form": "scoff",
+     "pos": "v",
+     "num": "",
+     "definition": "To mock; to ridicule.",
+     "example": "People once scoffed at the idea of space travel."
+    }
+   ]
+  },
+  {
+   "word": "sentinel",
+   "senses": [
+    {
+     "form": "sentinel",
+     "pos": "n",
+     "num": "",
+     "definition": "One who keeps watch or guards a point of entry.",
+     "example": "Sentinels were posted to warn of the enemy's approach."
+    }
+   ]
+  },
+  {
+   "word": "siege",
+   "senses": [
+    {
+     "form": "siege",
+     "pos": "n",
+     "num": "",
+     "definition": "The surrounding of a place in order to force it to surrender.",
+     "example": "The siege of Leningrad by the German army lasted from 1941 to 1944."
+    }
+   ]
+  },
+  {
+   "word": "sinister",
+   "senses": [
+    {
+     "form": "sinister",
+     "pos": "adj",
+     "num": "",
+     "definition": "Suggesting or leading to evil or harm.",
+     "example": "The villain's sinister words, \"I'll be back!\" sent shivers down our spines."
+    }
+   ]
+  },
+  {
+   "word": "victor",
+   "senses": [
+    {
+     "form": "victor",
+     "pos": "n",
+     "num": "",
+     "definition": "The winner in a contest or struggle.",
+     "example": "The victors of the semifinal competition will meet in the finals tomorrow."
+    },
+    {
+     "form": "victorious",
+     "pos": "adj",
+     "num": "",
+     "definition": "Successful in a contest or battle.",
+     "example": "The victorious debate team was honored at a ceremony attended by the mayor."
+    }
+   ]
+  },
+  {
+   "word": "woe",
+   "senses": [
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "1",
+     "definition": "Deep distress or misery.",
+     "example": "The students' woe was evident as they were led off to the principal's office."
+    },
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "2",
+     "definition": "Trouble; misfortune.",
+     "example": "The country's woes cannot be cured overnight."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Full of woe; unhappy.",
+     "example": "Those fleeing the country told a woeful tale of persecution by its rulers."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Very bad; wretched.",
+     "example": "The pilot made a woeful error in judgment by trying to land in dense fog."
+    }
+   ]
+  }
+ ],
+ "formPairs": {
+  "abandon": [
+   "abandon",
+   "abandoned",
+   "abandons",
+   "abandoning"
+  ],
+  "adversary": [
+   "adversary",
+   "adversaries",
+   "adversarial"
+  ],
+  "baffle": [
+   "baffle",
+   "baffled",
+   "baffles",
+   "baffling"
+  ],
+  "blunder": [
+   "blunder",
+   "blundered",
+   "blunders",
+   "blundering"
+  ],
+  "colossal": [
+   "colossal",
+   "colossally"
+  ],
+  "detect": [
+   "detect",
+   "detected",
+   "detects",
+   "detecting"
+  ],
+  "haul": [
+   "haul",
+   "hauled",
+   "hauls",
+   "hauling"
+  ],
+  "overpower": [
+   "overpower",
+   "overpowered",
+   "overpowers",
+   "overpowering"
+  ],
+  "rejoice": [
+   "rejoice",
+   "rejoiced",
+   "rejoices",
+   "rejoicing"
+  ],
+  "scoff": [
+   "scoff",
+   "scoffed",
+   "scoffs",
+   "scoffing"
+  ],
+  "sentinel": [
+   "sentinel",
+   "sentinels"
+  ],
+  "siege": [
+   "siege",
+   "sieges"
+  ],
+  "sinister": [
+   "sinister"
+  ],
+  "victor": [
+   "victor",
+   "victors",
+   "victorious"
+  ],
+  "woe": [
+   "woe",
+   "woes",
+   "woeful"
+  ]
+ }
+}

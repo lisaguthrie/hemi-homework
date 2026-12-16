@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Determining Meanings</title><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg-start:#e0f4ff;--bg-end:#f0e8ff;--card-bg:#fff;--text:#1a2a3a;--muted:#526b80;--blue:#1a6fa8;--border:#d9e8f3;--gold:#fff3c4;--gold-border:#e6c800;--green:#5dca7e;--hint:#ffeedd}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Making Connections</title><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg-start:#e0f4ff;--bg-end:#f0e8ff;--card-bg:#fff;--text:#1a2a3a;--muted:#526b80;--blue:#1a6fa8;--border:#d9e8f3;--gold:#fff3c4;--gold-border:#e6c800;--green:#5dca7e;--hint:#ffeedd}
 *{box-sizing:border-box}html{font-size:16px}body{font-family:'Nunito',Arial,sans-serif;color:var(--text);margin:0;min-height:100vh;padding:17px 15px 60px;background:linear-gradient(160deg,var(--bg-start),var(--bg-end));line-height:1.45}
 button,textarea,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;min-width:44px}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,[role=button]:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8051b0;outline-offset:3px}
 h1,h2,h3{font-family:'Fredoka One','Arial Rounded MT Bold',Arial,sans-serif;font-weight:400}h1{font-size:1.9rem;line-height:1.18;margin:4px 0 3px}h2{font-size:1.2rem}p{margin-top:.35rem}
@@ -22,127 +22,563 @@ h1,h2,h3{font-family:'Fredoka One','Arial Rounded MT Bold',Arial,sans-serif;font
 @media(max-width:420px){body{padding:12px 9px 50px}.question-card{padding:12px}.binary-btn{padding:6px}.word-bank{gap:5px}}
 dialog.definition-dialog{width:min(680px,calc(100% - 26px));max-height:90vh;overflow:auto;border:2px solid #86bde0;border-radius:19px;padding:20px;background:white;box-shadow:0 10px 50px #112e4a55}dialog::backdrop{background:#15283988}.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-header h2{margin:0;font-size:1.6rem}.modal-close{border:2px solid #b7c9d6;background:#fff;border-radius:10px;font-weight:900;padding:4px 10px}.def-card{border:2px solid var(--border);border-radius:13px;margin:10px 0;padding:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;background:#fbfdff}.def-word{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#173e58;font-weight:900;font-size:1.05rem;margin-bottom:9px}.def-part{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;margin:8px 0}.def-part[role=button]{min-height:44px;padding:4px 6px;border-radius:8px;cursor:pointer}.def-part[role=button]:hover,.def-part[role=button]:focus-visible{background:rgba(124,92,191,.10);outline:none}.def-label{background:#e8f4ff;color:#1a6fa8;font-weight:900;border-radius:8px;padding:4px 5px;text-align:center;font-size:.83rem}.def-example .def-label{color:#376944;background:#e9f8ee}.def-example .def-copy{color:#405464;font-style:italic}.def-copy{font-weight:750;padding:3px 0}
 .speaking-toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:65;border:0;border-radius:999px;padding:9px 19px;background:#123f60;color:#fff;font-weight:900;box-shadow:0 6px 20px #15283955;cursor:pointer}
-#printSheet{display:none}@media print{ @page{size:letter;margin:.65in}html,body{background:#fff!important;margin:0;padding:0;color:#111;font-family:Arial,sans-serif;font-size:10.5pt}#app,.definition-dialog,.speaking-toast{display:none!important}#printSheet{display:block!important}#printSheet h1{font:bold 18pt Arial,sans-serif;margin:0 0 10px}#printSheet h2{font:bold 13pt Arial,sans-serif;margin:14px 0 5px}#printSheet .print-q{page-break-inside:avoid;margin:0 0 12px;line-height:1.43}#printSheet .print-option{margin-left:20px;padding:2px 0}#printSheet .printed-answer{white-space:pre-wrap;border-bottom:1px solid #aaa;min-height:36px;padding:4px 1px 3px;margin:4px 0}#printSheet .print-para{margin:8px 0;line-height:1.5}#printSheet .print-meta{font-size:9pt;margin-bottom:10px}#printSheet .print-strong strong{font-weight:900}#printSheet u{text-underline-offset:2px}}
+#printSheet{display:none}@media print{ @page{size:letter;margin:.65in}html,body{background:#fff!important;margin:0;padding:0;color:#111;font-family:Arial,sans-serif;font-size:10.5pt}#app,.definition-dialog,.speaking-toast{display:none!important}#printSheet{display:block!important}#printSheet h1{font:bold 18pt Arial,sans-serif;margin:0 0 10px}#printSheet h2{font:bold 13pt Arial,sans-serif;margin:14px 0 5px}#printSheet .print-q{page-break-inside:avoid;margin:0 0 12px;line-height:1.43}#printSheet .print-option{margin-left:20px;padding:2px 0}#printSheet .printed-answer{white-space:pre-wrap;border-bottom:1px solid #aaa;min-height:36px;padding:4px 1px 3px;margin:4px 0}#printSheet .print-para{margin:8px 0;line-height:1.5}#printSheet .print-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5in;margin:0 0 12px}#printSheet .print-titles{flex:1;min-width:0}#printSheet .print-titles h1{margin-bottom:4px}#printSheet .print-meta{font-size:9pt;margin-bottom:0}#printSheet .student-name{flex:none;margin-left:auto;font:bold 22pt/1.1 Arial,sans-serif;padding:6px 14px;border:2.5pt solid #111;border-radius:6pt;white-space:nowrap}#printSheet .print-strong strong{font-weight:900}#printSheet u{text-underline-offset:2px}}
 
 .screen-reader-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style></head><body><main id="app"></main><dialog id="definitionDialog" class="definition-dialog" aria-label="Word definition"></dialog><button class="speaking-toast hidden" id="speakingToast" type="button" aria-label="Stop reading aloud">🔊 Reading aloud · tap to stop</button><div id="printSheet" aria-hidden="true"></div><div id="liveStatus" class="screen-reader-only" role="status" aria-live="polite"></div><script type="application/json" id="activityConfig">
 {
  "meta": {
-  "lessonLabel": "10C",
-  "title": "Determining Meanings",
-  "instructions": "Circle the letter next to each answer choice that correctly completes the sentence. There may be more than one correct answer.",
-  "storageKey": "ww6_lesson_10c_determining_meanings_christina_2026_11_30_v1",
-  "backHref": "2026-11-30-wordly-wise-lesson-10-index.html",
-  "backLabel": "← Lesson 10",
-  "bookLabel": "Wordly Wise 3000 · Book 6",
-  "wordListLabel": "Word List 10",
-  "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 10C",
+  "lessonLabel": "12B",
+  "title": "Making Connections",
+  "instructions": "Circle the letter next to each correct answer. There may be more than one correct answer.",
+  "storageKey": "ww6_lesson_12b_making_connections_christina_2026_12_14_v1",
+  "backHref": "2026-12-14-wordly-wise-lesson-12-index.html",
+  "backLabel": "← All exercises",
+  "bookLabel": "WORDLY WISE 3000 · BOOK 6",
+  "wordListLabel": "Word List 12",
+  "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 12B",
   "studentName": "Tina #14"
  },
  "words": [
-  { "word": "anticipate", "senses": [
-   { "form": "anticipate", "pos": "v", "num": "1", "definition": "To look forward to; to expect.", "example": "We anticipated having a good time at the party." },
-   { "form": "anticipate", "pos": "v", "num": "2", "definition": "To be aware of and to provide for beforehand.", "example": "The teacher anticipated their questions by explaining the assignment thoroughly." }
-  ] },
-  { "word": "bankrupt", "senses": [
-   { "form": "bankrupt", "pos": "adj", "num": "1", "definition": "Unable to pay one’s debts and freed by law from doing so.", "example": "The store owner was bankrupt after the business failed." },
-   { "form": "bankrupt", "pos": "adj", "num": "2", "definition": "Left without any worth or value.", "example": "Kylie was bankrupt of ideas for the project." },
-   { "form": "bankrupt", "pos": "v", "num": "", "definition": "To leave without worth or value.", "example": "His extravagances bankrupted him." }
-  ] },
-  { "word": "brief", "senses": [
-   { "form": "brief", "pos": "adj", "num": "", "definition": "Short; not long-lasting.", "example": "The guests had time for just a brief visit, so they did not linger when it was time to leave." },
-   { "form": "brief", "pos": "v", "num": "", "definition": "To give a short explanation or set of instructions to.", "example": "An assistant briefed the mayor before the debate." },
-   { "form": "brief", "pos": "n", "num": "", "definition": "A statement giving the main points in a case, for use in a court of law.", "example": "The attorney glanced at her brief before addressing the judge." }
-  ] },
-  { "word": "brisk", "senses": [
-   { "form": "brisk", "pos": "adj", "num": "1", "definition": "Quick; active.", "example": "The runners kept up a brisk pace at the start of the race." },
-   { "form": "brisk", "pos": "adj", "num": "2", "definition": "Stimulating; refreshing.", "example": "The brisk wind blowing off the ocean felt good." }
-  ] },
-  { "word": "budget", "senses": [
-   { "form": "budget", "pos": "n", "num": "", "definition": "A plan for spending money during a certain period.", "example": "The extravagant dinner caused the family to overspend their weekly food budget." },
-   { "form": "budget", "pos": "v", "num": "", "definition": "To plan the use of carefully.", "example": "A part-time job may affect your schoolwork unless you budget your time." }
-  ] },
-  { "word": "compete", "senses": [
-   { "form": "compete", "pos": "v", "num": "", "definition": "To try to win against others.", "example": "Five students competed for first prize." },
-   { "form": "competition", "pos": "n", "num": "1", "definition": "The act of trying to win against others.", "example": "Competition to get into a good college can be fierce." },
-   { "form": "competition", "pos": "n", "num": "2", "definition": "A contest.", "example": "The team entered the competition even though it had little chance of winning." },
-   { "form": "competitor", "pos": "n", "num": "", "definition": "One who competes against others.", "example": "Six competitors entered the race." }
-  ] },
-  { "word": "complicate", "senses": [
-   { "form": "complicate", "pos": "v", "num": "", "definition": "To make difficult.", "example": "An extra guest may complicate the seating arrangements." },
-   { "form": "complicated", "pos": "adj", "num": "", "definition": "Not easy or simple; having many different parts.", "example": "The instructions are so complicated that no one could figure them out." }
-  ] },
-  { "word": "effect", "senses": [
-   { "form": "effect", "pos": "v", "num": "", "definition": "To make happen.", "example": "The new principal will effect many changes." },
-   { "form": "effect", "pos": "n", "num": "", "definition": "A result.", "example": "The medicine I took for my headache had no effect." },
-   { "form": "effective", "pos": "adj", "num": "1", "definition": "Bringing about the desired result.", "example": "Gargling with salt water is an effective treatment for a minor sore throat." },
-   { "form": "effective", "pos": "adj", "num": "2", "definition": "In operation; active.", "example": "A new dress code was effective the day school opened." },
-   { "form": "effective", "pos": "adj", "num": "3", "definition": "Making a strong and favorable impression.", "example": "People are likely to remember what an effective speaker says." }
-  ] },
-  { "word": "err", "senses": [
-   { "form": "err", "pos": "v", "num": "", "definition": "To be wrong or to do wrong.", "example": "I erred when I accused you of lying." },
-   { "form": "error", "pos": "n", "num": "", "definition": "A mistake.", "example": "Errors in punctuation are easily corrected." },
-   { "form": "erroneous", "pos": "adj", "num": "", "definition": "Mistaken; wrong.", "example": "The facts are correct, but the conclusion is erroneous." }
-  ] },
-  { "word": "factor", "senses": [
-   { "form": "factor", "pos": "n", "num": "", "definition": "Something that contributes to a result.", "example": "Paying attention and studying diligently are two factors in getting good grades." }
-  ] },
-  { "word": "fad", "senses": [
-   { "form": "fad", "pos": "n", "num": "", "definition": "Something that is very popular for a short time, then forgotten.", "example": "Ankle bracelets were the fad one summer." }
-  ] },
-  { "word": "gripe", "senses": [
-   { "form": "gripe", "pos": "v", "num": "1", "definition": "To complain.", "example": "The children always gripe about having to get up early." },
-   { "form": "gripe", "pos": "v", "num": "2", "definition": "To annoy or irritate.", "example": "Crowded streets gripe the traveling public." },
-   { "form": "gripe", "pos": "n", "num": "", "definition": "A complaint.", "example": "Too much homework and too few lunch choices were two of the students’ gripes." }
-  ] },
-  { "word": "knack", "senses": [
-   { "form": "knack", "pos": "n", "num": "", "definition": "A special talent or skill; ability to do something easily.", "example": "My mother has a knack for making friends wherever she goes." }
-  ] },
-  { "word": "leisure", "senses": [
-   { "form": "leisure", "pos": "n", "num": "", "definition": "Free time not taken up with work.", "example": "My father’s sixty-hour work week allows little time for leisure." },
-   { "form": "leisurely", "pos": "adj", "num": "", "definition": "Slow; relaxed.", "example": "The friends strolled at a leisurely pace through the park." }
-  ] },
-  { "word": "unique", "senses": [
-   { "form": "unique", "pos": "adj", "num": "", "definition": "The only one of its kind.", "example": "The platypus, a mammal that lays eggs, is unique among animals." }
-  ] }
+  {
+   "word": "abandon",
+   "senses": [
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "1",
+     "definition": "To give up by leaving in a time of danger.",
+     "example": "The captain gave the order to abandon the ship when it began to sink."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "2",
+     "definition": "To lose or give up completely.",
+     "example": "The trapped miners refused to abandon hope of rescue."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "3",
+     "definition": "To withdraw help or support from one in need.",
+     "example": "The city had to abandon its plan for low-income housing because the budget for it was not approved."
+    }
+   ]
+  },
+  {
+   "word": "adversary",
+   "senses": [
+    {
+     "form": "adversary",
+     "pos": "n",
+     "num": "",
+     "definition": "An enemy or opponent.",
+     "example": "France and Germany were adversaries in two world wars but now enjoy friendly relations."
+    }
+   ]
+  },
+  {
+   "word": "baffle",
+   "senses": [
+    {
+     "form": "baffle",
+     "pos": "v",
+     "num": "",
+     "definition": "To confuse; to prevent from understanding.",
+     "example": "Alice was baffled by their inappropriate behavior and didn't know how to respond."
+    }
+   ]
+  },
+  {
+   "word": "blunder",
+   "senses": [
+    {
+     "form": "blunder",
+     "pos": "n",
+     "num": "",
+     "definition": "A stupid or careless mistake.",
+     "example": "The mayor's rude comment was a major blunder that cost him the election."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "1",
+     "definition": "To make such a mistake.",
+     "example": "The chess champion blundered when she failed to protect her knight from her opponent's bishop."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "2",
+     "definition": "To move in a clumsy or careless way.",
+     "example": "The Sheriff of Nottingham blundered into the trap Robin Hood had set for him."
+    }
+   ]
+  },
+  {
+   "word": "colossal",
+   "senses": [
+    {
+     "form": "colossal",
+     "pos": "adj",
+     "num": "",
+     "definition": "Very big; enormous.",
+     "example": "The colossal size of the Great Wall is what impressed the tourists most."
+    }
+   ]
+  },
+  {
+   "word": "detect",
+   "senses": [
+    {
+     "form": "detect",
+     "pos": "v",
+     "num": "",
+     "definition": "To discover something not easily noticed.",
+     "example": "The witness did not detect anything unusual that day."
+    }
+   ]
+  },
+  {
+   "word": "haul",
+   "senses": [
+    {
+     "form": "haul",
+     "pos": "v",
+     "num": "",
+     "definition": "To pull or carry with effort.",
+     "example": "We haul the boat out of the water every winter."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "1",
+     "definition": "The amount caught or taken at one time.",
+     "example": "The crew was delighted with the large haul of fish today."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "2",
+     "definition": "The distance traveled or to be traveled.",
+     "example": "It's a long haul into town."
+    }
+   ]
+  },
+  {
+   "word": "overpower",
+   "senses": [
+    {
+     "form": "overpower",
+     "pos": "v",
+     "num": "",
+     "definition": "To get the better of; to defeat.",
+     "example": "The spider overpowered the insect caught in its web."
+    }
+   ]
+  },
+  {
+   "word": "rejoice",
+   "senses": [
+    {
+     "form": "rejoice",
+     "pos": "v",
+     "num": "",
+     "definition": "To be very happy.",
+     "example": "Family members rejoiced when they heard that members of the Mount Everest expedition had returned safely."
+    }
+   ]
+  },
+  {
+   "word": "scoff",
+   "senses": [
+    {
+     "form": "scoff",
+     "pos": "v",
+     "num": "",
+     "definition": "To mock; to ridicule.",
+     "example": "People once scoffed at the idea of space travel."
+    }
+   ]
+  },
+  {
+   "word": "sentinel",
+   "senses": [
+    {
+     "form": "sentinel",
+     "pos": "n",
+     "num": "",
+     "definition": "One who keeps watch or guards a point of entry.",
+     "example": "Sentinels were posted to warn of the enemy's approach."
+    }
+   ]
+  },
+  {
+   "word": "siege",
+   "senses": [
+    {
+     "form": "siege",
+     "pos": "n",
+     "num": "",
+     "definition": "The surrounding of a place in order to force it to surrender.",
+     "example": "The siege of Leningrad by the German army lasted from 1941 to 1944."
+    }
+   ]
+  },
+  {
+   "word": "sinister",
+   "senses": [
+    {
+     "form": "sinister",
+     "pos": "adj",
+     "num": "",
+     "definition": "Suggesting or leading to evil or harm.",
+     "example": "The villain's sinister words, \"I'll be back!\" sent shivers down our spines."
+    }
+   ]
+  },
+  {
+   "word": "victor",
+   "senses": [
+    {
+     "form": "victor",
+     "pos": "n",
+     "num": "",
+     "definition": "The winner in a contest or struggle.",
+     "example": "The victors of the semifinal competition will meet in the finals tomorrow."
+    },
+    {
+     "form": "victorious",
+     "pos": "adj",
+     "num": "",
+     "definition": "Successful in a contest or battle.",
+     "example": "The victorious debate team was honored at a ceremony attended by the mayor."
+    }
+   ]
+  },
+  {
+   "word": "woe",
+   "senses": [
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "1",
+     "definition": "Deep distress or misery.",
+     "example": "The students' woe was evident as they were led off to the principal's office."
+    },
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "2",
+     "definition": "Trouble; misfortune.",
+     "example": "The country's woes cannot be cured overnight."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Full of woe; unhappy.",
+     "example": "Those fleeing the country told a woeful tale of persecution by its rulers."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Very bad; wretched.",
+     "example": "The pilot made a woeful error in judgment by trying to land in dense fog."
+    }
+   ]
+  }
+ ],
+ "reviewWords": [
+  {
+   "word": "err",
+   "senses": [
+    {
+     "form": "err",
+     "pos": "v",
+     "num": "",
+     "definition": "To be wrong or to do wrong.",
+     "example": "I erred when I accused you of lying."
+    },
+    {
+     "form": "error",
+     "pos": "n",
+     "num": "",
+     "definition": "A mistake.",
+     "example": "Errors in punctuation are easily corrected."
+    },
+    {
+     "form": "erroneous",
+     "pos": "adj",
+     "num": "",
+     "definition": "Mistaken; wrong.",
+     "example": "The facts are correct, but the conclusion is erroneous."
+    }
+   ],
+   "review": true,
+   "fromLesson": 10,
+   "forms": [
+    "err",
+    "error",
+    "erroneous",
+    "errs",
+    "erred",
+    "erring",
+    "errors"
+   ]
+  },
+  {
+   "word": "complicate",
+   "senses": [
+    {
+     "form": "complicate",
+     "pos": "v",
+     "num": "",
+     "definition": "To make difficult.",
+     "example": "An extra guest may complicate the seating arrangements."
+    },
+    {
+     "form": "complicated",
+     "pos": "adj",
+     "num": "",
+     "definition": "Not easy or simple; having many different parts.",
+     "example": "The instructions are so complicated that no one could figure them out."
+    }
+   ],
+   "review": true,
+   "fromLesson": 10,
+   "forms": [
+    "complicate",
+    "complicated",
+    "complicates",
+    "complicating",
+    "complication"
+   ]
+  },
+  {
+   "word": "skirmish",
+   "senses": [
+    {
+     "form": "skirmish",
+     "pos": "n",
+     "definition": "A minor fight or battle.",
+     "example": "The skirmish ended before the larger battle began.",
+     "num": ""
+    }
+   ],
+   "review": true,
+   "fromLesson": 8,
+   "forms": [
+    "skirmish",
+    "skirmishes",
+    "skirmished"
+   ]
+  }
  ],
  "formPairs": {
-  "anticipate": ["anticipate", "anticipates", "anticipated", "anticipating"],
-  "bankrupt": ["bankrupt", "bankrupts", "bankrupted", "bankrupting", "bankruptcy"],
-  "brief": ["brief", "briefs", "briefed", "briefing", "briefly"],
-  "brisk": ["brisk", "briskly"],
-  "budget": ["budget", "budgets", "budgeted", "budgeting"],
-  "compete": ["compete", "competes", "competed", "competing", "competition", "competitions", "competitor", "competitors"],
-  "complicate": ["complicate", "complicates", "complicated", "complicating"],
-  "effect": ["effect", "effects", "effected", "effecting", "effective"],
-  "err": ["err", "errs", "erred", "erring", "error", "errors", "erroneous"],
-  "factor": ["factor", "factors"],
-  "fad": ["fad", "fads"],
-  "gripe": ["gripe", "gripes", "griped", "griping"],
-  "knack": ["knack", "knacks"],
-  "leisure": ["leisure", "leisurely"],
-  "unique": ["unique", "uniqueness"]
+  "abandon": [
+   "abandon",
+   "abandoned",
+   "abandons",
+   "abandoning"
+  ],
+  "adversary": [
+   "adversary",
+   "adversaries",
+   "adversarial"
+  ],
+  "baffle": [
+   "baffle",
+   "baffled",
+   "baffles",
+   "baffling"
+  ],
+  "blunder": [
+   "blunder",
+   "blundered",
+   "blunders",
+   "blundering"
+  ],
+  "colossal": [
+   "colossal",
+   "colossally"
+  ],
+  "detect": [
+   "detect",
+   "detected",
+   "detects",
+   "detecting"
+  ],
+  "haul": [
+   "haul",
+   "hauled",
+   "hauls",
+   "hauling"
+  ],
+  "overpower": [
+   "overpower",
+   "overpowered",
+   "overpowers",
+   "overpowering"
+  ],
+  "rejoice": [
+   "rejoice",
+   "rejoiced",
+   "rejoices",
+   "rejoicing"
+  ],
+  "scoff": [
+   "scoff",
+   "scoffed",
+   "scoffs",
+   "scoffing"
+  ],
+  "sentinel": [
+   "sentinel",
+   "sentinels"
+  ],
+  "siege": [
+   "siege",
+   "sieges"
+  ],
+  "sinister": [
+   "sinister"
+  ],
+  "victor": [
+   "victor",
+   "victors",
+   "victorious"
+  ],
+  "woe": [
+   "woe",
+   "woes",
+   "woeful"
+  ]
  },
  "questions": [
-  ["His uniqueness", ["makes him special.", "comes from his sense of humor.", "always hurts when he bends his arm.", "looks like he spent a lot of time on it."], "ab", "Uniqueness is the quality of being the only one of its kind."],
-  ["A leisurely", ["piece of paper is very light.", "girl tried to finish her book as fast as she could.", "meal can take an hour or more.", "afternoon may be spent resting."], "cd", "Leisurely means slow and relaxed."],
-  ["Factors", ["that might make you late are bad weather and traffic.", "get bigger the more you try to stop them.", "are formed at the end of rainbows.", "such as who can come to your birthday party are important for planning."], "ad", "A factor is something that contributes to a result."],
-  ["Fads", ["in space are made of dust and gas.", "are things that are briefly popular.", "burrowed into the dirt to escape the predator.", "that summer involved rolling up your pants."], "bd", "A fad is very popular for a short time, then forgotten."],
-  ["A complicated", ["design involving different shapes was chosen for the wall.", "plot makes it hard to follow what’s happening in the movie.", "glass of water sat on the table.", "person is very simple and easy to understand."], "ab", "Complicated means not easy or simple, or having many different parts."],
-  ["The budgets", ["were let out of the cage to fly around the room.", "left me with ten extra dollars each week.", "were set in August for the new school year.", "had a crack in it that was easy to repair."], "bc", "A budget is a plan for spending money during a certain period."],
-  ["Bankruptcy", ["left Mr. Simon unable to pay anyone back.", "frustrated the owner’s dreams of expanding her store.", "creates flowers that attract bees.", "in bones can make them break more easily."], "ab", "Bankruptcy has to do with being unable to pay debts."],
-  ["I briskly", ["ran a mile in gym class.", "poured the syrup slowly onto the waffle.", "tiptoed up the stairs so I wouldn’t wake anyone.", "chased my sister up and down the street during a game of tag."], "ad", "Briskly means in a quick, active way."]
+  [
+   "Which word or words go with <em>happiness</em>?",
+   [
+    "abandon",
+    "baffle",
+    "rejoice",
+    "jubilation"
+   ],
+   "cd",
+   "Rejoice means to be very happy, and jubilation means great joy."
+  ],
+  [
+   "Which word or words go with <em>make fun of</em>?",
+   [
+    "ridicule",
+    "scoff",
+    "jeer",
+    "woe"
+   ],
+   "abc",
+   "To ridicule, scoff and jeer all mean to mock someone."
+  ],
+  [
+   "Which word or words go with <em>sad</em>?",
+   [
+    "forlorn",
+    "melancholy",
+    "sinister",
+    "woeful"
+   ],
+   "abd",
+   "Forlorn, melancholy and woeful all describe an unhappy feeling. Sinister suggests evil."
+  ],
+  [
+   "Which word or words go with <em>enemy</em>?",
+   [
+    "woe",
+    "adversary",
+    "error",
+    "opponent"
+   ],
+   "bd",
+   "An adversary or an opponent is someone who works against you."
+  ],
+  [
+   "Which word or words go with <em>large</em>?",
+   [
+    "gigantic",
+    "colossal",
+    "mammoth",
+    "sinister"
+   ],
+   "abc",
+   "Gigantic, colossal and mammoth all mean very big."
+  ],
+  [
+   "Which word or words go with <em>winning</em>?",
+   [
+    "sinister",
+    "triumphant",
+    "victorious",
+    "woeful"
+   ],
+   "bc",
+   "Triumphant and victorious both describe someone who has won."
+  ],
+  [
+   "Which word or words go with <em>mistake</em>?",
+   [
+    "haul",
+    "blunder",
+    "error",
+    "bungle"
+   ],
+   "bcd",
+   "A blunder, an error and a bungle are all mistakes."
+  ],
+  [
+   "Which word or words go with <em>scary</em>?",
+   [
+    "complicated",
+    "monstrous",
+    "colossal",
+    "sinister"
+   ],
+   "bd",
+   "Monstrous and sinister both suggest something frightening or evil."
+  ],
+  [
+   "Which word or words go with <em>war</em>?",
+   [
+    "baffle",
+    "siege",
+    "skirmish",
+    "campaign"
+   ],
+   "bcd",
+   "A siege, a skirmish and a campaign are all parts of a war."
+  ],
+  [
+   "Which word or words go with <em>defeat</em>?",
+   [
+    "overpower",
+    "overdue",
+    "overthrow",
+    "scoff"
+   ],
+   "ac",
+   "To overpower or overthrow someone is to defeat them."
+  ]
  ]
 }
-</script><script>const MODE="c";
-const CFG=JSON.parse(document.getElementById('activityConfig').textContent);const WORDS=CFG.words;const QDATA=CFG.questions;;'use strict';
+</script><script>const MODE="b";
+const CFG=JSON.parse(document.getElementById('activityConfig').textContent);const WORDS=CFG.words;const REVIEW_WORDS=CFG.reviewWords||[];const ALL_WORDS=WORDS.concat(REVIEW_WORDS);const QDATA=CFG.questions;;'use strict';
 const INDEX_URL=CFG.meta.backHref;
 const STORE_KEY=CFG.meta.storageKey;
-const FORM_PAIRS=CFG.formPairs||Object.fromEntries(WORDS.map(w=>[w.word,[w.word]]));
+const FORM_PAIRS=Object.assign(Object.fromEntries(WORDS.map(w=>[w.word,[w.word]])),CFG.formPairs||{});REVIEW_WORDS.forEach(r=>{if(!FORM_PAIRS[r.word])FORM_PAIRS[r.word]=r.forms||[r.word]});
 const familyLookup={}; Object.entries(FORM_PAIRS).forEach(([word,forms])=>forms.forEach(f=>familyLookup[f]=word));
 const familyWords=Object.keys(familyLookup).sort((a,b)=>b.length-a.length);
 const vocabRegExp=new RegExp('\\b('+familyWords.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
 const POS_NAMES={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
-const HEADERS={c:[CFG.meta.lessonLabel,CFG.meta.title,CFG.meta.instructions]};
+const HEADERS={b:[CFG.meta.lessonLabel,CFG.meta.title,CFG.meta.instructions]};
 const MAX_CHECKS=3;
 const ADULT_UNLOCK_CODE='17931793';
 function allowedChecks(){return MAX_CHECKS+(state.extraChecksGranted||0);}
@@ -162,7 +598,7 @@ function speak(text){const t=String(text||'').replace(/<\/?[a-z][^>]*>/gi,'').re
 function cancelSpeak(){++utteranceSerial;if('speechSynthesis' in window)window.speechSynthesis.cancel();speakingToast.classList.add('hidden')}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){setLive('Answers cannot be saved in this browser. Export or print before closing.')}}
 function setLive(message){const el=document.getElementById('liveStatus');if(el)el.textContent=message;}
-function wordPartTags(word){const rec=WORDS.find(x=>x.word===word);if(!rec)return '';const all=[...new Set(rec.senses.map(x=>x.pos))];return all.map(pos=>`<span class="pos pos-${h(pos)}">${h(pos)}</span>`).join('');}
+function wordPartTags(word){const rec=ALL_WORDS.find(x=>x.word===word);if(!rec)return '';const all=[...new Set(rec.senses.map(x=>x.pos))];return all.map(pos=>`<span class="pos pos-${h(pos)}">${h(pos)}</span>`).join('');}
 function bankButtons(){return WORDS.map(x=>`<button type="button" class="bank-word" data-def="${attr(x.word)}" aria-label="Definition of ${attr(x.word)}">${h(x.word)} ${wordPartTags(x.word)}</button>`).join('')}
 function wordFamily(text){return familyLookup[String(text).toLowerCase()]||null}
 function markVocabulary(text){const str=String(text);vocabRegExp.lastIndex=0;let m,out='',last=0;while((m=vocabRegExp.exec(str))!==null){out+=h(str.slice(last,m.index));const word=m[0];const family=wordFamily(word);out+=`<button type="button" class="inline-vocab" data-def="${attr(family)}" aria-label="Definition of ${attr(word)}"><strong>${h(word)}</strong></button>`;last=m.index+word.length}out+=h(str.slice(last));return out;}
@@ -184,7 +620,7 @@ function readParaSentences(paragraph){return paragraph.split(/(?<=[.!?])\s+(?=[�
 function renderE(){const paragraphs=E_PARAGRAPHS.map((paragraph,i)=>{const sentences=readParaSentences(paragraph);const prose=sentences.map(s=>`<span class="passage-sentence" role="button" tabindex="0" data-speak="${attr(s)}" aria-label="Read sentence">${markVocabulary(s)}</span>`).join(' ');return `<article class="passage-card"><div class="passage-heading"><span>Paragraph ${i+1}</span><button type="button" class="read-btn" data-speak="${attr(paragraph)}" aria-label="Read paragraph ${i+1}">▶</button></div><div class="passage-text">${prose}</div></article>`}).join('');const qs=QDATA.map((question,i)=>{const extra=!qContainsVocab(question);return `<article class="question-card" id="card-${i}"><div class="card-heading"><span class="qnum">${i+1}</span><span class="spacer"></span><button type="button" class="read-btn" data-speak="${attr(question)}" aria-label="Read question ${i+1}">▶</button></div>${sentenceTap(question)}${extra?`<div class="required-add"><label for="choice-${i}" class="select-label">Choose a lesson word to use in your sentence:</label><select id="choice-${i}" class="word-choice" data-word-choice="${i}"></select></div>`:''}<label class="select-label" for="answer-${i}">Your complete-sentence answer:</label><textarea class="free-answer" id="answer-${i}" data-text-index="${i}" placeholder="Write or dictate your complete sentence…">${h(state.answers[i])}</textarea><div class="answer-actions"><button type="button" class="read-answer" data-read-answer="${i}">▶ Read my answer</button>${micButton(i)}</div></article>`}).join('');return `<div class="reading-workspace"><section class="reading-pane" aria-labelledby="storyTitle"><div class="reading-pane-heading"><div><p class="eyebrow">Read the passage</p><h2 id="storyTitle">The Story of Silk</h2></div><button type="button" class="read-btn" data-speak="${attr(E_PARAGRAPHS.join(' '))}" aria-label="Read the entire story">▶</button></div><div class="reading-pane-content">${paragraphs}</div></section><section class="reading-pane" aria-labelledby="questionPaneTitle"><div class="reading-pane-heading"><div><p class="eyebrow">6E · Your responses</p><h2 id="questionPaneTitle">Questions</h2></div></div><div class="reading-pane-content"><button class="instructions" type="button" data-speak="${attr(HEADERS.e[2])}">🔊 ${h(HEADERS.e[2])}</button>${makeBank(true)}<div id="questions">${qs}</div>${progressUI()}${footerUI(false)}</div></section></div>`}
 function questionIsComplete(i){if(MODE==='a')return state.answers[i]==='C'||state.answers[i]==='I';if(MODE==='b'||MODE==='c')return Array.isArray(state.answers[i])&&state.answers[i].length>0;if(MODE==='e')return String(state.answers[i]||'').trim().length>0 && (qContainsVocab(QDATA[i])||!!state.choices[i]);return String(state.answers[i]||'').trim().length>0;}
 function progressUI(){return `<div class="progress" aria-label="Response progress"><div class="pips" id="progressPips"></div><span id="progressCount">0 / ${ITEM_COUNT} answered</span></div>`;}
-function footerUI(objective){return `${objective?`<div class="check-panel" id="checkPanel"><button type="button" class="action-btn" id="checkBtn" data-action="check">Check all responses</button> <span class="neutral-note" id="checksRemaining">3 checks left</span><div class="adult-unlock"><button type="button" class="adult-unlock-btn" id="adultUnlockBtn" data-action="adultopen" aria-expanded="false" aria-controls="adultPanel" hidden>Adult: add one more check</button><div class="adult-panel" id="adultPanel" hidden><label for="adultCode">Adult code</label><br><input type="password" id="adultCode" inputmode="numeric" autocomplete="off"> <button type="button" class="action-btn" data-action="adultgrant">Unlock</button> <button type="button" class="clear-btn" data-action="adultcancel">Cancel</button><p class="msg" id="adultMsg" role="status" aria-live="polite"></p></div></div><div class="incomplete-warning hidden" id="missingWarning" role="status" aria-live="polite"><strong id="missingText"></strong><div class="check-actions"><button type="button" class="clear-btn" data-action="keepworking">Keep working</button><button type="button" class="action-btn" data-action="checkanyway">Check anyway · use 1 check</button></div></div></div>`:`<p class="neutral-note">These are original written responses. An adult can review the meaning; the app does not score the wording.</p>`}<div class="footer-actions"><button type="button" class="clear-btn" data-action="clear" id="clearBtn">🗑 Clear all responses · double-tap</button><button type="button" class="export-btn" data-action="export">🖨 Export / Print</button></div>`;}
+function footerUI(objective){return `${objective?`<div class="check-panel" id="checkPanel"><button type="button" class="action-btn" id="checkBtn" data-action="check">Check all responses</button> <span class="neutral-note" id="checksRemaining">3 checks left</span><p>Answers are checked together, not when selected.</p><div class="adult-unlock"><button type="button" class="adult-unlock-btn" id="adultUnlockBtn" data-action="adultopen" aria-expanded="false" aria-controls="adultPanel" hidden>Adult: add one more check</button><div class="adult-panel" id="adultPanel" hidden><label for="adultCode">Adult code</label><br><input type="password" id="adultCode" inputmode="numeric" autocomplete="off"> <button type="button" class="action-btn" data-action="adultgrant">Unlock</button> <button type="button" class="clear-btn" data-action="adultcancel">Cancel</button><p class="msg" id="adultMsg" role="status" aria-live="polite"></p></div></div><div class="incomplete-warning hidden" id="missingWarning" role="status" aria-live="polite"><strong id="missingText"></strong><div class="check-actions"><button type="button" class="clear-btn" data-action="keepworking">Keep working</button><button type="button" class="action-btn" data-action="checkanyway">Check anyway · use 1 check</button></div></div></div>`:`<p class="neutral-note">These are original written responses. An adult can review the meaning; the app does not score the wording.</p>`}<div class="footer-actions"><button type="button" class="clear-btn" data-action="clear" id="clearBtn">🗑 Clear all responses · double-tap</button><button type="button" class="export-btn" data-action="export">🖨 Export / Print</button></div>`;}
 function render(){app.className='app'+(MODE==='e'?' reading-app':'');app.innerHTML=makeHeader()+(MODE==='e'?renderE():makeBank()+'<div id="questions">'+(MODE==='a'?renderA():MODE==='b'||MODE==='c'?renderBC():renderD())+'</div>'+progressUI()+footerUI(REQUIRES_REVIEW));if(MODE==='e')updateChoiceMenus();updateProgress();if(REQUIRES_REVIEW)updateCheckPanel();}
 function pipKind(idxs){const complete=idxs.every(k=>questionIsComplete(k));if(!complete)return idxs.some(k=>questionIsComplete(k))&&!REQUIRES_REVIEW?'unanswered':'unanswered';if(!REQUIRES_REVIEW)return 'done';if(idxs.some(k=>state.revised[k]))return 'answered';if(idxs.every(k=>state.statuses[k]==='correct'))return 'correct';if(idxs.some(k=>state.statuses[k]==='attention'))return 'attention';return 'answered';}
 function updateProgress(){const total=ITEM_COUNT;let done=0;for(let i=0;i<total;i++)if(questionIsComplete(i))done++;const groups=MODE==='a'?QDATA.map((_,i)=>[i*4,i*4+1,i*4+2,i*4+3]):Array.from({length:total},(_,i)=>[i]);const labels={unanswered:'unanswered',answered:'answered, not currently checked',correct:'checked correct',attention:'checked, needs another look',done:'answered'};document.getElementById('progressPips').innerHTML=groups.map((g,n)=>{const kind=pipKind(g),label=`Question ${n+1}: ${labels[kind]}`;return `<span class="pip ${kind==='unanswered'?'':kind}" role="img" aria-label="${label}" title="${label}"></span>`}).join('');document.getElementById('progressCount').textContent=`${done} / ${total} answered`;}
@@ -206,11 +642,11 @@ const micCtor=window.SpeechRecognition||window.webkitSpeechRecognition;let recor
 function stopMic(){if(recorder){try{recorder.stop()}catch(e){} recorder=null;}if(recordingButton){recordingButton.classList.remove('listening');recordingButton.textContent='🎤 Dictate';recordingButton=null;}}
 function toggleMic(i,btn){if(recordingButton===btn){stopMic();return;}stopMic();if(!micCtor){setLive('Microphone input is not available here. You can type your answer.');return;}const textArea=document.getElementById('answer-'+i);try{const r=new micCtor();recorder=r;recordingButton=btn;r.lang='en-US';r.continuous=true;r.interimResults=false;btn.classList.add('listening');btn.textContent='■ Stop';r.onresult=e=>{let addition='';for(let j=e.resultIndex;j<e.results.length;j++)if(e.results[j].isFinal)addition+=e.results[j][0].transcript.trim()+' ';if(addition){const sep=textArea.value.trim()?' ':'';textArea.value=textArea.value.replace(/\s+$/,'')+sep+addition.trim();textArea.dispatchEvent(new Event('input',{bubbles:true}));}};r.onerror=e=>{setLive('Microphone input is unavailable. Typing still works.');stopMic()};r.onend=()=>{if(recorder===r)stopMic()};r.start();}catch(e){setLive('Microphone input could not start here. Typing still works.');stopMic()}}
 function updateChoiceMenus(){if(MODE!=='e')return;const selected=state.choices||[];const claimed=new Set(selected.filter(x=>x&&x!=='__different__'));QDATA.forEach((q,i)=>{const select=document.getElementById('choice-'+i);if(!select)return;const old=selected[i]||'';const available=ADDABLE.filter(word=>word===old||!claimed.has(word));select.innerHTML='<option value="">Choose a word…</option>'+available.map(x=>`<option value="${attr(x)}">${h(x)}</option>`).join('')+'<option value="__different__">Choose a different word…</option>';select.value=old;});}
-function openDefinition(word){const entry=WORDS.find(w=>w.word===word);if(!entry)return;cancelSpeak();const cards=entry.senses.map((s,j)=>{const say=s.form+', '+(POS_NAMES[s.pos]||s.pos)+(s.num?', meaning '+s.num:'')+'. Definition: '+s.definition+' Example: '+s.example;return `<section class="def-card"><button type="button" class="read-btn" data-speak="${attr(say)}" aria-label="Read definition and example aloud">▶</button><div><div class="def-word">${h(s.form)} ${wordPartTagsForPOS(s.pos)} ${s.num?`<small>Sense ${h(s.num)}</small>`:''}</div><div class="def-part" role="button" tabindex="0" data-speak="${attr(s.definition)}" aria-label="Read definition aloud"><span class="def-label">Definition</span><span class="def-copy">${h(s.definition)}</span></div><div class="def-part def-example" role="button" tabindex="0" data-speak="${attr(s.example)}" aria-label="Read example aloud"><span class="def-label">Example</span><span class="def-copy">${h(s.example)}</span></div></div></section>`}).join('');dialog.innerHTML=`<div class="dialog-header"><h2>${h(word)}</h2><button class="modal-close" type="button" data-action="closemodal" aria-label="Close definition">✕ Close</button></div>${cards}`;if(!dialog.open)dialog.showModal();}
+function openDefinition(word){const entry=ALL_WORDS.find(w=>w.word===word);if(!entry)return;cancelSpeak();const cards=entry.senses.map((s,j)=>{const say=s.form+', '+(POS_NAMES[s.pos]||s.pos)+(s.num?', meaning '+s.num:'')+'. Definition: '+s.definition+' Example: '+s.example;return `<section class="def-card"><button type="button" class="read-btn" data-speak="${attr(say)}" aria-label="Read definition and example aloud">▶</button><div><div class="def-word">${h(s.form)} ${wordPartTagsForPOS(s.pos)} ${s.num?`<small>Sense ${h(s.num)}</small>`:''}</div><div class="def-part" role="button" tabindex="0" data-speak="${attr(s.definition)}" aria-label="Read definition aloud"><span class="def-label">Definition</span><span class="def-copy">${h(s.definition)}</span></div><div class="def-part def-example" role="button" tabindex="0" data-speak="${attr(s.example)}" aria-label="Read example aloud"><span class="def-label">Example</span><span class="def-copy">${h(s.example)}</span></div></div></section>`}).join('');dialog.innerHTML=`<div class="dialog-header"><h2>${h(word)}${entry&&entry.review?` <small>· review word, Lesson ${h(entry.fromLesson)}</small>`:''}</h2><button class="modal-close" type="button" data-action="closemodal" aria-label="Close definition">✕ Close</button></div>${cards}`;if(!dialog.open)dialog.showModal();}
 function wordPartTagsForPOS(pos){return `<span class="pos pos-${h(pos)}">${h(pos)}</span>`}
 dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();cancelSpeak()}});
 dialog.addEventListener('close',cancelSpeak);
-function exportPrint(){cancelSpeak();const header=`<h1>${h(CFG.meta.printTitle)}</h1><div class="print-meta"><strong>${h(HEADERS[MODE][1])}</strong> &nbsp;·&nbsp; Name: ${h(CFG.meta.studentName)}</div>`;let body='';if(MODE==='a'){body=QDATA.map(([word,sents],i)=>`<div class="print-q"><h2>${i+1}. ${h(word)}</h2>${sents.map((s,j)=>{const k=i*4+j,answer=state.answers[k];return `<div class="print-option">(${String.fromCharCode(97+j)}) ${highlightPrintVocab(s)} &nbsp; ${answer?`<strong><u>${h(answer)}</u></strong>`:'____'}</div>`}).join('')}</div>`).join('');}else if(MODE==='b'||MODE==='c'){body=QDATA.map(([prompt,opts],i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(prompt)}</strong>${opts.map((o,j)=>{const l='abcd'[j],isSelected=(state.answers[i]||[]).includes(l),txt=`(${l}) ${h(o)}`;return `<div class="print-option">${isSelected?`<strong><u>${txt}</u></strong>`:txt}</div>`}).join('')}</div>`).join('');}else if(MODE==='d'){body=QDATA.map((stem,i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(stem)}</strong><div class="printed-answer">${h(state.answers[i]||'')}</div></div>`).join('');}else{body=QDATA.map((question,i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(question)}</strong><div class="printed-answer">${h(state.answers[i]||'')}</div></div>`).join('');}document.getElementById('printSheet').innerHTML=header+body;window.print();}
+function exportPrint(){cancelSpeak();const header=`<div class="print-top"><div class="print-titles"><h1>${h(CFG.meta.printTitle)}</h1><div class="print-meta"><strong>${h(HEADERS[MODE][1])}</strong></div></div>${CFG.meta.studentName?`<div class="student-name" aria-label="Student name">${h(CFG.meta.studentName)}</div>`:''}</div>`;let body='';if(MODE==='a'){body=QDATA.map(([word,sents],i)=>`<div class="print-q"><h2>${i+1}. ${h(word)}</h2>${sents.map((s,j)=>{const k=i*4+j,answer=state.answers[k];return `<div class="print-option">(${String.fromCharCode(97+j)}) ${highlightPrintVocab(s)} &nbsp; ${answer?`<strong><u>${h(answer)}</u></strong>`:'____'}</div>`}).join('')}</div>`).join('');}else if(MODE==='b'||MODE==='c'){body=QDATA.map(([prompt,opts],i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(prompt)}</strong>${opts.map((o,j)=>{const l='abcd'[j],isSelected=(state.answers[i]||[]).includes(l),txt=`(${l}) ${h(o)}`;return `<div class="print-option">${isSelected?`<strong><u>${txt}</u></strong>`:txt}</div>`}).join('')}</div>`).join('');}else if(MODE==='d'){body=QDATA.map((stem,i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(stem)}</strong><div class="printed-answer">${h(state.answers[i]||'')}</div></div>`).join('');}else{body=QDATA.map((question,i)=>`<div class="print-q"><strong>${i+1}. ${highlightPrintVocab(question)}</strong><div class="printed-answer">${h(state.answers[i]||'')}</div></div>`).join('');}document.getElementById('printSheet').innerHTML=header+body;window.print();}
 function highlightPrintVocab(text){const s=String(text);vocabRegExp.lastIndex=0;let last=0,out='',m;while((m=vocabRegExp.exec(s))!==null){out+=h(s.slice(last,m.index))+'<strong>'+h(m[0])+'</strong>';last=m.index+m[0].length;}return out+h(s.slice(last));}
 let lastClear=0;
 function clearTwice(){const now=Date.now(),btn=document.getElementById('clearBtn');if(now-lastClear<4500){stopMic();state=startState();save();render();setLive('All responses were cleared.');lastClear=0;}else{lastClear=now;btn.textContent='Tap again to erase all responses';setLive('Tap the Clear button again to erase all responses.')}}

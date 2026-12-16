@@ -352,6 +352,8 @@
     }
     .def-word { margin-bottom: 8px; color: #173e58; font-size: 1.02rem; font-weight: 900; }
     .def-part { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 8px; margin: 7px 0; }
+    .def-part[role="button"] { min-height: 44px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+    .def-part[role="button"]:hover, .def-part[role="button"]:focus-visible { background: #7c5cbf1a; }
     .def-label { padding: 4px 7px; border-radius: 8px; background: #e8f4ff; color: var(--blue); font-weight: 900; text-align: center; }
     .def-copy { padding: 4px 0; font-weight: 750; }
     .def-example .def-label { background: #e9f8ee; color: #376944; }
@@ -404,6 +406,9 @@
       body { padding: 0; background: white; color: #111; font-size: 11pt; }
       .app { max-width: none; }
       .print-only { display: block; margin: 5px 0; font-weight: 900; }
+      header { position: relative; }
+      header h1 { padding-right: 3.2in; }
+      #printName { position: absolute; top: 0; right: 0; margin: 0; padding: 6px 14px; border: 2.5pt solid #111; border-radius: 6pt; font-size: 22pt; line-height: 1.1; font-weight: 700; white-space: nowrap; }
       .screen-only, .bank-panel, .progress, .check-panel, .footer-actions,
       .binary-controls, .row-status, .group-play, .speaking-toast, dialog { display: none !important; }
       .instructions { min-height: 0; margin: 4px 0 8px; padding: 0; border: 0; background: transparent; color: #111; font-weight: 700; }
@@ -492,637 +497,568 @@
   <!-- All lesson content lives here. For a new activity, edit only this JSON block. -->
   <script type="application/json" id="activityConfig">
 {
-  "meta": {
-    "title": "Using Words in Context",
-    "bookLabel": "Wordly Wise 3000 · Book 6",
-    "lessonLabel": "Lesson 10A",
-    "subtitle": "Tap a sentence to hear it. Tap a word in the list for its definition.",
-    "instructions": "Read the following sentences. If the word in bold is used correctly, write C on the line. If the word is used incorrectly, write I on the line.",
-    "wordListLabel": "Word List 10",
-    "storageKey": "ww6_lesson_10a_using_words_in_context_christina_2026_11_30_v2",
-    "speechRate": 0.88,
-    "speechPitch": 1.05,
-    "maxChecks": 3,
-    "studentName": "Tina #14",
-    "backHref": "2026-11-30-wordly-wise-lesson-10-index.html",
-    "backLabel": "← Lesson 10"
+ "meta": {
+  "lessonLabel": "12A",
+  "title": "Using Words in Context",
+  "instructions": "Read the following sentences. If the word in bold is used correctly, write C on the line. If the word is used incorrectly, write I on the line.",
+  "storageKey": "ww6_lesson_12a_using_words_in_context_christina_2026_12_14_v1",
+  "backHref": "2026-12-14-wordly-wise-lesson-12-index.html",
+  "backLabel": "← All exercises",
+  "bookLabel": "WORDLY WISE 3000 · BOOK 6",
+  "wordListLabel": "Word List 12",
+  "printTitle": "Wordly Wise 3000 · Book 6 · Lesson 12A",
+  "studentName": "Tina #14",
+  "subtitle": "Tap a sentence to hear it. Tap a word in the list for its definition.",
+  "speechRate": 0.88,
+  "speechPitch": 1.05,
+  "maxChecks": 3
+ },
+ "words": [
+  {
+   "word": "abandon",
+   "senses": [
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "1",
+     "definition": "To give up by leaving in a time of danger.",
+     "example": "The captain gave the order to abandon the ship when it began to sink."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "2",
+     "definition": "To lose or give up completely.",
+     "example": "The trapped miners refused to abandon hope of rescue."
+    },
+    {
+     "form": "abandon",
+     "pos": "v",
+     "num": "3",
+     "definition": "To withdraw help or support from one in need.",
+     "example": "The city had to abandon its plan for low-income housing because the budget for it was not approved."
+    }
+   ]
   },
-  "words": [
+  {
+   "word": "adversary",
+   "senses": [
     {
-      "word": "anticipate",
-      "senses": [
-        {
-          "form": "anticipate",
-          "pos": "v",
-          "num": "1",
-          "definition": "To look forward to; to expect.",
-          "example": "We anticipated having a good time at the party."
-        },
-        {
-          "form": "anticipate",
-          "pos": "v",
-          "num": "2",
-          "definition": "To be aware of and to provide for beforehand.",
-          "example": "The teacher anticipated their questions by explaining the assignment thoroughly."
-        }
-      ]
-    },
-    {
-      "word": "bankrupt",
-      "senses": [
-        {
-          "form": "bankrupt",
-          "pos": "adj",
-          "num": "1",
-          "definition": "Unable to pay one’s debts and freed by law from doing so.",
-          "example": "The store owner was bankrupt after the business failed."
-        },
-        {
-          "form": "bankrupt",
-          "pos": "adj",
-          "num": "2",
-          "definition": "Left without any worth or value.",
-          "example": "Kylie was bankrupt of ideas for the project."
-        },
-        {
-          "form": "bankrupt",
-          "pos": "v",
-          "num": "",
-          "definition": "To leave without worth or value.",
-          "example": "His extravagances bankrupted him."
-        }
-      ]
-    },
-    {
-      "word": "brief",
-      "senses": [
-        {
-          "form": "brief",
-          "pos": "adj",
-          "num": "",
-          "definition": "Short; not long-lasting.",
-          "example": "The guests had time for just a brief visit, so they did not linger when it was time to leave."
-        },
-        {
-          "form": "brief",
-          "pos": "v",
-          "num": "",
-          "definition": "To give a short explanation or set of instructions to.",
-          "example": "An assistant briefed the mayor before the debate."
-        },
-        {
-          "form": "brief",
-          "pos": "n",
-          "num": "",
-          "definition": "A statement giving the main points in a case, for use in a court of law.",
-          "example": "The attorney glanced at her brief before addressing the judge."
-        }
-      ]
-    },
-    {
-      "word": "brisk",
-      "senses": [
-        {
-          "form": "brisk",
-          "pos": "adj",
-          "num": "1",
-          "definition": "Quick; active.",
-          "example": "The runners kept up a brisk pace at the start of the race."
-        },
-        {
-          "form": "brisk",
-          "pos": "adj",
-          "num": "2",
-          "definition": "Stimulating; refreshing.",
-          "example": "The brisk wind blowing off the ocean felt good."
-        }
-      ]
-    },
-    {
-      "word": "budget",
-      "senses": [
-        {
-          "form": "budget",
-          "pos": "n",
-          "num": "",
-          "definition": "A plan for spending money during a certain period.",
-          "example": "The extravagant dinner caused the family to overspend their weekly food budget."
-        },
-        {
-          "form": "budget",
-          "pos": "v",
-          "num": "",
-          "definition": "To plan the use of carefully.",
-          "example": "A part-time job may affect your schoolwork unless you budget your time."
-        }
-      ]
-    },
-    {
-      "word": "compete",
-      "senses": [
-        {
-          "form": "compete",
-          "pos": "v",
-          "num": "",
-          "definition": "To try to win against others.",
-          "example": "Five students competed for first prize."
-        },
-        {
-          "form": "competition",
-          "pos": "n",
-          "num": "1",
-          "definition": "The act of trying to win against others.",
-          "example": "Competition to get into a good college can be fierce."
-        },
-        {
-          "form": "competition",
-          "pos": "n",
-          "num": "2",
-          "definition": "A contest.",
-          "example": "The team entered the competition even though it had little chance of winning."
-        },
-        {
-          "form": "competitor",
-          "pos": "n",
-          "num": "",
-          "definition": "One who competes against others.",
-          "example": "Six competitors entered the race."
-        }
-      ]
-    },
-    {
-      "word": "complicate",
-      "senses": [
-        {
-          "form": "complicate",
-          "pos": "v",
-          "num": "",
-          "definition": "To make difficult.",
-          "example": "An extra guest may complicate the seating arrangements."
-        },
-        {
-          "form": "complicated",
-          "pos": "adj",
-          "num": "",
-          "definition": "Not easy or simple; having many different parts.",
-          "example": "The instructions are so complicated that no one could figure them out."
-        }
-      ]
-    },
-    {
-      "word": "effect",
-      "senses": [
-        {
-          "form": "effect",
-          "pos": "v",
-          "num": "",
-          "definition": "To make happen.",
-          "example": "The new principal will effect many changes."
-        },
-        {
-          "form": "effect",
-          "pos": "n",
-          "num": "",
-          "definition": "A result.",
-          "example": "The medicine I took for my headache had no effect."
-        },
-        {
-          "form": "effective",
-          "pos": "adj",
-          "num": "1",
-          "definition": "Bringing about the desired result.",
-          "example": "Gargling with salt water is an effective treatment for a minor sore throat."
-        },
-        {
-          "form": "effective",
-          "pos": "adj",
-          "num": "2",
-          "definition": "In operation; active.",
-          "example": "A new dress code was effective the day school opened."
-        },
-        {
-          "form": "effective",
-          "pos": "adj",
-          "num": "3",
-          "definition": "Making a strong and favorable impression.",
-          "example": "People are likely to remember what an effective speaker says."
-        }
-      ]
-    },
-    {
-      "word": "err",
-      "senses": [
-        {
-          "form": "err",
-          "pos": "v",
-          "num": "",
-          "definition": "To be wrong or to do wrong.",
-          "example": "I erred when I accused you of lying."
-        },
-        {
-          "form": "error",
-          "pos": "n",
-          "num": "",
-          "definition": "A mistake.",
-          "example": "Errors in punctuation are easily corrected."
-        },
-        {
-          "form": "erroneous",
-          "pos": "adj",
-          "num": "",
-          "definition": "Mistaken; wrong.",
-          "example": "The facts are correct, but the conclusion is erroneous."
-        }
-      ]
-    },
-    {
-      "word": "factor",
-      "senses": [
-        {
-          "form": "factor",
-          "pos": "n",
-          "num": "",
-          "definition": "Something that contributes to a result.",
-          "example": "Paying attention and studying diligently are two factors in getting good grades."
-        }
-      ]
-    },
-    {
-      "word": "fad",
-      "senses": [
-        {
-          "form": "fad",
-          "pos": "n",
-          "num": "",
-          "definition": "Something that is very popular for a short time, then forgotten.",
-          "example": "Ankle bracelets were the fad one summer."
-        }
-      ]
-    },
-    {
-      "word": "gripe",
-      "senses": [
-        {
-          "form": "gripe",
-          "pos": "v",
-          "num": "1",
-          "definition": "To complain.",
-          "example": "The children always gripe about having to get up early."
-        },
-        {
-          "form": "gripe",
-          "pos": "v",
-          "num": "2",
-          "definition": "To annoy or irritate.",
-          "example": "Crowded streets gripe the traveling public."
-        },
-        {
-          "form": "gripe",
-          "pos": "n",
-          "num": "",
-          "definition": "A complaint.",
-          "example": "Too much homework and too few lunch choices were two of the students’ gripes."
-        }
-      ]
-    },
-    {
-      "word": "knack",
-      "senses": [
-        {
-          "form": "knack",
-          "pos": "n",
-          "num": "",
-          "definition": "A special talent or skill; ability to do something easily.",
-          "example": "My mother has a knack for making friends wherever she goes."
-        }
-      ]
-    },
-    {
-      "word": "leisure",
-      "senses": [
-        {
-          "form": "leisure",
-          "pos": "n",
-          "num": "",
-          "definition": "Free time not taken up with work.",
-          "example": "My father’s sixty-hour work week allows little time for leisure."
-        },
-        {
-          "form": "leisurely",
-          "pos": "adj",
-          "num": "",
-          "definition": "Slow; relaxed.",
-          "example": "The friends strolled at a leisurely pace through the park."
-        }
-      ]
-    },
-    {
-      "word": "unique",
-      "senses": [
-        {
-          "form": "unique",
-          "pos": "adj",
-          "num": "",
-          "definition": "The only one of its kind.",
-          "example": "The platypus, a mammal that lays eggs, is unique among animals."
-        }
-      ]
+     "form": "adversary",
+     "pos": "n",
+     "num": "",
+     "definition": "An enemy or opponent.",
+     "example": "France and Germany were adversaries in two world wars but now enjoy friendly relations."
     }
-  ],
-  "questions": [
+   ]
+  },
+  {
+   "word": "baffle",
+   "senses": [
     {
-      "word": "effect",
-      "sentences": [
-        {
-          "text": "Dinner is at six, so please get effective for it.",
-          "target": "effective",
-          "correctUse": false,
-          "hint": "Effective means bringing about a result, in operation, or making a strong impression. Does that describe getting set for dinner?"
-        },
-        {
-          "text": "The new coach plans to effect some changes on the team.",
-          "target": "effect",
-          "correctUse": true,
-          "hint": "As a verb, effect means to make happen."
-        },
-        {
-          "text": "The rule was effective immediately.",
-          "target": "effective",
-          "correctUse": true,
-          "hint": "Effective can mean in operation, or active."
-        },
-        {
-          "text": "The tea I drank for the flu had the desired effect.",
-          "target": "effect",
-          "correctUse": true,
-          "hint": "As a noun, an effect is a result."
-        }
-      ]
-    },
-    {
-      "word": "brief",
-      "sentences": [
-        {
-          "text": "For a brief moment, I thought I was dreaming.",
-          "target": "brief",
-          "correctUse": true,
-          "hint": "Brief can mean short, not long-lasting."
-        },
-        {
-          "text": "The mayor was briefed on the earthquake that night.",
-          "target": "briefed",
-          "correctUse": true,
-          "hint": "To brief someone is to give them a short explanation."
-        },
-        {
-          "text": "The lawyer took her brief to the courthouse.",
-          "target": "brief",
-          "correctUse": true,
-          "hint": "A brief can be a statement of the main points in a court case."
-        },
-        {
-          "text": "We briefed a sigh of relief when we made it through the snow.",
-          "target": "briefed",
-          "correctUse": false,
-          "hint": "To brief means to give a short explanation or instructions. Is that something you do with a sigh?"
-        }
-      ]
-    },
-    {
-      "word": "err",
-      "sentences": [
-        {
-          "text": "When my little brother starts to get erroneous, I tell him to be quiet.",
-          "target": "erroneous",
-          "correctUse": false,
-          "hint": "Erroneous means mistaken. Does that describe someone getting noisy?"
-        },
-        {
-          "text": "It is erroneous to say that a kitten is a baby dog.",
-          "target": "erroneous",
-          "correctUse": true,
-          "hint": "Erroneous means mistaken. Think about what the sentence says about a kitten."
-        },
-        {
-          "text": "There is an error in the book.",
-          "target": "error",
-          "correctUse": true,
-          "hint": "An error is a mistake."
-        },
-        {
-          "text": "I erred to the top of the hill.",
-          "target": "erred",
-          "correctUse": false,
-          "hint": "To err is to make a mistake. Is it a way of moving somewhere?"
-        }
-      ]
-    },
-    {
-      "word": "compete",
-      "sentences": [
-        {
-          "text": "The competition for the spelling bee is intense.",
-          "target": "competition",
-          "correctUse": true,
-          "hint": "Competition is the act of trying to win against others."
-        },
-        {
-          "text": "Over two hundred nations compete in the Olympic Games.",
-          "target": "compete",
-          "correctUse": true,
-          "hint": "To compete is to try to win against others."
-        },
-        {
-          "text": "She was a competitor who hated to lose.",
-          "target": "competitor",
-          "correctUse": true,
-          "hint": "A competitor is one who competes against others."
-        },
-        {
-          "text": "I competed that we had only one slice of bread left.",
-          "target": "competed",
-          "correctUse": false,
-          "hint": "To compete is to try to win. Is it a way of telling someone about bread?"
-        }
-      ]
-    },
-    {
-      "word": "anticipate",
-      "sentences": [
-        {
-          "text": "Four teams anticipated in the finals.",
-          "target": "anticipated",
-          "correctUse": false,
-          "hint": "To anticipate is to expect, or to provide for beforehand. Is that the same as playing in a game?"
-        },
-        {
-          "text": "We anticipated a few problems, but nothing serious happened.",
-          "target": "anticipated",
-          "correctUse": true,
-          "hint": "To anticipate can mean to expect something."
-        },
-        {
-          "text": "They anticipated that a lot of people would be at the carnival.",
-          "target": "anticipated",
-          "correctUse": true,
-          "hint": "To anticipate can mean to expect something."
-        },
-        {
-          "text": "I anticipated the cat down from the tree.",
-          "target": "anticipated",
-          "correctUse": false,
-          "hint": "To anticipate is to expect, or to provide for beforehand. Is that a way to move a cat?"
-        }
-      ]
-    },
-    {
-      "word": "brisk",
-      "sentences": [
-        {
-          "text": "Jana started her day with a brisk cold shower.",
-          "target": "brisk",
-          "correctUse": true,
-          "hint": "Brisk can mean stimulating or refreshing."
-        },
-        {
-          "text": "His brisk personality did not make him very popular.",
-          "target": "brisk",
-          "correctUse": true,
-          "hint": "Brisk can mean quick and active. A person's manner can be described that way."
-        },
-        {
-          "text": "Why brisk the floor if it’s already clean?",
-          "target": "brisk",
-          "correctUse": false,
-          "hint": "Brisk describes something quick or refreshing. Is it an action you do to a floor?"
-        },
-        {
-          "text": "You need plenty of brisk to win the game.",
-          "target": "brisk",
-          "correctUse": false,
-          "hint": "Brisk is a describing word. Is it a thing you can have plenty of?"
-        }
-      ]
-    },
-    {
-      "word": "complicate",
-      "sentences": [
-        {
-          "text": "The instructions were very complicated, so I wrote them down.",
-          "target": "complicated",
-          "correctUse": true,
-          "hint": "Complicated means not easy or simple."
-        },
-        {
-          "text": "Cheyenne complicates things more than they need to be.",
-          "target": "complicates",
-          "correctUse": true,
-          "hint": "To complicate is to make difficult."
-        },
-        {
-          "text": "The teacher complicated that the students did a great job on the homework.",
-          "target": "complicated",
-          "correctUse": false,
-          "hint": "To complicate is to make difficult. Is it a way of praising someone?"
-        },
-        {
-          "text": "Josiah was complicated for having the highest grade on the test.",
-          "target": "complicated",
-          "correctUse": false,
-          "hint": "Complicated means difficult or having many parts. Is that something a person gets for a high grade?"
-        }
-      ]
-    },
-    {
-      "word": "factor",
-      "sentences": [
-        {
-          "text": "The weather will be a factor in whether we play.",
-          "target": "factor",
-          "correctUse": true,
-          "hint": "A factor is something that contributes to a result."
-        },
-        {
-          "text": "Several factors led to the Great Depression.",
-          "target": "factors",
-          "correctUse": true,
-          "hint": "Factors are things that contribute to a result."
-        },
-        {
-          "text": "The factors make the parts for the cars.",
-          "target": "factors",
-          "correctUse": false,
-          "hint": "Factors are things that help cause a result. Are they places or workers that build parts?"
-        },
-        {
-          "text": "You can’t factor if you want me to like you.",
-          "target": "factor",
-          "correctUse": false,
-          "hint": "A factor is something that contributes to a result. Does that name a way of behaving?"
-        }
-      ]
-    },
-    {
-      "word": "leisure",
-      "sentences": [
-        {
-          "text": "My mom said my leisure was crooked.",
-          "target": "leisure",
-          "correctUse": false,
-          "hint": "Leisure is free time. Can free time be crooked?"
-        },
-        {
-          "text": "My leisure time is spent reading.",
-          "target": "leisure",
-          "correctUse": true,
-          "hint": "Leisure is free time not taken up with work."
-        },
-        {
-          "text": "We took a leisurely walk through the park.",
-          "target": "leisurely",
-          "correctUse": true,
-          "hint": "Leisurely means slow and relaxed."
-        },
-        {
-          "text": "Crack open the leisure so we can see what’s inside.",
-          "target": "leisure",
-          "correctUse": false,
-          "hint": "Leisure is free time. Is it an object you can crack open?"
-        }
-      ]
-    },
-    {
-      "word": "gripe",
-      "sentences": [
-        {
-          "text": "Tiana griped because she was in a bad mood.",
-          "target": "griped",
-          "correctUse": true,
-          "hint": "To gripe is to complain."
-        },
-        {
-          "text": "My gripe is that we have too much schoolwork to do.",
-          "target": "gripe",
-          "correctUse": true,
-          "hint": "A gripe is a complaint."
-        },
-        {
-          "text": "The gripes are picked in October before it gets too cold.",
-          "target": "gripes",
-          "correctUse": false,
-          "hint": "A gripe is a complaint. Can complaints be picked like fruit?"
-        },
-        {
-          "text": "The teacher listened to our gripes and promised to make some changes.",
-          "target": "gripes",
-          "correctUse": true,
-          "hint": "Gripes are complaints."
-        }
-      ]
+     "form": "baffle",
+     "pos": "v",
+     "num": "",
+     "definition": "To confuse; to prevent from understanding.",
+     "example": "Alice was baffled by their inappropriate behavior and didn't know how to respond."
     }
-  ]
+   ]
+  },
+  {
+   "word": "blunder",
+   "senses": [
+    {
+     "form": "blunder",
+     "pos": "n",
+     "num": "",
+     "definition": "A stupid or careless mistake.",
+     "example": "The mayor's rude comment was a major blunder that cost him the election."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "1",
+     "definition": "To make such a mistake.",
+     "example": "The chess champion blundered when she failed to protect her knight from her opponent's bishop."
+    },
+    {
+     "form": "blunder",
+     "pos": "v",
+     "num": "2",
+     "definition": "To move in a clumsy or careless way.",
+     "example": "The Sheriff of Nottingham blundered into the trap Robin Hood had set for him."
+    }
+   ]
+  },
+  {
+   "word": "colossal",
+   "senses": [
+    {
+     "form": "colossal",
+     "pos": "adj",
+     "num": "",
+     "definition": "Very big; enormous.",
+     "example": "The colossal size of the Great Wall is what impressed the tourists most."
+    }
+   ]
+  },
+  {
+   "word": "detect",
+   "senses": [
+    {
+     "form": "detect",
+     "pos": "v",
+     "num": "",
+     "definition": "To discover something not easily noticed.",
+     "example": "The witness did not detect anything unusual that day."
+    }
+   ]
+  },
+  {
+   "word": "haul",
+   "senses": [
+    {
+     "form": "haul",
+     "pos": "v",
+     "num": "",
+     "definition": "To pull or carry with effort.",
+     "example": "We haul the boat out of the water every winter."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "1",
+     "definition": "The amount caught or taken at one time.",
+     "example": "The crew was delighted with the large haul of fish today."
+    },
+    {
+     "form": "haul",
+     "pos": "n",
+     "num": "2",
+     "definition": "The distance traveled or to be traveled.",
+     "example": "It's a long haul into town."
+    }
+   ]
+  },
+  {
+   "word": "overpower",
+   "senses": [
+    {
+     "form": "overpower",
+     "pos": "v",
+     "num": "",
+     "definition": "To get the better of; to defeat.",
+     "example": "The spider overpowered the insect caught in its web."
+    }
+   ]
+  },
+  {
+   "word": "rejoice",
+   "senses": [
+    {
+     "form": "rejoice",
+     "pos": "v",
+     "num": "",
+     "definition": "To be very happy.",
+     "example": "Family members rejoiced when they heard that members of the Mount Everest expedition had returned safely."
+    }
+   ]
+  },
+  {
+   "word": "scoff",
+   "senses": [
+    {
+     "form": "scoff",
+     "pos": "v",
+     "num": "",
+     "definition": "To mock; to ridicule.",
+     "example": "People once scoffed at the idea of space travel."
+    }
+   ]
+  },
+  {
+   "word": "sentinel",
+   "senses": [
+    {
+     "form": "sentinel",
+     "pos": "n",
+     "num": "",
+     "definition": "One who keeps watch or guards a point of entry.",
+     "example": "Sentinels were posted to warn of the enemy's approach."
+    }
+   ]
+  },
+  {
+   "word": "siege",
+   "senses": [
+    {
+     "form": "siege",
+     "pos": "n",
+     "num": "",
+     "definition": "The surrounding of a place in order to force it to surrender.",
+     "example": "The siege of Leningrad by the German army lasted from 1941 to 1944."
+    }
+   ]
+  },
+  {
+   "word": "sinister",
+   "senses": [
+    {
+     "form": "sinister",
+     "pos": "adj",
+     "num": "",
+     "definition": "Suggesting or leading to evil or harm.",
+     "example": "The villain's sinister words, \"I'll be back!\" sent shivers down our spines."
+    }
+   ]
+  },
+  {
+   "word": "victor",
+   "senses": [
+    {
+     "form": "victor",
+     "pos": "n",
+     "num": "",
+     "definition": "The winner in a contest or struggle.",
+     "example": "The victors of the semifinal competition will meet in the finals tomorrow."
+    },
+    {
+     "form": "victorious",
+     "pos": "adj",
+     "num": "",
+     "definition": "Successful in a contest or battle.",
+     "example": "The victorious debate team was honored at a ceremony attended by the mayor."
+    }
+   ]
+  },
+  {
+   "word": "woe",
+   "senses": [
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "1",
+     "definition": "Deep distress or misery.",
+     "example": "The students' woe was evident as they were led off to the principal's office."
+    },
+    {
+     "form": "woe",
+     "pos": "n",
+     "num": "2",
+     "definition": "Trouble; misfortune.",
+     "example": "The country's woes cannot be cured overnight."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "1",
+     "definition": "Full of woe; unhappy.",
+     "example": "Those fleeing the country told a woeful tale of persecution by its rulers."
+    },
+    {
+     "form": "woeful",
+     "pos": "adj",
+     "num": "2",
+     "definition": "Very bad; wretched.",
+     "example": "The pilot made a woeful error in judgment by trying to land in dense fog."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "word": "blunder",
+   "sentences": [
+    {
+     "text": "The climber blundered in the fog and almost fell.",
+     "target": "blundered",
+     "correctUse": true,
+     "hint": "Blunder can mean to move in a clumsy or careless way."
+    },
+    {
+     "text": "When the player dropped the ball, it was a blunder that cost them the game.",
+     "target": "blunder",
+     "correctUse": true,
+     "hint": "A blunder is a careless mistake."
+    },
+    {
+     "text": "Forgetting how to solve the math problem on the test was a major blunder.",
+     "target": "blunder",
+     "correctUse": true,
+     "hint": "A blunder is a careless mistake."
+    },
+    {
+     "text": "The pirates buried their blunder in a secret location.",
+     "target": "blunder",
+     "correctUse": false,
+     "hint": "A blunder is a mistake, not treasure that can be buried."
+    }
+   ]
+  },
+  {
+   "word": "haul",
+   "sentences": [
+    {
+     "text": "We hauled the tiles onto the roof and started working.",
+     "target": "hauled",
+     "correctUse": true,
+     "hint": "To haul is to pull or carry something with effort."
+    },
+    {
+     "text": "The haul of the ship was made of plywood.",
+     "target": "haul",
+     "correctUse": false,
+     "hint": "A haul is an amount taken at one time, not the body of a ship."
+    },
+    {
+     "text": "The gold miners took their monthly haul into town and sold it for cash.",
+     "target": "haul",
+     "correctUse": true,
+     "hint": "A haul is the amount taken at one time."
+    },
+    {
+     "text": "The seven inches of rain yesterday was the largest haul of the year.",
+     "target": "haul",
+     "correctUse": false,
+     "hint": "A haul is an amount caught or taken, like fish or gold. Rain is not taken or caught."
+    }
+   ]
+  },
+  {
+   "word": "woe",
+   "sentences": [
+    {
+     "text": "The woeful look on his face made me think something was wrong.",
+     "target": "woeful",
+     "correctUse": true,
+     "hint": "Woeful can mean full of woe, or unhappy."
+    },
+    {
+     "text": "She sat down and told me all about her woes.",
+     "target": "woes",
+     "correctUse": true,
+     "hint": "Woes are troubles or misfortunes."
+    },
+    {
+     "text": "Texting while driving shows a woeful lack of concern for other drivers.",
+     "target": "woeful",
+     "correctUse": true,
+     "hint": "Woeful can also mean very bad."
+    },
+    {
+     "text": "\"I won't woe you with my problems,\" my grandma said when I asked how she was.",
+     "target": "woe",
+     "correctUse": false,
+     "hint": "Woe is a noun for misery or trouble. It is not a verb that means to bother."
+    }
+   ]
+  },
+  {
+   "word": "abandon",
+   "sentences": [
+    {
+     "text": "The sprinter abandoned his time for the one-hundred-meter race to ten seconds.",
+     "target": "abandoned",
+     "correctUse": false,
+     "hint": "To abandon is to give up or leave something, not to set a time."
+    },
+    {
+     "text": "Buildings that were abandoned in the past are now being restored.",
+     "target": "abandoned",
+     "correctUse": true,
+     "hint": "Abandoned buildings were left behind."
+    },
+    {
+     "text": "He abandoned his cozy home and went out into the snow.",
+     "target": "abandoned",
+     "correctUse": true,
+     "hint": "To abandon is to leave something behind."
+    },
+    {
+     "text": "When people abandon their pets, they often end up in shelters.",
+     "target": "abandon",
+     "correctUse": true,
+     "hint": "To abandon pets is to leave them without help."
+    }
+   ]
+  },
+  {
+   "word": "scoff",
+   "sentences": [
+    {
+     "text": "Lupe was scoffed that her name had been left off the list.",
+     "target": "scoffed",
+     "correctUse": false,
+     "hint": "To scoff is to mock someone or something. It does not describe being upset."
+    },
+    {
+     "text": "My friends scoffed at me when I said I could climb the wall.",
+     "target": "scoffed",
+     "correctUse": true,
+     "hint": "To scoff is to mock or ridicule."
+    },
+    {
+     "text": "Xavier scoffed his opponent into thinking he was about to quit.",
+     "target": "scoffed",
+     "correctUse": false,
+     "hint": "To scoff is to mock. It does not mean to trick."
+    },
+    {
+     "text": "Queen Isabella of Spain did not scoff at Columbus's plan to find the New World.",
+     "target": "scoff",
+     "correctUse": true,
+     "hint": "To scoff at a plan is to mock it."
+    }
+   ]
+  },
+  {
+   "word": "baffle",
+   "sentences": [
+    {
+     "text": "When we reached the gate, we were baffled as to what to do next.",
+     "target": "baffled",
+     "correctUse": true,
+     "hint": "Baffled means confused."
+    },
+    {
+     "text": "The ship baffled its way through stormy seas and ten-foot waves.",
+     "target": "baffled",
+     "correctUse": false,
+     "hint": "To baffle is to confuse. It does not describe how a ship moves."
+    },
+    {
+     "text": "The secret code baffled the experts who tried to break it.",
+     "target": "baffled",
+     "correctUse": true,
+     "hint": "A code that confuses people baffles them."
+    },
+    {
+     "text": "The baffle broke out when someone started laughing.",
+     "target": "baffle",
+     "correctUse": false,
+     "hint": "Baffle is a verb meaning to confuse. It is not a thing that can break out."
+    }
+   ]
+  },
+  {
+   "word": "rejoice",
+   "sentences": [
+    {
+     "text": "The students rejoiced when it was time for recess.",
+     "target": "rejoiced",
+     "correctUse": true,
+     "hint": "To rejoice is to be very happy."
+    },
+    {
+     "text": "The broken fan was easily rejoiced.",
+     "target": "rejoiced",
+     "correctUse": false,
+     "hint": "Only a person can rejoice by being happy. A fan cannot."
+    },
+    {
+     "text": "She rejoiced when she found out her grade on the project.",
+     "target": "rejoiced",
+     "correctUse": true,
+     "hint": "To rejoice is to be very happy."
+    },
+    {
+     "text": "We rejoice our muscles with regular exercise.",
+     "target": "rejoice",
+     "correctUse": false,
+     "hint": "To rejoice is to be happy. It does not take an object like muscles."
+    }
+   ]
+  },
+  {
+   "word": "sentinel",
+   "sentences": [
+    {
+     "text": "The sentinels guarding the palace wore fancy uniforms.",
+     "target": "sentinels",
+     "correctUse": true,
+     "hint": "Sentinels are guards."
+    },
+    {
+     "text": "Geese were used as sentinels by the Romans to warn of an attack.",
+     "target": "sentinels",
+     "correctUse": true,
+     "hint": "A sentinel keeps watch and warns of danger."
+    },
+    {
+     "text": "The plants are grown in long sentinels three feet apart.",
+     "target": "sentinels",
+     "correctUse": false,
+     "hint": "A sentinel is one who keeps watch. It is not a row of plants."
+    },
+    {
+     "text": "The sentinels in the pasta tasted like tomatoes.",
+     "target": "sentinels",
+     "correctUse": false,
+     "hint": "A sentinel is one who guards. It is not an ingredient in food."
+    }
+   ]
+  },
+  {
+   "word": "detect",
+   "sentences": [
+    {
+     "text": "The teacher detected the student for lying.",
+     "target": "detected",
+     "correctUse": false,
+     "hint": "To detect is to discover something. You detect a lie, not the person."
+    },
+    {
+     "text": "Doctors are learning to detect diseases before you get sick.",
+     "target": "detect",
+     "correctUse": true,
+     "hint": "To detect is to discover something not easily noticed."
+    },
+    {
+     "text": "My mom left England fifteen years ago, but I can still detect a British accent.",
+     "target": "detect",
+     "correctUse": true,
+     "hint": "To detect is to notice something that is not obvious."
+    },
+    {
+     "text": "The mother duck detected her ducklings from the storm.",
+     "target": "detected",
+     "correctUse": false,
+     "hint": "To detect is to notice something. It does not mean to protect."
+    }
+   ]
+  },
+  {
+   "word": "siege",
+   "sentences": [
+    {
+     "text": "We decided to have a siege at my house on the last day of school.",
+     "target": "siege",
+     "correctUse": false,
+     "hint": "A siege is surrounding a place to force it to surrender. It is not a party."
+    },
+    {
+     "text": "The siege was made of iron that was heated and then beaten into shape.",
+     "target": "siege",
+     "correctUse": false,
+     "hint": "A siege is an action of surrounding a place. It is not an object."
+    },
+    {
+     "text": "The siege of Troy ended when the Greeks forced their way into the city.",
+     "target": "siege",
+     "correctUse": true,
+     "hint": "A siege surrounds a place to force it to surrender."
+    },
+    {
+     "text": "The siege of Leningrad by the German army lasted for 872 days.",
+     "target": "siege",
+     "correctUse": true,
+     "hint": "A siege surrounds a place to force it to surrender."
+    }
+   ]
+  }
+ ]
 }
-  </script>
+</script>
 
   <script>
     const CONFIG = JSON.parse(document.getElementById('activityConfig').textContent);
@@ -1336,8 +1272,8 @@
           <button class="def-play" type="button" data-speak="${escapeAttribute(buildDefinitionSpeech(sense))}" aria-label="Read definition and example aloud">▶</button>
           <div>
             <div class="def-word">${escapeHTML(sense.form)} <span class="pos ${POS_CLASS[sense.pos]}">${sense.pos}</span> ${number}</div>
-            <div class="def-part"><span class="def-label">Definition</span><span class="def-copy">${escapeHTML(sense.definition)}</span></div>
-            <div class="def-part def-example"><span class="def-label">Example</span><span class="def-copy">${escapeHTML(sense.example)}</span></div>
+            <div class="def-part" role="button" tabindex="0" data-speak="${escapeAttribute(sense.definition)}" aria-label="Read definition aloud"><span class="def-label">Definition</span><span class="def-copy">${escapeHTML(sense.definition)}</span></div>
+            <div class="def-part def-example" role="button" tabindex="0" data-speak="${escapeAttribute(sense.example)}" aria-label="Read example aloud"><span class="def-label">Example</span><span class="def-copy">${escapeHTML(sense.example)}</span></div>
           </div>
         </section>`;
       }).join('');
@@ -1556,7 +1492,7 @@
       fill('bookLabel', META.bookLabel);
       fill('lessonLabel', META.lessonLabel);
       fill('pageTitle', title);
-      fill('printName', META.studentName ? `Name: ${META.studentName}` : '');
+      fill('printName', META.studentName || '');
       fill('pageSubtitle', META.subtitle);
       fill('instructionsText', META.instructions);
       fill('bankTitle', `${META.wordListLabel || 'Word List'} · tap a word for its definition`);
@@ -1633,6 +1569,14 @@
         if (event.target === event.currentTarget) event.currentTarget.close();
         const button = event.target.closest('[data-speak]');
         if (button) speak(button.dataset.speak);
+      });
+      // Native buttons handle Enter/Space themselves; the tappable text rows need it added.
+      document.getElementById('definitionDialog').addEventListener('keydown', event => {
+        const part = event.target.closest('.def-part[data-speak]');
+        if (part && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          speak(part.dataset.speak);
+        }
       });
       document.getElementById('definitionDialog').addEventListener('close', cancelSpeak);
       document.getElementById('speakingToast').addEventListener('click', cancelSpeak);

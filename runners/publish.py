@@ -2,8 +2,7 @@
 """Publish worksheets, tools, and activities to docs/ for GitHub Pages.
 
 Scans worksheets/<child>/ for HTML files (regardless of how they were
-created), copies them flat into docs/, copies any archive/ subfolder into
-docs/archive/, and regenerates docs/index.html and docs/archive/index.html.
+created), copies them flat into docs/worksheets/, and regenerates its index.
 
 Also mirrors tools/ → docs/tools/ (all files, preserving subdirectory
 structure). No index is generated for tools/.
@@ -25,6 +24,7 @@ import argparse
 import hashlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -66,15 +66,12 @@ def slug_to_label(slug: str) -> str:
     return f"{date_label} — {subject}" if subject else date_label
 
 
-def regenerate_index(docs_files: list[Path], has_archive: bool = False) -> None:
+def regenerate_index(docs_files: list[Path]) -> None:
     entries = sorted(docs_files, key=lambda p: p.name, reverse=True)
     items = "\n".join(
         f'    <li><a href="{p.name}">{slug_to_label(p.stem)}</a></li>'
         for p in entries
     )
-    archive_footer = """
-  <hr style="margin-top:2rem;border:none;border-top:1px solid #ddd;">
-  <p style="font-size:.9rem;"><a href="archive/index.html">Older worksheets &rarr;</a></p>""" if has_archive else ""
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,47 +91,12 @@ def regenerate_index(docs_files: list[Path], has_archive: bool = False) -> None:
   <h1>Worksheets</h1>
   <ul>
 {items}
-  </ul>{archive_footer}
+  </ul>
 </body>
 </html>"""
     index_path = WORKSHEETS_DOCS_DIR / "index.html"
     index_path.write_text(html, encoding="utf8")
     print(f"[INFO] Index written: {index_path.relative_to(ROOT).as_posix()}")
-
-
-def regenerate_archive_index(archive_files: list[Path]) -> None:
-    entries = sorted(archive_files, key=lambda p: p.name, reverse=True)
-    items = "\n".join(
-        f'    <li><a href="{p.name}">{slug_to_label(p.stem)}</a></li>'
-        for p in entries
-    )
-    html = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archived Worksheets</title>
-  <style>
-    body {{ font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }}
-    h1 {{ font-size: 1.4rem; margin-bottom: 1rem; }}
-    ul {{ list-style: none; padding: 0; }}
-    li {{ margin: 0.5rem 0; }}
-    a {{ color: #0066cc; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-  </style>
-</head>
-<body>
-  <h1>Archived Worksheets</h1>
-  <ul>
-{items}
-  </ul>
-  <hr style="margin-top:2rem;border:none;border-top:1px solid #ddd;">
-  <p style="font-size:.9rem;"><a href="../index.html">&larr; Back</a></p>
-</body>
-</html>"""
-    archive_index = WORKSHEETS_DOCS_DIR / "archive" / "index.html"
-    archive_index.write_text(html, encoding="utf8")
-    print(f"[INFO] Archive index written: {archive_index.relative_to(ROOT).as_posix()}")
 
 
 def regenerate_activities_index(activity_html_files: list[Path], has_archive: bool = False) -> None:
@@ -276,6 +238,10 @@ def main() -> int:
         print(f"[ERROR] Source directory not found: {source_dir}", file=sys.stderr)
         return 1
 
+    worksheet_archive_dir = WORKSHEETS_DOCS_DIR / "archive"
+    if worksheet_archive_dir.exists():
+        shutil.rmtree(worksheet_archive_dir)
+
     source_files = sorted(source_dir.glob("*.html"))
     if not source_files:
         print(f"[WARN] No HTML files found in {source_dir.relative_to(ROOT).as_posix()}/", file=sys.stderr)
@@ -288,10 +254,6 @@ def main() -> int:
         for stale in WORKSHEETS_DOCS_DIR.glob("*.html"):
             stale.unlink()
             removed += 1
-        if (WORKSHEETS_DOCS_DIR / "archive").exists():
-            for stale in (WORKSHEETS_DOCS_DIR / "archive").glob("*.html"):
-                stale.unlink()
-                removed += 1
         if removed:
             print(f"  [INFO] Removed {removed} stale file(s) from docs/worksheets/")
 
@@ -313,35 +275,9 @@ def main() -> int:
         print(f"  [INFO] Copied:   {src.name}")
         copied += 1
 
-    # Copy archive/ if present
-    archive_source = source_dir / "archive"
-    archive_docs_files: list[Path] = []
-    has_archive = False
-
-    if archive_source.exists():
-        archive_files = sorted(archive_source.glob("*.html"))
-        if archive_files:
-            has_archive = True
-            archive_dest_dir = WORKSHEETS_DOCS_DIR / "archive"
-            archive_dest_dir.mkdir(parents=True, exist_ok=True)
-            print("  [INFO] Archive:")
-            for src in archive_files:
-                dest = archive_dest_dir / src.name
-                archive_docs_files.append(dest)
-
-                if args.preserve and dest.exists() and file_hash(src) == file_hash(dest):
-                    print(f"    [OK] Unchanged: {src.name}")
-                    continue
-
-                dest.write_bytes(src.read_bytes())
-                print(f"    [INFO] Copied:   {src.name}")
-
-            regenerate_archive_index(archive_docs_files)
-
-    regenerate_index(docs_files, has_archive=has_archive)
+    regenerate_index(docs_files)
     skipped_note = f", {skipped} unchanged" if args.preserve else ""
-    archive_note = f", {len(archive_docs_files)} archived" if has_archive else ""
-    print(f"\n[OK] Done - {copied} copied{skipped_note}{archive_note}, {len(docs_files)} total")
+    print(f"\n[OK] Done - {copied} copied{skipped_note}, {len(docs_files)} total")
 
     # Sync tools/ → docs/tools/
     tools_source = ROOT / "tools"

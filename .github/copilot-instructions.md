@@ -59,7 +59,7 @@ When a user provides a file path (PDF or image) together with a child name — w
   - `OUTPUT_DIR` defaults to `./worksheets`.
   - `AUTO_COMMIT=true` enables git add/commit/push of generated worksheet output.
 - Publish defaults:
-  - Reads from `worksheets/<child>/` and regenerates `docs/index.html` (plus `docs/archive/index.html` when archive content exists).
+  - Reads from `worksheets/<child>/` and regenerates `docs/worksheets/index.html`.
   - Child must be provided via `--child` or `DEFAULT_CHILD`.
 
 ## Environment Variables (`.env`)

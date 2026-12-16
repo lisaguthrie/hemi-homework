@@ -1,0 +1,402 @@
+{
+  "series": "wordly-wise-book6",
+  "lesson": 1,
+  "wordListLabel": "Word List 1",
+  "words": [
+    {
+      "word": "affection",
+      "senses": [
+        {
+          "form": "affection",
+          "pos": "n",
+          "num": "",
+          "definition": "A fond or tender feeling.",
+          "example": "Hugging is one way to show affection."
+        },
+        {
+          "form": "affectionate",
+          "pos": "adj",
+          "num": "",
+          "definition": "Gentle and loving.",
+          "example": "My cousin took my hand and gave it an affectionate squeeze."
+        }
+      ]
+    },
+    {
+      "word": "appeal",
+      "senses": [
+        {
+          "form": "appeal",
+          "pos": "v",
+          "num": "1",
+          "definition": "To make an earnest request; to ask.",
+          "example": "Three students appealed for more time to finish the work."
+        },
+        {
+          "form": "appeal",
+          "pos": "v",
+          "num": "2",
+          "definition": "To be of interest to; to be attractive to.",
+          "example": "This very funny movie will appeal to children of all ages."
+        },
+        {
+          "form": "appeal",
+          "pos": "n",
+          "num": "1",
+          "definition": "An earnest request for help.",
+          "example": "The letter contained an appeal for money to provide shelters for the homeless."
+        },
+        {
+          "form": "appeal",
+          "pos": "n",
+          "num": "2",
+          "definition": "The power to attract or be of interest.",
+          "example": "Neither the liver and onions nor the meatloaf had much appeal."
+        }
+      ]
+    },
+    {
+      "word": "clasp",
+      "senses": [
+        {
+          "form": "clasp",
+          "pos": "v",
+          "num": "",
+          "definition": "To grasp or hold tightly.",
+          "example": "The dancers clasped hands and circled the maypole."
+        },
+        {
+          "form": "clasp",
+          "pos": "n",
+          "num": "1",
+          "definition": "A strong grasp or hold.",
+          "example": "The nurse gently removed the doll from the toddler's clasp."
+        },
+        {
+          "form": "clasp",
+          "pos": "n",
+          "num": "2",
+          "definition": "Something, as a hook or fastener, that holds two parts together.",
+          "example": "The necklace has a clasp in the shape of a snake biting its tail."
+        }
+      ]
+    },
+    {
+      "word": "conspicuous",
+      "senses": [
+        {
+          "form": "conspicuous",
+          "pos": "adj",
+          "num": "",
+          "definition": "Easily or plainly seen.",
+          "example": "His great height made him conspicuous in any crowd."
+        }
+      ]
+    },
+    {
+      "word": "contribute",
+      "senses": [
+        {
+          "form": "contribute",
+          "pos": "v",
+          "num": "1",
+          "definition": "To give along with others who are giving.",
+          "example": "I contributed a spinach salad to the potluck supper."
+        },
+        {
+          "form": "contribute",
+          "pos": "v",
+          "num": "2",
+          "definition": "To have a part in bringing about.",
+          "example": "Exercise contributes greatly to good health."
+        },
+        {
+          "form": "contribution",
+          "pos": "n",
+          "num": "",
+          "definition": "That which is given.",
+          "example": "The museum sent a thank-you note for the fifty-dollar contribution."
+        },
+        {
+          "form": "contributor",
+          "pos": "n",
+          "num": "",
+          "definition": "One who gives.",
+          "example": "Contributors to the new theater received free tickets for opening night."
+        }
+      ]
+    },
+    {
+      "word": "declare",
+      "senses": [
+        {
+          "form": "declare",
+          "pos": "v",
+          "num": "",
+          "definition": "To make known; to state openly.",
+          "example": "\"I will not seek reelection,\" she declared."
+        },
+        {
+          "form": "declaration",
+          "pos": "n",
+          "num": "",
+          "definition": "A public statement.",
+          "example": "The declaration read by the mayor stated that November was bicycle safety month."
+        }
+      ]
+    },
+    {
+      "word": "eloquent",
+      "senses": [
+        {
+          "form": "eloquent",
+          "pos": "adj",
+          "num": "",
+          "definition": "Skilled at speaking or writing; having the power to move people.",
+          "example": "Anne Frank's eloquent diary often moves readers to tears."
+        },
+        {
+          "form": "eloquence",
+          "pos": "n",
+          "num": "",
+          "definition": "Skill at speaking or writing; the power to move people.",
+          "example": "Dr. Martin Luther King's eloquence made him the obvious choice to lead the 1960s Civil Rights Movement."
+        }
+      ]
+    },
+    {
+      "word": "exhibit",
+      "senses": [
+        {
+          "form": "exhibit",
+          "pos": "v",
+          "num": "",
+          "definition": "To show in public.",
+          "example": "Local artists exhibited their paintings at the library."
+        },
+        {
+          "form": "exhibit",
+          "pos": "n",
+          "num": "",
+          "definition": "An item or collection of items in a public show.",
+          "example": "The most interesting exhibit in the museum was the dinosaur skeleton."
+        },
+        {
+          "form": "exhibition",
+          "pos": "n",
+          "num": "",
+          "definition": "A large-scale public show.",
+          "example": "Tickets for the exhibition of early automobiles go on sale next week."
+        }
+      ]
+    },
+    {
+      "word": "ferry",
+      "senses": [
+        {
+          "form": "ferry",
+          "pos": "n",
+          "num": "",
+          "definition": "A boat that carries people and goods back and forth across a stretch of water.",
+          "example": "The ferry will go out of service when the new bridge opens."
+        },
+        {
+          "form": "ferry",
+          "pos": "v",
+          "num": "",
+          "definition": "To move people or goods by boat across a stretch of water.",
+          "example": "The boat owner who ferried us across the lake would not accept any payment."
+        }
+      ]
+    },
+    {
+      "word": "immigrant",
+      "senses": [
+        {
+          "form": "immigrant",
+          "pos": "n",
+          "num": "",
+          "definition": "A person who comes into a country to live there.",
+          "example": "Many Polish immigrants settled in Chicago."
+        }
+      ]
+    },
+    {
+      "word": "lofty",
+      "senses": [
+        {
+          "form": "lofty",
+          "pos": "adj",
+          "num": "1",
+          "definition": "Very tall or high.",
+          "example": "Lofty elm trees provided welcome shade on many American streets."
+        },
+        {
+          "form": "lofty",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Noble in feeling or high in ideals.",
+          "example": "Ending world hunger in our lifetime is a lofty goal."
+        },
+        {
+          "form": "lofty",
+          "pos": "adj",
+          "num": "3",
+          "definition": "Showing a too-proud or superior attitude.",
+          "example": "The lofty way the diner spoke to the waiter made me feel uncomfortable."
+        }
+      ]
+    },
+    {
+      "word": "pedestal",
+      "senses": [
+        {
+          "form": "pedestal",
+          "pos": "n",
+          "num": "",
+          "definition": "A base or support on which something stands.",
+          "example": "After communism collapsed in Russia, hardly a statue of Stalin was left standing on its pedestal."
+        }
+      ]
+    },
+    {
+      "word": "persecute",
+      "senses": [
+        {
+          "form": "persecute",
+          "pos": "v",
+          "num": "",
+          "definition": "To treat cruelly or harshly because of political, religious, or other differences.",
+          "example": "The Kurds of northern Iraq were persecuted by the Iraqi rulers for wanting their own state."
+        },
+        {
+          "form": "persecution",
+          "pos": "n",
+          "num": "",
+          "definition": "The state or condition of being persecuted.",
+          "example": "Hitler's persecution of the Jews led to the murder of millions of innocent people."
+        }
+      ]
+    },
+    {
+      "word": "poverty",
+      "senses": [
+        {
+          "form": "poverty",
+          "pos": "n",
+          "num": "",
+          "definition": "The state of being poor.",
+          "example": "The food stamp program was started to help feed American families living in poverty."
+        }
+      ]
+    },
+    {
+      "word": "unveil",
+      "senses": [
+        {
+          "form": "unveil",
+          "pos": "v",
+          "num": "1",
+          "definition": "To remove a covering from.",
+          "example": "The president of the American Red Cross unveiled the portrait of its founder, Clara Barton."
+        },
+        {
+          "form": "unveil",
+          "pos": "v",
+          "num": "2",
+          "definition": "To make known or reveal for the first time.",
+          "example": "The police chief will unveil a plan to reduce street crime at today's meeting."
+        }
+      ]
+    }
+  ],
+  "formPairs": {
+    "affection": [
+      "affection",
+      "affectionate",
+      "affectionately"
+    ],
+    "appeal": [
+      "appeal",
+      "appeals",
+      "appealed",
+      "appealing"
+    ],
+    "clasp": [
+      "clasp",
+      "clasps",
+      "clasped",
+      "clasping"
+    ],
+    "conspicuous": [
+      "conspicuous",
+      "conspicuously"
+    ],
+    "contribute": [
+      "contribute",
+      "contributes",
+      "contributed",
+      "contributing",
+      "contribution",
+      "contributions",
+      "contributor",
+      "contributors"
+    ],
+    "declare": [
+      "declare",
+      "declares",
+      "declared",
+      "declaring",
+      "declaration",
+      "declarations"
+    ],
+    "eloquent": [
+      "eloquent",
+      "eloquently",
+      "eloquence"
+    ],
+    "exhibit": [
+      "exhibit",
+      "exhibits",
+      "exhibited",
+      "exhibiting",
+      "exhibition",
+      "exhibitions"
+    ],
+    "ferry": [
+      "ferry",
+      "ferries",
+      "ferried",
+      "ferrying"
+    ],
+    "immigrant": [
+      "immigrant",
+      "immigrants"
+    ],
+    "lofty": [
+      "lofty",
+      "loftier",
+      "loftiest"
+    ],
+    "pedestal": [
+      "pedestal",
+      "pedestals"
+    ],
+    "persecute": [
+      "persecute",
+      "persecutes",
+      "persecuted",
+      "persecuting",
+      "persecution"
+    ],
+    "unveil": [
+      "unveil",
+      "unveils",
+      "unveiled",
+      "unveiling"
+    ],
+    "poverty": [
+      "poverty"
+    ]
+  }
+}

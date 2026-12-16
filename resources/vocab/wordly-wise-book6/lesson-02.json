@@ -1,0 +1,285 @@
+{
+  "series": "wordly-wise-book6",
+  "lesson": 2,
+  "wordListLabel": "Word List 2",
+  "words": [
+    {
+      "word": "arrogant",
+      "senses": [
+        {
+          "form": "arrogant",
+          "pos": "adj",
+          "num": "",
+          "definition": "Showing too much pride in oneself.",
+          "example": "You were arrogant to claim that you knew all the answers."
+        },
+        {
+          "form": "arrogance",
+          "pos": "n",
+          "num": "",
+          "definition": "A feeling of too much pride in oneself.",
+          "example": "Declaring that you are sure to win is another example of your arrogance."
+        }
+      ]
+    },
+    {
+      "word": "boycott",
+      "senses": [
+        {
+          "form": "boycott",
+          "pos": "v",
+          "num": "",
+          "definition": "To join others in refusing to support an organization.",
+          "example": "Customers plan to boycott that store if it continues to discriminate."
+        },
+        {
+          "form": "boycott",
+          "pos": "n",
+          "num": "",
+          "definition": "The act of boycotting.",
+          "example": "The fans called off their boycott when the teams agreed to lower ticket prices."
+        }
+      ]
+    },
+    {
+      "word": "campaign",
+      "senses": [
+        {
+          "form": "campaign",
+          "pos": "n",
+          "num": "1",
+          "definition": "A series of actions intended to accomplish a goal.",
+          "example": "Picking up litter was the first step in the campaign to clean up the town center."
+        },
+        {
+          "form": "campaign",
+          "pos": "n",
+          "num": "2",
+          "definition": "A series of military actions in a particular area.",
+          "example": "The Battle of the Bulge was part of the Allied campaign to invade Germany and end the war."
+        },
+        {
+          "form": "campaign",
+          "pos": "v",
+          "num": "",
+          "definition": "To take part in actions planned to accomplish a particular goal.",
+          "example": "Students who wish to campaign for class office must submit petitions."
+        }
+      ]
+    },
+    {
+      "word": "ceremony",
+      "senses": [
+        {
+          "form": "ceremony",
+          "pos": "n",
+          "num": "",
+          "definition": "A formal event held in honor of a special occasion.",
+          "example": "The bride and groom exchanged rings during the wedding ceremony."
+        }
+      ]
+    },
+    {
+      "word": "custody",
+      "senses": [
+        {
+          "form": "custody",
+          "pos": "n",
+          "num": "1",
+          "definition": "Control over and responsibility for care.",
+          "example": "The stolen Picasso painting was returned to the custody of the Museum of Modern Art."
+        },
+        {
+          "form": "custody",
+          "pos": "n",
+          "num": "2",
+          "definition": "In the keeping of the police; in jail.",
+          "example": "The police officer took the thief into custody."
+        }
+      ]
+    },
+    {
+      "word": "degrade",
+      "senses": [
+        {
+          "form": "degrade",
+          "pos": "v",
+          "num": "",
+          "definition": "To bring shame or disgrace upon.",
+          "example": "By lying to cover up his cheating, Sam degraded himself even more."
+        },
+        {
+          "form": "degrading",
+          "pos": "adj",
+          "num": "",
+          "definition": "Causing shame or disgrace.",
+          "example": "Losing the trophy because one player cheated on a test was a degrading experience."
+        }
+      ]
+    },
+    {
+      "word": "detain",
+      "senses": [
+        {
+          "form": "detain",
+          "pos": "v",
+          "num": "",
+          "definition": "To stop or hold; to keep from going on.",
+          "example": "The hall monitor detained us until we could prove we had permission to leave the classroom."
+        }
+      ]
+    },
+    {
+      "word": "extend",
+      "senses": [
+        {
+          "form": "extend",
+          "pos": "v",
+          "num": "1",
+          "definition": "To reach out.",
+          "example": "The conductor extended her arms as a signal to the orchestra to be ready."
+        },
+        {
+          "form": "extend",
+          "pos": "v",
+          "num": "2",
+          "definition": "To offer.",
+          "example": "I wish to extend my apologies for behaving so badly."
+        },
+        {
+          "form": "extend",
+          "pos": "v",
+          "num": "3",
+          "definition": "To make longer.",
+          "example": "The exhibition was so popular that the museum decided to extend it by a week."
+        },
+        {
+          "form": "extend",
+          "pos": "v",
+          "num": "4",
+          "definition": "To stretch or spread outward from a certain point.",
+          "example": "The property extends for a half mile beyond the river."
+        }
+      ]
+    },
+    {
+      "word": "integrate",
+      "senses": [
+        {
+          "form": "integrate",
+          "pos": "v",
+          "num": "",
+          "definition": "To unite into a whole; especially to end the separation of people of different races.",
+          "example": "In 1948, President Truman integrated the armed forces of the United States."
+        },
+        {
+          "form": "integration",
+          "pos": "n",
+          "num": "",
+          "definition": "The act of uniting or bringing together, especially people of different races.",
+          "example": "The racial integration of public and private places has made our country better and stronger."
+        }
+      ]
+    },
+    {
+      "word": "segregate",
+      "senses": [
+        {
+          "form": "segregate",
+          "pos": "v",
+          "num": "",
+          "definition": "To keep separate or apart.",
+          "example": "Ranchers segregate sick animals from the herd to prevent diseases from spreading."
+        },
+        {
+          "form": "segregation",
+          "pos": "n",
+          "num": "",
+          "definition": "The act of keeping separate or apart.",
+          "example": "One of the goals of the Civil Rights Movement was to end racial segregation in the United States."
+        }
+      ]
+    },
+    {
+      "word": "supreme",
+      "senses": [
+        {
+          "form": "supreme",
+          "pos": "adj",
+          "num": "1",
+          "definition": "The highest in rank or position.",
+          "example": "The supreme commander was happy to retire after years of responsibility."
+        },
+        {
+          "form": "supreme",
+          "pos": "adj",
+          "num": "2",
+          "definition": "Of the greatest importance.",
+          "example": "The sea captain's supreme mission was to get revenge on the white whale."
+        }
+      ]
+    }
+  ],
+  "formPairs": {
+    "arrogant": [
+      "arrogant",
+      "arrogantly",
+      "arrogance"
+    ],
+    "boycott": [
+      "boycott",
+      "boycotts",
+      "boycotted",
+      "boycotting"
+    ],
+    "campaign": [
+      "campaign",
+      "campaigns",
+      "campaigned",
+      "campaigning"
+    ],
+    "ceremony": [
+      "ceremony",
+      "ceremonies"
+    ],
+    "custody": [
+      "custody"
+    ],
+    "degrade": [
+      "degrade",
+      "degrades",
+      "degraded",
+      "degrading"
+    ],
+    "detain": [
+      "detain",
+      "detains",
+      "detained",
+      "detaining"
+    ],
+    "extend": [
+      "extend",
+      "extends",
+      "extended",
+      "extending"
+    ],
+    "integrate": [
+      "integrate",
+      "integrates",
+      "integrated",
+      "integrating",
+      "integration"
+    ],
+    "segregate": [
+      "segregate",
+      "segregates",
+      "segregated",
+      "segregating",
+      "segregation"
+    ],
+    "supreme": [
+      "supreme",
+      "supremely"
+    ]
+  }
+}
